@@ -1,0 +1,57 @@
+name: brillecode
+description: "Aplicativo Flutter para reconhecimento de blocos físicos de programação e geração de código Python"
+version: 1.0.0+1
+
+publish_to: 'none'
+
+environment:
+  sdk: '^3.7.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.3
+
+  # Camera
+  camera: ^0.11.0+2
+  image_picker: ^1.1.2
+
+  # ML Kit for OCR
+  google_mlkit_text_recognition: ^0.12.0
+
+  # Image Processing
+  image: ^4.3.0
+
+  # File System
+  path_provider: ^2.1.2
+  path: ^1.9.0
+
+  # Functional Programming
+  dartz: ^0.10.1
+
+  # Utilities
+  equatable: ^2.0.5
+
+  # Narração por voz (acessibilidade)
+  flutter_tts: ^4.2.0
+
+  # Persistência das configurações
+  shared_preferences: ^2.3.3
+  google_generative_ai: ^0.4.7
+  vibration: ^3.1.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.4.3
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/

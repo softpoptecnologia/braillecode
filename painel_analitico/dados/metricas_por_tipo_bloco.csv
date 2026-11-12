@@ -1,0 +1,16 @@
+tipo_bloco,conjunto,acuracia,precisao,recall,n
+atribuição,treino,0.973,0.957,0.974,27
+atribuição,validação,0.92,0.901,0.912,45
+atribuição,teste,0.917,0.917,0.894,40
+operação,treino,0.918,0.919,0.925,36
+operação,validação,0.885,0.872,0.88,51
+operação,teste,0.869,0.868,0.856,26
+if/else,treino,0.833,0.852,0.821,45
+if/else,validação,0.806,0.814,0.802,48
+if/else,teste,0.794,0.801,0.816,35
+print/saída,treino,0.925,0.913,0.924,54
+print/saída,validação,0.911,0.91,0.889,34
+print/saída,teste,0.887,0.898,0.885,31
+comparação,treino,0.873,0.877,0.865,51
+comparação,validação,0.859,0.862,0.859,33
+comparação,teste,0.831,0.835,0.83,39

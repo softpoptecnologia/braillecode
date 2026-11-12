@@ -1,0 +1,16 @@
+experimento_id,data,protocolo,n_imagens,acuracia,observacao
+EXP-01,2026-10-02,Gemini,37,0.597,Peças com baixo contraste
+EXP-02,2026-10-03,OCR,73,0.939,Timeout/API 503 parcial
+EXP-03,2026-10-04,Híbrido,33,0.784,Timeout/API 503 parcial
+EXP-04,2026-10-05,BrailleCV,38,0.776,Ambiente de sala de aula
+EXP-05,2026-10-06,Gemini,44,0.801,Ambiente de sala de aula
+EXP-06,2026-10-07,Gemini,64,0.772,Iluminação controlada
+EXP-07,2026-10-08,Híbrido,76,0.948,Ambiente de sala de aula
+EXP-08,2026-10-09,OCR,69,0.728,Com orientação por áudio
+EXP-09,2026-10-10,OCR,42,0.617,Peças com baixo contraste
+EXP-10,2026-10-11,BrailleCV,38,0.827,Ambiente de sala de aula
+EXP-11,2026-10-12,Híbrido,49,0.73,Peças com baixo contraste
+EXP-12,2026-10-13,Híbrido,20,0.919,Ambiente de sala de aula
+EXP-13,2026-10-14,OCR,21,0.504,Com orientação por áudio
+EXP-14,2026-10-15,BrailleCV,50,0.649,Com orientação por áudio
+EXP-15,2026-10-16,Gemini,45,0.71,Iluminação controlada

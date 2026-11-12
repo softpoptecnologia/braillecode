@@ -1,0 +1,6 @@
+variante,acuracia,tempo_s
+Baseline Gemini só,0.84,4.2
++ compressão 1280px,0.85,3.6
++ lanterna automática,0.88,3.7
++ guia áudio/vibração,0.91,5.0
++ fallback multi-modelo,0.92,5.4

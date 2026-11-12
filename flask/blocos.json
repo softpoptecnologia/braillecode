@@ -1,0 +1,22 @@
+{
+    "1": {
+        "tipo": "atribuicao",
+        "codigo": "A = B"
+    },
+    "2": {
+        "tipo": "if",
+        "codigo": "if B > A:"
+    },
+    "3": {
+        "tipo": "saida",
+        "codigo": "print(C)"
+    },
+    "4": {
+        "tipo": "else",
+        "codigo": "else:"
+    },
+    "5": {
+        "tipo": "saida",
+        "codigo": "print(B)"
+    }
+}

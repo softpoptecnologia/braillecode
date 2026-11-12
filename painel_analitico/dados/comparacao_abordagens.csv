@@ -1,0 +1,5 @@
+abordagem,acuracia,f1,tempo_med_s,amostras
+OCR local (ML Kit),0.61,0.58,1.2,120
+Visão Braille (OpenCV),0.54,0.51,2.8,120
+Gemini (visão+código),0.89,0.87,4.6,120
+Híbrido (guia local + Gemini),0.92,0.91,5.1,120

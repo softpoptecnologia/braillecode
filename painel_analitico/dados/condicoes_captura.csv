@@ -1,0 +1,7 @@
+condicao,taxa_sucesso,n
+Boa luz + distância ideal,0.94,50
+Baixa luz (sem lanterna),0.57,40
+Baixa luz + lanterna auto,0.86,40
+Muito longe (<30% tela),0.48,35
+Com orientação por áudio,0.91,60
+Sem orientação por áudio,0.68,60
