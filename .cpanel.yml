@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/braillecode/braillecode.com.br/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R /home/braillecode/repositories/braillecode/site/. $DEPLOYPATH
+    - /bin/rm -rf $DEPLOYPATH/.venv
+    - /bin/rm -f $DEPLOYPATH/db.sqlite3
