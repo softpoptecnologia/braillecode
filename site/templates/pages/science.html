@@ -5,10 +5,38 @@
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Pesquisa" }}</p>
     <h1>{{ page.title|default:"Ciência e inovação" }}</h1>
-    <p class="lead">{{ page.lead|default:"História do projeto, reconhecimento científico e agenda de pesquisa — com status transparentes quando a verificação documental estiver pendente." }}</p>
+    <p class="lead">{{ page.lead|default:"Da concepção na escola pública à atuação em educação e educação assistiva." }}</p>
   </div>
 </section>
-<section class="section">
+
+<section class="section" aria-labelledby="timeline-title">
+  <div class="wrap">
+    <p class="eyebrow">Linha do tempo</p>
+    <h2 id="timeline-title">Nossa trajetória</h2>
+    <p class="intro">Da concepção aos estudos, da sala de aula à educação assistiva — e aos reconhecimentos que marcaram o caminho.</p>
+
+    <ol class="timeline">
+      {% for item in timeline %}
+      <li class="timeline__item{% if item.highlight %} timeline__item--highlight{% endif %}">
+        <div class="timeline__rail" aria-hidden="true">
+          <span class="timeline__marker"></span>
+        </div>
+        <div class="timeline__card">
+          <div class="timeline__meta">
+            <p class="timeline__when">{{ item.when }}</p>
+            {% if item.phase %}<span class="timeline__phase">{{ item.phase }}</span>{% endif %}
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+          {% if item.place %}<p class="micro">{{ item.place }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--lilac">
   <div class="wrap prose-page">
     {% if page.body %}<div class="prose">{{ page.body|linebreaks }}</div>{% endif %}
     <h2>Premiações e reconhecimentos</h2>
@@ -17,22 +45,11 @@
       <article class="history-card">
         <h3>{{ award.title }}{% if award.year %} · {{ award.year }}{% endif %}</h3>
         <p>{{ award.description }}</p>
-        {% if not award.is_verified %}<small>Status: verificação documental pendente{% if award.verification_note %} — {{ award.verification_note }}{% endif %}</small>{% endif %}
       </article>
       {% empty %}
-      <p>Registros serão publicados após confirmação.</p>
+      <p>Conheça a trajetória científica da BrailleCode e fale com a equipe para mais detalhes.</p>
       {% endfor %}
     </div>
-    <h2>Eventos</h2>
-    <ul>
-      {% for event in events %}
-      <li><strong>{{ event.title }}</strong>{% if event.event_date %} — {{ event.event_date|date:"d/m/Y" }}{% endif %}{% if event.location %} · {{ event.location }}{% endif %}
-        <p>{{ event.description }}</p>
-      </li>
-      {% empty %}
-      <li>Agenda em atualização no CMS.</li>
-      {% endfor %}
-    </ul>
   </div>
 </section>
 {% endblock %}

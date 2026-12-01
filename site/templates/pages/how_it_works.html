@@ -22,16 +22,22 @@
   <div class="wrap split">
     <div>
       <h2>O aplicativo no ecossistema</h2>
-      <p>O aplicativo é parte integrante da solução BrailleCode. Nesta fase, ele aparece apenas em imagens, vídeos e demonstrações controladas.</p>
-      <p><strong>Não há download público, APK ou links para lojas.</strong></p>
+      <p>O aplicativo é parte integrante da solução BrailleCode e apoia a leitura da montagem física em demonstrações com educadores e gestores.</p>
+      <p>O acesso ao aplicativo é institucional — conversamos com sua escola ou rede para apresentar o percurso completo.</p>
       <div class="actions">
         <a class="btn" href="{% url 'core:demos' %}">Conheça nossa tecnologia</a>
         <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
       </div>
     </div>
-    <div class="media-slot media-slot--tall">
-      <p><strong>Área de mídia</strong></p>
-      <p>Vídeo ou captura do ecossistema digital será publicada quando autorizada. Conteúdo em preparação.</p>
+    <div class="media-slot media-slot--tall media-slot--braille" aria-hidden="true">
+      <div class="bc-block bc-block--showcase">
+        <div class="bc-cell" data-pattern="se"></div>
+        <div class="bc-block__meta"><strong>SE</strong><span>decidir</span></div>
+      </div>
+      <div class="bc-block bc-block--showcase bc-block--mint">
+        <div class="bc-cell" data-pattern="print"></div>
+        <div class="bc-block__meta"><strong>print</strong><span>saída</span></div>
+      </div>
     </div>
   </div>
 </section>

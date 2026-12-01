@@ -6,27 +6,33 @@
 <section class="page-hero section--dark">
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Tecnologia educacional" }}</p>
-    <h1>{{ page.title|default:"Conheça nossa tecnologia" }}</h1>
-    <p class="lead on-dark">{{ page.lead|default:"Experiências educativas de marketing — não substituem o kit comercial nem expõem software proprietário." }}</p>
+    <h1>{{ page.title|default:"Blocos, Braille e lógica em movimento" }}</h1>
+    <p class="lead on-dark">{{ page.lead|default:"Experimente como os blocos físicos com células Braille formam algoritmos — de forma visual, tátil e animada." }}</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="demo1-title">
   <div class="wrap demo-layout">
     <div>
-      <h2 id="demo1-title">Demonstração 01 — Construa uma sequência</h2>
-      <p>Organize comandos simples e verifique a ordem lógica. Use botões ou teclado. Não há execução arbitrária de código.</p>
+      <h2 id="demo1-title">Demonstração 01 — Monte a sequência</h2>
+      <p>Toque nos blocos com células Braille para montar o algoritmo. Depois pressione <strong>Animar</strong> e veja a leitura passar por cada peça.</p>
       <div class="pedagogy-box">
         <h3>Explicação pedagógica</h3>
-        <p>Algoritmos são sequências de passos. Se a ordem mudar, o resultado muda — base do pensamento computacional.</p>
+        <p>Cada bloco físico carrega um comando. A ordem das peças define o comportamento — base do pensamento computacional e da leitura tátil.</p>
       </div>
     </div>
     <div class="demo-panel" id="sequence-demo" data-demo="sequence">
       <p class="micro">Objetivo: chegar à escola na ordem correta.</p>
-      <div class="demo-pool" role="list" aria-label="Comandos disponíveis"></div>
-      <div class="demo-program" role="list" aria-label="Sua sequência" aria-live="polite"></div>
+      <p class="demo-label">Blocos disponíveis</p>
+      <div class="demo-pool braille-track" role="list" aria-label="Comandos disponíveis"></div>
+      <p class="demo-label">Sua sequência</p>
+      <div class="demo-program braille-track" role="list" aria-label="Sua sequência" aria-live="polite"></div>
+      <div class="reader-rail" aria-hidden="true">
+        <div class="reader-head" id="sequence-reader"></div>
+      </div>
       <div class="demo-actions">
-        <button type="button" class="btn btn--small" data-action="check">Verificar ordem</button>
+        <button type="button" class="btn btn--small" data-action="play">Animar leitura</button>
+        <button type="button" class="btn btn--outline btn--small" data-action="check">Verificar ordem</button>
         <button type="button" class="btn btn--outline btn--small" data-action="reset">Reiniciar</button>
       </div>
       <p class="demo-feedback" role="status" aria-live="polite"></p>
@@ -37,11 +43,11 @@
 <section class="section section--lilac" aria-labelledby="demo2-title">
   <div class="wrap demo-layout">
     <div>
-      <h2 id="demo2-title">Demonstração 02 — Máquina de decisões</h2>
-      <p>Escolha valores e compreenda uma estrutura SE / SENÃO. Alternativas acessíveis ao arrastar e soltar.</p>
+      <h2 id="demo2-title">Demonstração 02 — Bloco de decisão</h2>
+      <p>Ajuste os valores e anime o bloco <strong>SE</strong>. Os pontos Braille e o caminho verdadeiro/falso destacam a condição em tempo real.</p>
       <div class="pedagogy-box">
         <h3>Explicação pedagógica</h3>
-        <p>Condições permitem caminhos alternativos. O computador avalia uma pergunta verdadeira/falsa e segue um ramo.</p>
+        <p>Condições abrem dois caminhos. O estudante sente e vê a escolha — SE ou SENÃO — antes de chegar ao código.</p>
       </div>
     </div>
     <div class="demo-panel" id="decision-demo" data-demo="decision">
@@ -56,17 +62,56 @@
           </select>
         </label>
       </div>
-      <div class="decision-tree" aria-hidden="true">
-        <div class="decision-node">SE condição</div>
+
+      <div class="decision-stage" id="decision-stage">
+        <div class="bc-block bc-block--wide bc-block--if" id="decision-block" aria-hidden="true">
+          <div class="bc-cell" data-pattern="se"></div>
+          <div class="bc-block__meta">
+            <strong>SE</strong>
+            <span id="decision-label">A &gt; B</span>
+          </div>
+        </div>
         <div class="decision-branches">
-          <div class="branch-yes" id="branch-yes">Então: mostrar "Caminho verdadeiro"</div>
-          <div class="branch-no" id="branch-no">Senão: mostrar "Caminho alternativo"</div>
+          <div class="branch-yes" id="branch-yes">
+            <span class="branch-kicker">Verdadeiro</span>
+            Caminho SE
+          </div>
+          <div class="branch-no" id="branch-no">
+            <span class="branch-kicker">Falso</span>
+            Caminho SENÃO
+          </div>
         </div>
       </div>
+
       <div class="demo-actions">
-        <button type="button" class="btn btn--small" id="run-decision">Avaliar condição</button>
+        <button type="button" class="btn btn--small" id="run-decision">Animar decisão</button>
       </div>
       <p class="demo-feedback" id="decision-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="demo3-title">
+  <div class="wrap demo-layout">
+    <div>
+      <h2 id="demo3-title">Demonstração 03 — Do bloco ao código</h2>
+      <p>Veja uma montagem física com células Braille transformar-se, passo a passo, em uma representação digital simples.</p>
+      <div class="pedagogy-box">
+        <h3>Explicação pedagógica</h3>
+        <p>O kit permanece no centro. A leitura digital apoia a interpretação — sem substituir o toque nem expor a tecnologia proprietária.</p>
+      </div>
+    </div>
+    <div class="demo-panel" id="bridge-demo" data-demo="bridge">
+      <div class="bridge-stage">
+        <div class="bridge-row" id="bridge-blocks" aria-label="Montagem física"></div>
+        <div class="bridge-arrow" aria-hidden="true">↓</div>
+        <pre class="bridge-code" id="bridge-code" aria-live="polite"><code># pressione Animar</code></pre>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="btn btn--small" data-action="bridge-play">Animar interpretação</button>
+        <button type="button" class="btn btn--outline btn--small" data-action="bridge-reset">Reiniciar</button>
+      </div>
+      <p class="demo-feedback" id="bridge-feedback" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -75,12 +120,23 @@
   <div class="wrap split">
     <div>
       <h2>Quer ver o ecossistema completo?</h2>
-      <p>Demonstrações institucionais são agendadas com nossa equipe. Não há download do aplicativo nesta fase.</p>
-      <a class="btn" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
+      <p>Agende uma demonstração com a equipe e conheça os kits em contexto escolar.</p>
+      <div class="actions">
+        {% if whatsapp_url %}
+        <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        {% endif %}
+        <a class="btn {% if whatsapp_url %}btn--outline{% endif %}" href="{% url 'commercial:contact' %}?objective=demo">Solicitar demonstração</a>
+      </div>
     </div>
-    <div class="media-slot">
-      <p><strong>Área de mídia administrável</strong></p>
-      <p>Capturas e vídeos controlados serão publicados pelo CMS quando autorizados.</p>
+    <div class="media-slot media-slot--braille" aria-hidden="true">
+      <div class="bc-block bc-block--showcase">
+        <div class="bc-cell" data-pattern="b"></div>
+        <div class="bc-block__meta"><strong>B</strong><span>bloco</span></div>
+      </div>
+      <div class="bc-block bc-block--showcase bc-block--mint">
+        <div class="bc-cell" data-pattern="c"></div>
+        <div class="bc-block__meta"><strong>C</strong><span>código</span></div>
+      </div>
     </div>
   </div>
 </section>

@@ -1,50 +1,213 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ activity.title }} | Academy{% endblock %}
+{% block meta_description %}{{ activity.summary }}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/activity.js' %}" defer></script>{% endblock %}
 {% block content %}
-<article class="section">
-  <div class="wrap prose-page">
-    <p class="eyebrow">BrailleCode Academy</p>
-    <h1>{{ activity.title }}</h1>
-    <p class="lead">{{ activity.summary }}</p>
-    <p>
-      <span class="tag">{{ activity.get_modality_display }}</span>
-      <span class="tag">{{ activity.get_level_display }}</span>
-      <span class="tag">{{ activity.duration_minutes }} min</span>
-      {% if activity.school_stage %}<span class="tag">{{ activity.school_stage.name }}</span>{% endif %}
-    </p>
-    {% if activity.objectives %}<h2>Objetivos</h2><div class="prose">{{ activity.objectives|linebreaks }}</div>{% endif %}
-    {% if activity.materials %}<h2>Materiais</h2><div class="prose">{{ activity.materials|linebreaks }}</div>{% endif %}
-    {% if activity.steps %}<h2>Passo a passo</h2><ol>{% for step in activity.steps_list %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
-    {% if activity.pedagogical_notes %}<h2>Orientações pedagógicas</h2><div class="prose">{{ activity.pedagogical_notes|linebreaks }}</div>{% endif %}
-    {% if activity.accessibility_notes %}<h2>Acessibilidade</h2><div class="prose">{{ activity.accessibility_notes|linebreaks }}</div>{% endif %}
-    {% if activity.challenges %}<h2>Desafios</h2><div class="prose">{{ activity.challenges|linebreaks }}</div>{% endif %}
-    {% if activity.assessment %}<h2>Avaliação</h2><div class="prose">{{ activity.assessment|linebreaks }}</div>{% endif %}
-    {% if activity.skills.exists %}
-    <h2>Habilidades relacionadas</h2>
-    <ul>
-      {% for skill in activity.skills.all %}
-      <li><strong>{{ skill.code }}</strong> — {{ skill.description }}
-        <span class="micro">({{ skill.get_verification_status_display }}; associação pedagógica proposta, sem homologação MEC alegada)</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    <h2>Mini vídeo</h2>
-    {% if activity.video and activity.video.can_play %}
-      {% if activity.video.external_url %}
-      <a class="btn" href="{{ activity.video.external_url }}" target="_blank" rel="noopener">Assistir tutorial</a>
-      {% elif activity.video.local_file %}
-      <video controls preload="none"><source src="{{ activity.video.local_file.url }}"></video>
-      {% endif %}
-      {% if activity.video.transcript %}<details><summary>Transcrição</summary>{{ activity.video.transcript|linebreaks }}</details>{% endif %}
-    {% else %}
-    <p class="status">Vídeo em preparação.</p>
-    {% if activity.video_script %}<p>{{ activity.video_script }}</p>{% endif %}
-    {% endif %}
-    <div class="actions">
-      <a class="btn btn--outline" href="{% url 'academy:home' %}">Voltar à Academy</a>
-      <a class="btn" href="{% url 'commercial:contact' %}?objective=training">Falar sobre formação</a>
+<article>
+  <section class="activity-hero" style="--activity: {{ activity.accent_color|default:'#c5d8ff' }}">
+    <div class="wrap activity-hero__grid">
+      <div>
+        <p class="eyebrow">BrailleCode Academy · Missão pedagógica</p>
+        <h1>{{ activity.title }}</h1>
+        <p class="lead">{{ activity.summary }}</p>
+        <div class="activity-badges" aria-label="Informações da atividade">
+          <span class="activity-badge">{{ activity.get_modality_display }}</span>
+          <span class="activity-badge">{{ activity.get_level_display }}</span>
+          <span class="activity-badge">⏱ {{ activity.duration_minutes }} min</span>
+          {% if activity.topic %}<span class="activity-badge">{{ activity.topic }}</span>{% endif %}
+          {% if activity.school_stage %}<span class="activity-badge">{{ activity.school_stage.name }}</span>{% endif %}
+          {% if activity.learning_phase %}<span class="activity-badge">Fase: {{ activity.learning_phase.name }}</span>{% endif %}
+        </div>
+        <div class="activity-stars" aria-label="Metas da missão">
+          <span class="activity-star is-on" title="Compreender">★</span>
+          <span class="activity-star is-on" title="Praticar">★</span>
+          <span class="activity-star" title="Desafiar">★</span>
+          <span class="activity-star-label">Missão em 3 estrelas</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#jogar">Jogar o desafio</a>
+          <a class="btn btn--outline" href="#passos">Ver passo a passo</a>
+        </div>
+      </div>
+      <div class="activity-hero__art" aria-hidden="true">
+        <div class="activity-orb">
+          <strong>{{ activity.cover_art_label|default:"⠿" }}</strong>
+          <span>desafio ativo</span>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap activity-layout">
+      <div class="activity-main">
+        {% if activity.objectives %}
+        <section class="mission-card" aria-labelledby="mission-title">
+          <p class="mission-kicker">Objetivo da missão</p>
+          <h2 id="mission-title">O que a turma vai conquistar</h2>
+          <div class="prose">{{ activity.objectives|linebreaks }}</div>
+        </section>
+        {% endif %}
+
+        <section class="section-block" id="passos" aria-labelledby="steps-title">
+          <h2 id="steps-title">Fases do desafio</h2>
+          <p class="micro">Cada fase é um passo concreto — complete na ordem e suba de nível na turma.</p>
+          <ol class="quest-steps">
+            {% for step in activity.steps_list %}
+            <li class="quest-step">
+              <span class="quest-step__num" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+              <div>
+                <h3>Fase {{ forloop.counter }}</h3>
+                <p>{{ step }}</p>
+              </div>
+            </li>
+            {% empty %}
+            <li class="quest-step"><div><p>Monte a sequência com a turma e discuta o resultado.</p></div></li>
+            {% endfor %}
+          </ol>
+        </section>
+
+        <section class="section-block play-panel" id="jogar" aria-labelledby="play-title"
+                 data-activity-play
+                 data-topic="{{ activity.topic|default:'Sequências' }}"
+                 data-title="{{ activity.title }}">
+          <div class="play-panel__head">
+            <div>
+              <p class="mission-kicker">Modo jogo</p>
+              <h2 id="play-title">Experimente agora</h2>
+              <p>Uma mini-missão interativa para sentir a pedagogia na prática — sem download e sem código proprietário.</p>
+            </div>
+            <div class="xp-chip" aria-live="polite">
+              <span>XP</span>
+              <strong data-xp>0</strong>
+            </div>
+          </div>
+
+          <div class="play-board">
+            <p class="play-goal" data-play-goal>Carregando objetivo da missão…</p>
+            <p class="micro" data-play-brief>Monte a sequência correta da rotina e valide sua missão.</p>
+            <p class="demo-label">Blocos disponíveis</p>
+            <div class="braille-track demo-pool" data-play-pool role="list" aria-label="Peças disponíveis"></div>
+            <p class="demo-label">Sua jogada</p>
+            <div class="braille-track demo-program" data-play-program role="list" aria-label="Sequência montada" aria-live="polite"></div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn--small" data-play-check>Validar missão</button>
+              <button type="button" class="btn btn--outline btn--small" data-play-reset>Reiniciar</button>
+              <button type="button" class="btn btn--outline btn--small" data-play-hint>Dica do próximo passo</button>
+            </div>
+            <p class="demo-feedback" data-play-feedback role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        {% if activity.challenges %}
+        <section class="section-block" aria-labelledby="boost-title">
+          <h2 id="boost-title">Missões bônus</h2>
+          <div class="boost-grid">
+            {% for challenge in activity.challenges_list %}
+            <article class="boost-card">
+              <span class="boost-card__lvl">Nível {{ forloop.counter }}</span>
+              <p>{{ challenge }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </div>
+
+      <aside class="activity-side">
+        <div class="pedagogy-box pedagogy-box--alive">
+          <h2>Por que isso importa?</h2>
+          {% if activity.pedagogical_notes %}
+          <div class="prose">{{ activity.pedagogical_notes|linebreaks }}</div>
+          {% else %}
+          <p>A atividade transforma um conceito de pensamento computacional em experiência concreta, tátil e compartilhada.</p>
+          {% endif %}
+        </div>
+
+        {% if activity.materials %}
+        <div class="side-card">
+          <h2>Kit da missão</h2>
+          <ul class="plain-list">
+            {% for item in activity.materials_list %}
+            <li>{{ item }}</li>
+            {% empty %}
+            <li>{{ activity.materials }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if activity.accessibility_notes %}
+        <div class="side-card side-card--a11y">
+          <h2>Acessibilidade em jogo</h2>
+          <p>{{ activity.accessibility_notes }}</p>
+        </div>
+        {% endif %}
+
+        {% if activity.assessment %}
+        <div class="side-card side-card--check">
+          <h2>Missão cumprida quando…</h2>
+          <ul class="check-list">
+            {% for item in activity.assessment_list %}
+            <li>{{ item }}</li>
+            {% empty %}
+            <li>{{ activity.assessment }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if activity.skills.exists %}
+        <div class="side-card">
+          <h2>BNCC em jogo</h2>
+          <ul class="plain-list">
+            {% for skill in activity.skills.all %}
+            <li><strong>{{ skill.code }}</strong> — {{ skill.description|truncatewords:18 }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if activity.kit %}
+        <div class="side-card">
+          <h2>Kit recomendado</h2>
+          <p>{{ activity.kit.name }}</p>
+          <a class="text-link" href="{{ activity.kit.get_absolute_url }}">Conhecer o kit →</a>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {% if related %}
+  <section class="section section--lilac" aria-labelledby="related-title">
+    <div class="wrap">
+      <h2 id="related-title">Continue a trilha</h2>
+      <div class="activities">
+        {% for item in related %}
+        <article class="activity">
+          <div class="activity-art" style="--card:{{ item.accent_color }}" aria-hidden="true">{{ item.cover_art_label|default:"⠿" }}</div>
+          <div class="activity-body">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.summary|truncatewords:16 }}</p>
+            <a class="text-link" href="{{ item.get_absolute_url }}">Abrir missão →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="wrap actions">
+      <a class="btn btn--outline" href="{% url 'academy:home' %}">Voltar à Academy</a>
+      <a class="btn" href="{% url 'commercial:contact' %}?objective=training">Levar para a escola</a>
+      {% if whatsapp_url %}
+      <a class="btn btn--outline" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      {% endif %}
+    </div>
+  </section>
 </article>
 {% endblock %}

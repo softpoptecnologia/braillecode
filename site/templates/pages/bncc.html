@@ -1,20 +1,76 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}BNCC Computação | BrailleCode{% endblock %}
 {% block content %}
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">{{ page.eyebrow|default:"Currículo" }}</p>
-    <h1>{{ page.title|default:"BNCC Computação" }}</h1>
-    <p class="lead">{{ page.lead|default:"Eixos e habilidades oficiais rastreáveis. Não afirmamos certificação, homologação ou aprovação do MEC sem documentação comprobatória." }}</p>
+<section class="page-hero section--dark">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ page.eyebrow|default:"Currículo" }}</p>
+      <h1>{{ page.title|default:"BNCC Computação" }}</h1>
+      <p class="lead on-dark">{{ page.lead|default:"Alinhamento rastreável aos eixos oficiais — com kits físicos, Braille e exemplos concretos para redes de ensino." }}</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'commercial:contact' %}?objective=network">Proposta para redes e secretarias</a>
+        {% if whatsapp_url %}
+        <a class="btn btn--outline btn--on-dark" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        {% endif %}
+      </div>
+    </div>
+    <figure class="bncc-product">
+      <img src="{% static 'images/bncc/blocos-preview.jpg' %}" alt="Blocos físicos BrailleCode com células Braille e rótulos INÍCIO, ANDAR e SE" width="640" height="400" loading="eager">
+      <figcaption>Exemplos de blocos físicos com Braille — prontos para sala de aula e AEE.</figcaption>
+    </figure>
   </div>
 </section>
-<section class="section">
+
+<section class="section" aria-labelledby="bncc-examples-title">
   <div class="wrap">
+    <p class="eyebrow">Exemplos rápidos</p>
+    <h2 id="bncc-examples-title">Cada eixo da BNCC, em blocos</h2>
+    <p class="intro">Para gestores e secretarias: veja, em segundos, como a BrailleCode materializa Pensamento computacional, Mundo digital e Cultura digital — sem laboratório obrigatório.</p>
+
+    <div class="bncc-examples">
+      {% for example in bncc_examples %}
+      <article class="bncc-example" style="--tone: {{ example.tone }}">
+        <header class="bncc-example__head">
+          <span class="bncc-example__index">0{{ forloop.counter }}</span>
+          <div>
+            <p class="bncc-example__axis">{{ example.axis }}</p>
+            <h3>{{ example.title }}</h3>
+          </div>
+        </header>
+        <p>{{ example.body }}</p>
+
+        <div class="bncc-example__stage" aria-label="Exemplo visual de blocos">
+          {% for block in example.blocks %}
+          <div class="bc-block bc-block--static bncc-block" style="--block-bg: {{ block.color }}">
+            <span class="bc-cell" data-pattern="{{ block.pattern }}" aria-hidden="true"></span>
+            <span class="bc-block__meta">
+              <strong>{{ block.label }}</strong>
+              <span>{{ block.caption }}</span>
+            </span>
+          </div>
+          {% if not forloop.last %}<span class="bncc-arrow" aria-hidden="true">→</span>{% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="bncc-example__meta">
+          <p><strong>Na prática:</strong> {{ example.practice }}</p>
+          <p><strong>Habilidade:</strong> {{ example.skill }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilac">
+  <div class="wrap">
+    <h2>Eixos oficiais</h2>
     <div class="axis">
       {% for axis in axes %}
       <article>
         <span>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
-        <h2 class="h3">{{ axis.name }}</h2>
+        <h3>{{ axis.name }}</h3>
         <p>{{ axis.description }}</p>
         {% if axis.focus_note %}<b>{{ axis.focus_note }}</b>{% endif %}
       </article>
@@ -26,21 +82,24 @@
     </div>
   </div>
 </section>
-<section class="section section--lilac">
+
+<section class="section">
   <div class="wrap">
-    <h2>Habilidades cadastradas e verificadas</h2>
+    <h2>Habilidades rastreáveis</h2>
     <div class="skill-list">
       {% for skill in skills %}
       <article class="skill-card">
         <h3>{{ skill.code }}</h3>
         <p>{{ skill.description }}</p>
-        <p class="micro">{{ skill.axis.name }}{% if skill.year %} · {{ skill.year.name }}{% endif %} · {{ skill.get_verification_status_display }}</p>
-        <p class="micro">Fonte: {{ skill.official_source }}</p>
+        <p class="micro">{{ skill.axis.name }}{% if skill.year %} · {{ skill.year.name }}{% endif %}</p>
+        {% if skill.official_source %}<p class="micro">Fonte: {{ skill.official_source }}</p>{% endif %}
       </article>
       {% empty %}
-      <p>Habilidades serão publicadas após verificação em fonte oficial.</p>
+      <p>Consulte o alinhamento curricular com a equipe pedagógica da BrailleCode.</p>
       {% endfor %}
     </div>
   </div>
 </section>
+
+{% include 'components/cta_band.html' with title="Leve a BNCC Computação para a sua rede" body="Kits físicos com Braille, formação docente e rastreabilidade curricular para escolas, secretarias e programas de inclusão." %}
 {% endblock %}

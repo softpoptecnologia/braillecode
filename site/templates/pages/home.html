@@ -22,7 +22,7 @@
       <div class="tile tile-b"><small>02 / CONSTRUIR</small><strong>SE</strong><div class="branch" aria-hidden="true">↙ &nbsp; ↘</div><b>Monte a lógica.</b></div>
       <div class="tile tile-c"><small>03 / INTERPRETAR</small><code>A = 5<br>print(A)</code><b>Conecte ao digital.</b></div>
       <div class="art-sticker" aria-hidden="true">✳<br><small>Aprender<br>fazendo</small></div>
-      <span class="art-caption">Representação gráfica · área reservada para fotografia real do kit</span>
+      <span class="art-caption">Do toque ao código · kits físicos com Braille</span>
     </div>
   </div>
 </section>
@@ -71,7 +71,7 @@
       </article>
       <article>
         <h3>Ecossistema digital</h3>
-        <p>O aplicativo integra o percurso — apresentado por demonstrações controladas, sem download público.</p>
+        <p>O aplicativo integra o percurso pedagógico e aparece em demonstrações com a equipe.</p>
       </article>
       <article>
         <h3>Para qualquer infraestrutura</h3>
@@ -92,7 +92,7 @@
         <p class="eyebrow">03 / NOSSOS KITS</p>
         <h2 id="kits-title">{{ sections.kits.title|default:"Uma jornada. Infinitas descobertas." }}</h2>
       </div>
-      <p>{{ sections.kits.subtitle|default:"Família de kits para acompanhar a evolução do estudante. Linhas futuras aparecem como pesquisa — nunca como disponibilidade comercial." }}</p>
+        <p>{{ sections.kits.subtitle|default:"Família de kits para acompanhar a evolução do estudante — do primeiro contato tátil à programação." }}</p>
     </div>
     <div class="kits">
       {% for kit in kits %}
@@ -109,7 +109,7 @@
         </div>
       </article>
       {% empty %}
-      <p>Catálogo em preparação no CMS.</p>
+      <p>Conheça a família de kits BrailleCode.</p>
       {% endfor %}
     </div>
     <div class="actions">
@@ -120,19 +120,35 @@
 
 <section class="section section--dark method" aria-labelledby="journey-title">
   <div class="wrap">
-    <p class="eyebrow">04 / JORNADA</p>
-    <h2 id="journey-title">{{ sections.learning.title|default:"A lógica começa nas mãos." }}</h2>
-    <p class="intro">{{ sections.learning.subtitle|default:"Da exploração física à programação digital, com desafios que crescem junto com a turma." }}</p>
-    <div class="journey">
-      {% for phase in phases %}
-      <article class="phase">
-        <b>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</b>
-        <strong>{{ phase.name }}</strong>
-        <small>{{ phase.focus }}{% if not phase.is_available_now %} *{% endif %}</small>
-      </article>
-      {% endfor %}
+    <div class="journey-head">
+      <div>
+        <p class="eyebrow">04 / JORNADA</p>
+        <h2 id="journey-title">{{ sections.learning.title|default:"A lógica começa nas mãos." }}</h2>
+      </div>
+      <p class="intro">{{ sections.learning.subtitle|default:"Sete fases em três tempos: explorar, construir e criar. Do toque ao código." }}</p>
     </div>
-    <p class="micro on-dark">* Etapas marcadas dependem de desenvolvimento futuro. Capacidades existentes e propostas futuras são identificadas no CMS.</p>
+
+    <div class="path" aria-label="Jornada de aprendizagem em sete fases">
+      <div class="path__legend" aria-hidden="true">
+        <span class="path__chip path__chip--a">Explorar</span>
+        <span class="path__arrow">→</span>
+        <span class="path__chip path__chip--b">Construir</span>
+        <span class="path__arrow">→</span>
+        <span class="path__chip path__chip--c">Criar</span>
+      </div>
+
+      <ol class="path__row">
+        {% for phase in phases %}
+        <li class="path-block path-block--{{ forloop.counter }}{% if forloop.counter <= 2 %} path-block--start{% elif forloop.counter <= 5 %} path-block--build{% else %} path-block--create{% endif %}">
+          <small>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</small>
+          <strong>{{ phase.name }}</strong>
+          <span>{{ phase.focus }}</span>
+          {% if not forloop.last %}<i class="path-block__next" aria-hidden="true">→</i>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+
     <div class="actions">
       <a class="btn" href="{% url 'core:learning_journey' %}">Ver jornada completa</a>
       <a class="btn btn--outline btn--on-dark" href="{% url 'core:unplugged' %}">Computação desplugada</a>
@@ -154,7 +170,7 @@
     <div class="inclusion-cards">
       <article><h3>Aprendizagem tátil</h3><p>Peças com Braille e elementos manipuláveis.</p></article>
       <article><h3>Acessibilidade visual e sonora</h3><p>Contraste, símbolos e narração da lógica no ecossistema digital.</p></article>
-      <article><h3>Linha Neuro (pesquisa)</h3><p>Investigação futura com participação de especialistas — sem alegações terapêuticas.</p></article>
+      <article><h3>Linha Neuro</h3><p>Pesquisa educacional com especialistas, sem alegações terapêuticas.</p></article>
     </div>
   </div>
 </section>
@@ -170,11 +186,20 @@
         <span>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
         <h3>{{ axis.name }}</h3>
         <p>{{ axis.description|truncatewords:28 }}</p>
+        <div class="axis-blocks" aria-hidden="true">
+          {% if forloop.counter == 1 %}
+          <span class="axis-chip">INÍCIO</span><span class="axis-chip">ANDAR</span><span class="axis-chip">FIM</span>
+          {% elif forloop.counter == 2 %}
+          <span class="axis-chip">A ← 5</span><span class="axis-chip">print</span>
+          {% else %}
+          <span class="axis-chip">SE</span><span class="axis-chip">SENÃO</span>
+          {% endif %}
+        </div>
         {% if axis.focus_note %}<b>{{ axis.focus_note }}</b>{% endif %}
       </article>
       {% endfor %}
     </div>
-    <a class="text-link" href="{% url 'core:bncc' %}">Explorar habilidades verificadas →</a>
+    <a class="text-link" href="{% url 'core:bncc' %}">Ver exemplos com blocos Braille →</a>
   </div>
 </section>
 
@@ -192,12 +217,11 @@
         <span class="star" aria-hidden="true">✳</span>
         <h3>{{ award.title }}{% if award.year %} · {{ award.year }}{% endif %}</h3>
         <p>{{ award.description }}</p>
-        {% if award.verification_note %}<small>{{ award.verification_note }}</small>{% endif %}
       </article>
       {% empty %}
       <article class="history-card">
         <h3>Reconhecimento científico</h3>
-        <p>Registros oficiais e materiais fotográficos serão inseridos após confirmação documental.</p>
+        <p>Inovação educacional nascida na escola pública e em expansão nacional.</p>
       </article>
       {% endfor %}
     </div>
@@ -211,7 +235,7 @@
         <p class="eyebrow">08 / ACADEMY</p>
         <h2 id="academy-title">{{ sections.activities.title|default:"Atividades para experimentar e compartilhar." }}</h2>
       </div>
-      <p>Biblioteca pública de propostas demonstrativas, planos e roteiros — sem instruções de fabricação do produto proprietário.</p>
+      <p>Planos de aula, desafios e roteiros para levar o pensamento computacional à sala.</p>
     </div>
     <div class="activities">
       {% for activity in activities %}

@@ -1,3 +1,6 @@
+import os
+import re
+
 from django.db import models
 from django.core.exceptions import ValidationError
 
@@ -23,7 +26,7 @@ class SiteSettings(TimeStampedModel):
         'WhatsApp (somente dígitos com DDI)',
         max_length=20,
         blank=True,
-        help_text='Ex.: 5581999999999. Deixe vazio para ocultar o botão público.',
+        help_text='Ex.: 5581999999999. Deixe vazio para ocultar o botão público. Pode vir de WHATSAPP_NUMBER no .env.',
     )
     whatsapp_default_message = models.CharField(
         max_length=255,
@@ -66,6 +69,18 @@ class SiteSettings(TimeStampedModel):
     @classmethod
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
+        updates = []
+        # .env preenche apenas quando o CMS ainda está vazio (não sobrescreve limpeza manual).
+        env_wa = re.sub(r'\D', '', os.getenv('WHATSAPP_NUMBER', '') or '')
+        if env_wa and not obj.whatsapp_number:
+            obj.whatsapp_number = env_wa
+            updates.append('whatsapp_number')
+        env_email = (os.getenv('CONTACT_EMAIL') or os.getenv('DEFAULT_FROM_EMAIL') or '').strip()
+        if env_email and not obj.contact_email:
+            obj.contact_email = env_email
+            updates.append('contact_email')
+        if updates:
+            obj.save(update_fields=updates)
         return obj
 
 

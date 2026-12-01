@@ -133,8 +133,34 @@ class Kit(PublishableModel, SluggedModel, SEOFields):
     @property
     def display_status(self):
         if self.product_line and self.product_line.is_research_line:
-            return 'Pesquisa e desenvolvimento'
-        return self.get_commercial_status_display()
+            return 'Linha de pesquisa'
+        labels = {
+            self.CommercialStatus.PROTOTYPE: 'Kit principal',
+            self.CommercialStatus.RESEARCH: 'Linha de pesquisa',
+            self.CommercialStatus.DEVELOPMENT: 'Linha pedagógica',
+            self.CommercialStatus.AVAILABLE: 'Disponível',
+            self.CommercialStatus.UNAVAILABLE: 'Sob consulta',
+        }
+        return labels.get(self.commercial_status, self.get_commercial_status_display())
+
+    @property
+    def objectives_list(self):
+        return self._split_lines(self.objectives)
+
+    @property
+    def accessibility_list(self):
+        return self._split_lines(self.accessibility_features)
+
+    @staticmethod
+    def _split_lines(value: str):
+        if not value:
+            return []
+        parts = []
+        for chunk in value.replace(';', '\n').split('\n'):
+            item = chunk.strip(' -•\t')
+            if item:
+                parts.append(item)
+        return parts
 
 
 class KitImage(PublishableModel):

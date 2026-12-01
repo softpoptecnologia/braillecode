@@ -1,0 +1,12 @@
+# Copie para ~/braillecode.com.br/.htaccess se o painel ainda não criou um.
+# Serve /static/ e /media/ direto pelo LiteSpeed (além do WhiteNoise).
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Estáticos coletados
+RewriteRule ^static/(.*)$ staticfiles/$1 [L]
+
+# Uploads do CMS
+RewriteRule ^media/(.*)$ media/$1 [L]
+</IfModule>

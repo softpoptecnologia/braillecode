@@ -1,88 +1,166 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ kit.name }} | BrailleCode{% endblock %}
 {% block meta_description %}{{ kit.summary }}{% endblock %}
 {% block content %}
-<article class="section">
+<section class="page-hero section--dark kit-hero" style="--kit: {{ kit.accent_color|default:'#c5d8ff' }}">
   <div class="wrap kit-detail">
     <div>
       <p class="eyebrow">{{ kit.product_line.name }}</p>
       <h1>{{ kit.name }}</h1>
-      <p class="status">{{ kit.display_status }}</p>
-      <p class="lead">{{ kit.summary }}</p>
-      <div class="prose">{{ kit.description|linebreaks }}</div>
+      <p class="status on-dark-status">{{ kit.display_status }}</p>
+      <p class="lead on-dark">{{ kit.summary }}</p>
       <div class="actions">
-        <a class="btn" href="{% url 'commercial:contact' %}?kit={{ kit.pk }}&objective=demo">{{ kit.interest_cta_label }}</a>
-        <a class="btn btn--outline" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
+        <a class="btn" href="{% url 'commercial:contact' %}?kit={{ kit.pk }}&objective=acquisition">Solicitar para a rede</a>
+        {% if whatsapp_url %}
+        <a class="btn btn--outline btn--on-dark" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        {% endif %}
+        <a class="btn btn--outline btn--on-dark" href="{% url 'commercial:contact' %}?kit={{ kit.pk }}&objective=demo">Agendar demonstração</a>
       </div>
     </div>
-    <aside class="kit-panel" style="--card:{{ kit.accent_color|default:'#c5d8ff' }}">
-      <div class="media-slot">
-        <p><strong>Área de mídia administrável</strong></p>
-        <p>Fotografia real do produto será inserida após autorização. Ilustração conceitual abaixo.</p>
-        <div class="kit-art kit-art--large" aria-hidden="true"><span>⠿</span><span>{{ kit.name|slice:":2" }}</span></div>
+    <aside class="kit-panel kit-panel--hero">
+      <div class="kit-art kit-art--large" aria-hidden="true">
+        <span>⠿</span><span>{{ kit.name|slice:":2" }}</span>
       </div>
       <dl class="meta-list">
-        <div><dt>Público</dt><dd>{{ kit.audience|default:"Em definição" }}</dd></div>
-        <div><dt>Etapa</dt><dd>{{ kit.education_stage|default:"Em definição" }}</dd></div>
-        <div><dt>Modalidade</dt><dd>{{ kit.usage_modality|default:"Desplugada / híbrida" }}</dd></div>
+        <div><dt>Público</dt><dd>{{ kit.audience }}</dd></div>
+        <div><dt>Etapa</dt><dd>{{ kit.education_stage }}</dd></div>
+        <div><dt>Modalidade</dt><dd>{{ kit.usage_modality }}</dd></div>
       </dl>
     </aside>
   </div>
-</article>
-<section class="section section--lilac">
+</section>
+
+<section class="section">
   <div class="wrap split">
     <div>
-      <h2>Objetivos pedagógicos</h2>
-      <div class="prose">{{ kit.objectives|linebreaks|default:"Em elaboração no CMS." }}</div>
+      <h2>O que é este kit</h2>
+      <div class="prose">{{ kit.description|linebreaks }}</div>
     </div>
-    <div>
-      <h2>Recursos de acessibilidade</h2>
-      <div class="prose">{{ kit.accessibility_features|linebreaks|default:"Em elaboração no CMS." }}</div>
+    <div class="kit-includes">
+      <h2>O que a rede recebe</h2>
+      <ul class="check-list">
+        {% for item in showcase.includes %}
+        <li>{{ item }}</li>
+        {% empty %}
+        <li>Blocos físicos com identificação tátil e Braille</li>
+        <li>Roteiros pedagógicos alinhados à BNCC Computação</li>
+        <li>Orientação para formação de professores</li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
-{% if phases %}
-<section class="section">
+
+{% if showcase.blocks %}
+<section class="section section--lilac" aria-labelledby="blocks-title">
   <div class="wrap">
-    <h2>Fases de aprendizagem relacionadas</h2>
-    <div class="journey journey--compact">
-      {% for phase in phases %}
-      <article class="phase"><strong>{{ phase.name }}</strong><small>{{ phase.focus }}</small></article>
+    <h2 id="blocks-title">Blocos em destaque</h2>
+    <p class="intro">Exemplos rápidos do que a turma manipula — com célula Braille e comando legível.</p>
+    <div class="bncc-example__stage kit-blocks-stage">
+      {% for block in showcase.blocks %}
+      <div class="bc-block bc-block--static bncc-block" style="--block-bg: {{ block.color }}">
+        <span class="bc-cell" data-pattern="{{ block.pattern }}" aria-hidden="true"></span>
+        <span class="bc-block__meta">
+          <strong>{{ block.label }}</strong>
+          <span>{{ block.caption }}</span>
+        </span>
+      </div>
+      {% if not forloop.last %}<span class="bncc-arrow" aria-hidden="true">→</span>{% endif %}
       {% endfor %}
     </div>
   </div>
 </section>
 {% endif %}
-{% if kit.activities.exists %}
+
+<section class="section">
+  <div class="wrap kit-grid-3">
+    <article class="side-card">
+      <h2>Objetivos pedagógicos</h2>
+      <ul class="plain-list">
+        {% for item in kit.objectives_list %}
+        <li>{{ item }}</li>
+        {% empty %}
+        <li>{{ kit.objectives }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    <article class="side-card side-card--a11y">
+      <h2>Acessibilidade</h2>
+      <ul class="plain-list">
+        {% for item in kit.accessibility_list %}
+        <li>{{ item }}</li>
+        {% empty %}
+        <li>{{ kit.accessibility_features }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    <article class="side-card side-card--check">
+      <h2>Alinhamento BNCC</h2>
+      <ul class="check-list">
+        {% for item in showcase.bncc %}
+        <li>{{ item }}</li>
+        {% empty %}
+        <li>Pensamento computacional com sequências e algoritmos</li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+</section>
+
+{% if phases %}
 <section class="section section--sand">
   <div class="wrap">
-    <h2>Atividades relacionadas</h2>
+    <div class="kit-phases-head">
+      <h2>Fases de aprendizagem</h2>
+      <p>Progressão deste kit — do toque à lógica montada.</p>
+    </div>
+    <ol class="kit-phases" aria-label="Fases de aprendizagem do kit">
+      {% for phase in phases %}
+      <li class="kit-phase kit-phase--{{ forloop.counter }}">
+        <b>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</b>
+        <strong>{{ phase.name }}</strong>
+        <span>{{ phase.focus }}</span>
+        {% if not forloop.last %}<i class="kit-phase__next" aria-hidden="true">→</i>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if activities %}
+<section class="section">
+  <div class="wrap">
+    <h2>Atividades da Academy com este kit</h2>
     <div class="activities">
-      {% for activity in kit.activities.all %}
-        {% if activity.is_public %}
-        <article class="activity">
-          <div class="activity-body">
-            <h3>{{ activity.title }}</h3>
-            <p>{{ activity.summary|truncatewords:20 }}</p>
-            <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir →</a>
-          </div>
-        </article>
-        {% endif %}
+      {% for activity in activities %}
+      <article class="activity">
+        <div class="activity-art" style="--card:{{ activity.accent_color }}" aria-hidden="true">{{ activity.cover_art_label|default:"⠿" }}</div>
+        <div class="activity-body">
+          <h3>{{ activity.title }}</h3>
+          <p>{{ activity.summary|truncatewords:18 }}</p>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir missão →</a>
+        </div>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
 {% endif %}
+
 {% if related %}
-<section class="section">
+<section class="section section--lilac">
   <div class="wrap">
-    <h2>Outras linhas</h2>
+    <h2>Outras linhas da família</h2>
     <div class="kits">
       {% for item in related %}
       <article class="kit">
+        <div class="kit-art" style="--card:{{ item.accent_color }}" aria-hidden="true"><span>⠿</span><span>{{ item.name|slice:":2" }}</span></div>
         <div class="kit-body">
           <span class="status">{{ item.display_status }}</span>
           <h3>{{ item.name }}</h3>
+          <p>{{ item.summary }}</p>
           <a class="text-link" href="{{ item.get_absolute_url }}">Conhecer →</a>
         </div>
       </article>
@@ -91,4 +169,6 @@
   </div>
 </section>
 {% endif %}
+
+{% include 'components/cta_band.html' with title="Leve este kit para a sua rede" body="Demonstração institucional, formação docente e proposta comercial com protocolo de acompanhamento." %}
 {% endblock %}

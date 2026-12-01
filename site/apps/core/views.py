@@ -91,11 +91,62 @@ def learning_journey(request):
 
 def bncc_page(request):
     page = published(PageContent.objects.filter(slug='bncc-computacao')).first()
+    bncc_examples = [
+        {
+            'axis': 'Pensamento computacional',
+            'title': 'Sequência com blocos táteis',
+            'body': (
+                'O estudante monta um algoritmo do dia a dia com peças físicas e Braille. '
+                'A ordem dos blocos é a ordem da execução — base para redes públicas.'
+            ),
+            'practice': 'Atividade desplugada em 20 minutos, inclusive sem laboratório.',
+            'skill': 'EF01CO02 · sequências de passos no cotidiano',
+            'tone': '#ffe18a',
+            'blocks': [
+                {'label': 'INÍCIO', 'caption': 'partida', 'pattern': 'inicio', 'color': '#ffe18a'},
+                {'label': 'ANDAR', 'caption': 'ação', 'pattern': 'acordar', 'color': '#b8ead6'},
+                {'label': 'FIM', 'caption': 'objetivo', 'pattern': 'escola', 'color': '#c5d8ff'},
+            ],
+        },
+        {
+            'axis': 'Mundo digital',
+            'title': 'Do bloco físico à representação',
+            'body': (
+                'A mesma lógica montada com as mãos ganha uma representação digital simples. '
+                'O kit continua no centro; o digital confirma a leitura.'
+            ),
+            'practice': 'Percurso híbrido para anos iniciais e formação docente.',
+            'skill': 'EF01CO05 · diferentes codificações da informação',
+            'tone': '#c5d8ff',
+            'blocks': [
+                {'label': 'A ← 5', 'caption': 'valor', 'pattern': 'a', 'color': '#c5d8ff'},
+                {'label': 'SAÍDA', 'caption': 'mensagem', 'pattern': 'print', 'color': '#ffd0ab'},
+                {'label': 'print(A)', 'caption': 'código', 'pattern': 'equal', 'color': '#ddd0ff'},
+            ],
+        },
+        {
+            'axis': 'Cultura digital',
+            'title': 'Decidir e colaborar em grupo',
+            'body': (
+                'Blocos SE/SENÃO transformam a decisão em encruzilhada compartilhada. '
+                'Turmas mistas ensaiam cidadania digital com turnos, escuta e escolha.'
+            ),
+            'practice': 'Trabalho em duplas / AEE e sala regular no mesmo desafio.',
+            'skill': 'Colaboração, participação e uso responsável da tecnologia',
+            'tone': '#ddd0ff',
+            'blocks': [
+                {'label': 'A > B', 'caption': 'pergunta', 'pattern': 'equal', 'color': '#fff1c8'},
+                {'label': 'SE', 'caption': 'verdadeiro', 'pattern': 'se', 'color': '#b8ead6'},
+                {'label': 'SENÃO', 'caption': 'alternativo', 'pattern': 'c', 'color': '#ffd6e3'},
+            ],
+        },
+    ]
     return render(
         request,
         'pages/bncc.html',
         {
             'page': page,
+            'bncc_examples': bncc_examples,
             'axes': published(CurriculumAxis.objects.prefetch_related(
                 Prefetch(
                     'skills',
@@ -150,11 +201,86 @@ def institutions_page(request):
 
 def science_page(request):
     page = published(PageContent.objects.filter(slug='ciencia-e-inovacao')).first()
+    timeline = [
+        {
+            'when': '2023',
+            'phase': 'Concepção',
+            'title': 'A ideia nasce na escola pública',
+            'body': (
+                'No Laboratório Espaço Cria e Clube de Robótica Suassuna, na ETE Ariano Vilar '
+                'Suassuna (Garanhuns/PE), surge a BrailleCode: tornar o ensino de computação '
+                'concreto, acessível e compartilhado — especialmente para estudantes cegos, '
+                'com baixa visão e turmas do ensino regular.'
+            ),
+            'place': 'ETE Ariano Vilar Suassuna · Garanhuns/PE',
+            'highlight': False,
+        },
+        {
+            'when': '2023 — 2024',
+            'phase': 'Estudos e ajustes',
+            'title': 'Pesquisa, protótipo e refinamento pedagógico',
+            'body': (
+                'Estudos de usabilidade tátil, contraste e sequências lógicas; ajuste das peças '
+                'físicas com células Braille; e validação de percursos desplugados que funcionam '
+                'mesmo sem laboratório de informática.'
+            ),
+            'place': 'Pesquisa aplicada · prototipagem',
+            'highlight': False,
+        },
+        {
+            'when': '2024 — 2025',
+            'phase': 'Educação',
+            'title': 'Atuação no ensino de computação',
+            'body': (
+                'A proposta avança para a sala de aula: algoritmos manipuláveis, alinhamento '
+                'à BNCC Computação, formação de educadores e atividades que unem pensamento '
+                'computacional, inclusão e aprendizagem prática.'
+            ),
+            'place': 'Ensino regular · formação docente',
+            'highlight': False,
+        },
+        {
+            'when': '2025',
+            'phase': 'Educação assistiva',
+            'title': 'Ampliação para a educação assistiva e o AEE',
+            'body': (
+                'A atuação se amplia para contextos de educação assistiva e Atendimento '
+                'Educacional Especializado: experiências compartilhadas por toque, visão e '
+                'áudio, com recursos táteis e sonoros que respeitam diferentes formas de aprender.'
+            ),
+            'place': 'AEE · tecnologia assistiva educacional',
+            'highlight': False,
+        },
+        {
+            'when': '15 de dezembro de 2025',
+            'phase': 'Reconhecimento',
+            'title': '1º lugar no Ideathon da UPE',
+            'body': (
+                'Primeiro lugar no Ideathon da Universidade de Pernambuco — consolidação pública '
+                'da proposta de kits físicos, Braille e computação inclusiva.'
+            ),
+            'place': 'Universidade de Pernambuco',
+            'highlight': True,
+        },
+        {
+            'when': '2026',
+            'phase': 'Expansão',
+            'title': 'Ciência Jovem e redes de ensino',
+            'body': (
+                'Reconhecimento na Ciência Jovem 2026 e expansão institucional: diálogo com '
+                'escolas, secretarias e programas de inclusão para levar a BrailleCode a mais '
+                'turmas e territórios.'
+            ),
+            'place': 'Brasil · redes de educação',
+            'highlight': False,
+        },
+    ]
     return render(
         request,
         'pages/science.html',
         {
             'page': page,
+            'timeline': timeline,
             'awards': published(Award.objects.all()),
             'events': published(Event.objects.all()),
         },

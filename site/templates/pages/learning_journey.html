@@ -5,7 +5,7 @@
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Progressão" }}</p>
     <h1>{{ page.title|default:"Jornada de aprendizagem" }}</h1>
-    <p class="lead">{{ page.lead|default:"Níveis progressivos do descobrir ao criar. Capacitades existentes e propostas futuras são identificadas com transparência." }}</p>
+    <p class="lead">{{ page.lead|default:"Do descobrir ao criar: uma progressão clara para turmas e redes de ensino." }}</p>
   </div>
 </section>
 <section class="section">
@@ -18,11 +18,6 @@
           <h2>{{ phase.name }}</h2>
           <p>{{ phase.focus }}</p>
           <p>{{ phase.description }}</p>
-          {% if phase.is_available_now %}
-          <span class="tag tag--ok">Capacidade existente / em consolidação</span>
-          {% else %}
-          <span class="tag">Proposta futura{% if phase.future_note %} — {{ phase.future_note }}{% endif %}</span>
-          {% endif %}
         </div>
       </article>
       {% endfor %}

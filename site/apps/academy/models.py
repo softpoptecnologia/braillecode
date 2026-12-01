@@ -187,3 +187,31 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
     @property
     def steps_list(self):
         return [s.strip() for s in self.steps.split('\n') if s.strip()]
+
+    @property
+    def materials_list(self):
+        return self._split_lines(self.materials)
+
+    @property
+    def challenges_list(self):
+        return self._split_lines(self.challenges)
+
+    @property
+    def assessment_list(self):
+        raw = self._split_lines(self.assessment)
+        if raw:
+            return raw
+        if self.assessment:
+            return [self.assessment]
+        return []
+
+    @staticmethod
+    def _split_lines(value: str):
+        if not value:
+            return []
+        parts = []
+        for chunk in value.replace(';', '\n').split('\n'):
+            item = chunk.strip(' -•\t')
+            if item:
+                parts.append(item)
+        return parts

@@ -5,7 +5,7 @@
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Biblioteca pedagógica" }}</p>
     <h1>{{ page.title|default:"BrailleCode Academy" }}</h1>
-    <p class="lead">{{ page.lead|default:"Atividades demonstrativas e mini vídeos educacionais. Conteúdo aberto nesta fase; arquitetura preparada para áreas restritas no futuro." }}</p>
+    <p class="lead">{{ page.lead|default:"Atividades práticas e mini vídeos educacionais para levar o pensamento computacional à sala de aula." }}</p>
   </div>
 </section>
 <section class="section">
@@ -100,32 +100,27 @@
 </section>
 <section class="section section--sand">
   <div class="wrap">
+    {% if videos %}
     <h2>Biblioteca audiovisual</h2>
-    <p>Mini vídeos só exibem reprodução quando a mídia estiver disponível no CMS.</p>
+    <p>Tutoriais curtos para apoiar educadores e turmas no uso dos kits.</p>
     <div class="video-grid">
       {% for video in videos %}
       <article class="video-card">
         <h3>{{ video.title }}</h3>
         <p class="micro">{{ video.category.name }}{% if video.duration_seconds %} · {{ video.duration_seconds }}s{% endif %}</p>
-        {% if video.can_play %}
-          {% if video.external_url %}
-          <a class="btn btn--small" href="{{ video.external_url }}" target="_blank" rel="noopener">Assistir</a>
-          {% elif video.local_file %}
-          <video controls preload="none" {% if video.cover_image %}poster="{{ video.cover_image.url }}"{% endif %}>
-            <source src="{{ video.local_file.url }}">
-            Seu navegador não suporta vídeo HTML5.
-          </video>
-          {% endif %}
-          {% if video.transcript %}<details><summary>Transcrição</summary><p>{{ video.transcript|linebreaks }}</p></details>{% endif %}
-        {% else %}
-        <p class="status">Conteúdo em preparação</p>
-        {% if video.script_notes %}<p class="micro">Roteiro: {{ video.script_notes|truncatewords:30 }}</p>{% endif %}
+        {% if video.external_url %}
+        <a class="btn btn--small" href="{{ video.external_url }}" target="_blank" rel="noopener">Assistir</a>
+        {% elif video.local_file %}
+        <video controls preload="none" {% if video.cover_image %}poster="{{ video.cover_image.url }}"{% endif %}>
+          <source src="{{ video.local_file.url }}">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
         {% endif %}
+        {% if video.transcript %}<details><summary>Transcrição</summary><p>{{ video.transcript|linebreaks }}</p></details>{% endif %}
       </article>
-      {% empty %}
-      <p>Categorias de vídeo cadastradas; gravações serão publicadas pelo CMS.</p>
       {% endfor %}
     </div>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

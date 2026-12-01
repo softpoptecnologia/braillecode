@@ -15,7 +15,9 @@ def published(qs):
 def academy_home(request):
     page = published(PageContent.objects.filter(slug='academy')).first()
     activities = _filter_activities(request)
-    videos = published(MiniVideo.objects.select_related('category'))
+    videos = published(
+        MiniVideo.objects.select_related('category').filter(is_media_ready=True)
+    )
     return render(
         request,
         'pages/academy.html',
@@ -44,7 +46,25 @@ def activity_detail(request, slug):
         ),
         slug=slug,
     )
-    return render(request, 'pages/activity_detail.html', {'activity': activity})
+    base_related = published(
+        Activity.objects.exclude(pk=activity.pk).select_related('learning_phase')
+    )
+    related = []
+    if activity.learning_phase_id:
+        related = list(base_related.filter(learning_phase_id=activity.learning_phase_id)[:3])
+    if len(related) < 3:
+        extra_ids = {item.pk for item in related}
+        related.extend(
+            list(base_related.exclude(pk__in=extra_ids)[: 3 - len(related)])
+        )
+    return render(
+        request,
+        'pages/activity_detail.html',
+        {
+            'activity': activity,
+            'related': related,
+        },
+    )
 
 
 def _filter_choices():

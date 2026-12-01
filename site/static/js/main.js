@@ -55,4 +55,27 @@
   ) {
     applyMotion(true);
   }
+
+  const BRAILLE_PATTERNS = {
+    inicio: [1, 0, 0, 0, 0, 0],
+    acordar: [1, 0, 0, 0, 0, 1],
+    vestir: [1, 1, 0, 0, 0, 0],
+    cafe: [1, 0, 0, 1, 0, 0],
+    escola: [1, 0, 1, 0, 0, 0],
+    se: [0, 1, 1, 0, 1, 0],
+    a: [1, 0, 0, 0, 0, 0],
+    b: [1, 1, 0, 0, 0, 0],
+    c: [1, 0, 0, 1, 0, 0],
+    print: [1, 1, 1, 0, 0, 0],
+    equal: [0, 0, 1, 0, 0, 1],
+  };
+
+  document.querySelectorAll('.bc-cell[data-pattern]').forEach((cell) => {
+    if (cell.dataset.ready) return;
+    const bits = BRAILLE_PATTERNS[cell.dataset.pattern] || [0, 0, 0, 0, 0, 0];
+    cell.innerHTML = bits
+      .map((on, i) => `<span class="bc-dot${on ? ' is-on' : ''}" data-dot="${i + 1}"></span>`)
+      .join('');
+    cell.dataset.ready = '1';
+  });
 })();
