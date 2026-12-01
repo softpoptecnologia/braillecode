@@ -314,8 +314,3 @@ def demos_page(request):
 def app_page(request):
     page = published(PageContent.objects.filter(slug='aplicativo')).first()
     return render(request, 'pages/app.html', {'page': page})
-
-
-def ux_example_page(request):
-    """Protótipo visual isolado (inspiração Kodland) — não substitui a home."""
-    return render(request, 'pages/ux_example.html')
