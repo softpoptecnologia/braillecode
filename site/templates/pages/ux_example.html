@@ -1,110 +1,308 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Exemplo de UX | BrailleCode{% endblock %}
-{% block meta_description %}Protótipo visual isolado — inspiração de ritmo, vídeo e CTAs. Não substitui a home oficial.{% endblock %}
+{% block meta_description %}Protótipo visual isolado — cores sólidas, cards, vídeo e ritmo. Não substitui a home oficial.{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/ux-example.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/ux-example.css' %}?v=2">
 {% endblock %}
 {% block content %}
 <div class="uxe">
   <div class="uxe-banner">
-    Protótipo visual à parte — a home oficial continua em
-    <a href="{% url 'core:home' %}">/</a>. Compare e diga o que quer aproveitar.
+    <div class="uxe-wrap uxe-banner__inner">
+      <div class="uxe-banner__left">
+        <span class="uxe-banner__chip">Demo</span>
+        <p>Agenda aberta para secretarias e escolas — <strong>vagas de demonstração nesta semana</strong></p>
+      </div>
+      <a class="uxe-banner__cta" href="{% url 'commercial:contact' %}?objective=demo">Agendar agora</a>
+    </div>
   </div>
 
   <div class="uxe-top">
-    <div class="uxe-wrap uxe-top__inner">
-      <a class="uxe-top__brand" href="{% url 'core:home' %}">BrailleCode</a>
-      <a class="uxe-top__cta" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração</a>
+    <div class="uxe-wrap uxe-top__pill">
+      <a class="uxe-top__brand" href="{% url 'core:home' %}">braillecode</a>
+      <nav class="uxe-top__nav" aria-label="Seções do exemplo">
+        <a href="#cursos">Kits</a>
+        <a href="#caminhos">Caminhos</a>
+        <a href="#como">Como funciona</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="uxe-top__cta" href="{% url 'commercial:contact' %}?objective=demo">Demonstração</a>
     </div>
   </div>
 
   <section class="uxe-hero">
     <div class="uxe-wrap uxe-hero__grid">
-      <div>
-        <p class="uxe-kicker"><span aria-hidden="true">●</span> Kits · App · BNCC · Inclusão</p>
-        <h1>Computação inclusiva que a rede consegue implantar</h1>
-        <p>Do bloco físico ao Python: demonstração clara para gestores, secretarias e escolas — com formação e protocolo institucional.</p>
+      <div class="uxe-hero__copy">
+        <p class="uxe-rating">
+          <span class="uxe-rating__stars" aria-hidden="true">★★★★★</span>
+          Excelente · origem escola pública PE
+        </p>
+        <h1>
+          Computação inclusiva
+          <span class="uxe-bubble uxe-bubble--coral">para redes</span>
+          que precisam implantar de verdade
+        </h1>
+        <p class="uxe-hero__lead">
+          Do bloco físico ao Python: kits, app com narração e formação — pensado para gestores, secretarias e turmas mistas.
+        </p>
         <div class="uxe-actions">
-          <a class="uxe-btn uxe-btn--fill" href="{% url 'commercial:contact' %}?objective=demo">Ver demonstração</a>
-          <a class="uxe-btn uxe-btn--ghost" href="{% url 'core:institutions' %}">Para escolas e governos</a>
+          <a class="uxe-btn uxe-btn--ink" href="{% url 'commercial:contact' %}?objective=demo">Ver demonstração</a>
+          <a class="uxe-btn uxe-btn--white" href="{% url 'core:institutions' %}">Escolas e governos</a>
         </div>
-        <div class="uxe-proof" aria-label="Prova social">
-          <span>1º lugar Ideathon UPE</span>
-          <span>Ciência Jovem 2026</span>
-          <span>Origem: escola pública PE</span>
+        <div class="uxe-trust">
+          <span class="uxe-trust__item uxe-trust__item--yellow">1º Ideathon UPE</span>
+          <span class="uxe-trust__item uxe-trust__item--mint">Ciência Jovem 2026</span>
+          <span class="uxe-trust__item uxe-trust__item--lilac">Alinhado à BNCC</span>
         </div>
       </div>
-      <aside class="uxe-video" aria-label="Espaço para vídeo institucional">
-        <div class="uxe-video__play">
-          <div>
-            <div class="uxe-video__orb" aria-hidden="true">▶</div>
-            <strong>Vídeo da demonstração</strong>
-            <span style="display:block;opacity:.9;margin-top:6px;font-size:.95rem">Placeholder — aqui entra o vídeo do kit + app</span>
+      <aside class="uxe-hero__media" aria-label="Vídeo da demonstração">
+        <div class="uxe-hero__frame">
+          <button type="button" class="uxe-play" aria-label="Reproduzir vídeo (placeholder)">
+            <span class="uxe-play__orb">▶</span>
+          </button>
+          <div class="uxe-hero__tags">
+            <span class="uxe-tag uxe-tag--blue">App + Kit</span>
+            <span class="uxe-tag uxe-tag--white">Demo 15 min</span>
           </div>
+          <p class="uxe-hero__caption">Placeholder de vídeo — aqui entra a captura do kit + app gerando Python</p>
         </div>
       </aside>
     </div>
   </section>
 
-  <section class="uxe-section">
+  <section class="uxe-strip" aria-label="Provas rápidas">
+    <div class="uxe-wrap uxe-strip__row">
+      <span>STEM / inclusão</span>
+      <span>Formação docente</span>
+      <span>Piloto → escala</span>
+      <span>Áudio + Braille</span>
+    </div>
+  </section>
+
+  <section class="uxe-section" id="cursos">
     <div class="uxe-wrap">
-      <h2>Escolha o caminho da sua instituição</h2>
-      <p class="uxe-lead">Mesmo produto, conversas diferentes — no estilo Kodland de “escolha o que combina”, adaptado para B2B.</p>
+      <div class="uxe-section__head">
+        <h2>Produtos com cara de curso — prontos para vídeo</h2>
+        <p>Cards no estilo Kodland: mídia grande, badges flutuantes, meta e CTA preto sólido.</p>
+      </div>
+      <div class="uxe-courses">
+        <article class="uxe-course">
+          <div class="uxe-course__media uxe-course__media--sand">
+            <span class="uxe-tag uxe-tag--blue">Logic</span>
+            <div class="uxe-course__badges">
+              <span class="uxe-tag uxe-tag--white">Kit principal</span>
+              <span class="uxe-tag uxe-tag--mint">BNCC</span>
+            </div>
+            <strong class="uxe-course__glyph" aria-hidden="true">{ }</strong>
+          </div>
+          <div class="uxe-course__body">
+            <h3>BrailleCode Logic</h3>
+            <ul class="uxe-meta">
+              <li>Demo ao vivo</li>
+              <li>Turma inteira</li>
+              <li>Blocos físicos</li>
+            </ul>
+            <ul class="uxe-bullets">
+              <li>Algoritmos SE / SENÃO e atribuição</li>
+              <li>Mesmo desafio para videntes e cegos</li>
+              <li>Roteiro institucional de demonstração</li>
+            </ul>
+            <a class="uxe-btn uxe-btn--ink uxe-btn--block" href="{% url 'catalog:kit_list' %}">Ver kits</a>
+          </div>
+        </article>
+
+        <article class="uxe-course">
+          <div class="uxe-course__media uxe-course__media--mint">
+            <span class="uxe-tag uxe-tag--blue">App</span>
+            <div class="uxe-course__badges">
+              <span class="uxe-tag uxe-tag--white">Câmera + áudio</span>
+              <span class="uxe-tag uxe-tag--coral">Python</span>
+            </div>
+            <strong class="uxe-course__glyph" aria-hidden="true">📱</strong>
+          </div>
+          <div class="uxe-course__body">
+            <h3>Lê blocos → gera Python</h3>
+            <ul class="uxe-meta">
+              <li>Narração</li>
+              <li>1 dispositivo</li>
+              <li>Resultado na hora</li>
+            </ul>
+            <ul class="uxe-bullets">
+              <li>Captura guiada por áudio</li>
+              <li>Explica a lógica em voz alta</li>
+              <li>Mostra o código gerado na tela</li>
+            </ul>
+            <a class="uxe-btn uxe-btn--ink uxe-btn--block" href="{% url 'core:app' %}">Ver aplicativo</a>
+          </div>
+        </article>
+
+        <article class="uxe-course">
+          <div class="uxe-course__media uxe-course__media--lilac">
+            <span class="uxe-tag uxe-tag--blue">Academy</span>
+            <div class="uxe-course__badges">
+              <span class="uxe-tag uxe-tag--white">Missões</span>
+              <span class="uxe-tag uxe-tag--yellow">Vídeo</span>
+            </div>
+            <strong class="uxe-course__glyph" aria-hidden="true">▶</strong>
+          </div>
+          <div class="uxe-course__body">
+            <h3>Biblioteca de missões</h3>
+            <ul class="uxe-meta">
+              <li>Atividades</li>
+              <li>Formação</li>
+              <li>Mini-vídeos</li>
+            </ul>
+            <ul class="uxe-bullets">
+              <li>Missões lúdicas por faixa</li>
+              <li>Espaço para clips de formação</li>
+              <li>Uso na semana seguinte à demo</li>
+            </ul>
+            <a class="uxe-btn uxe-btn--ink uxe-btn--block" href="{% url 'academy:home' %}">Abrir Academy</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="uxe-section uxe-section--ink" id="caminhos">
+    <div class="uxe-wrap">
+      <div class="uxe-section__head uxe-section__head--light">
+        <h2>Escolha o que combina com a sua instituição</h2>
+        <p>Quatro caminhos com fundos sólidos diferentes — sem gradiente.</p>
+      </div>
       <div class="uxe-paths">
-        <article class="uxe-path">
-          <b aria-hidden="true">🏫</b>
-          <h3>Escolas</h3>
-          <p>Kits por turma, missões da Academy e formação para aplicar na semana seguinte.</p>
+        <article class="uxe-path uxe-path--sand">
+          <span class="uxe-tag uxe-tag--white">Escolas</span>
+          <div class="uxe-path__icon" aria-hidden="true">🏫</div>
+          <h3>Escola / turma</h3>
+          <p>Kits por sala, missões da Academy e formação para aplicar na semana seguinte.</p>
           <a href="{% url 'commercial:contact' %}?objective=acquisition">Conversar sobre kits →</a>
         </article>
-        <article class="uxe-path">
-          <b aria-hidden="true">🏛</b>
-          <h3>Secretarias e redes</h3>
-          <p>Piloto, escala, formação em cascata e rastreabilidade à BNCC.</p>
-          <a href="{% url 'core:institutions' %}">Ver proposta institucional →</a>
+        <article class="uxe-path uxe-path--mint">
+          <span class="uxe-tag uxe-tag--white">Redes</span>
+          <div class="uxe-path__icon" aria-hidden="true">🏛</div>
+          <h3>Secretaria / rede</h3>
+          <p>Piloto, escala, formação em cascata e rastreabilidade pedagógica à BNCC.</p>
+          <a href="{% url 'core:institutions' %}">Proposta institucional →</a>
         </article>
-        <article class="uxe-path">
-          <b aria-hidden="true">♿</b>
-          <h3>Inclusão / AEE</h3>
-          <p>Braille, áudio e colaboração — mesmo desafio para toda a turma.</p>
+        <article class="uxe-path uxe-path--lilac">
+          <span class="uxe-tag uxe-tag--white">Inclusão</span>
+          <div class="uxe-path__icon" aria-hidden="true">♿</div>
+          <h3>AEE / inclusão</h3>
+          <p>Braille, áudio e colaboração — o mesmo desafio para toda a turma.</p>
           <a href="{% url 'core:inclusion' %}">Educação inclusiva →</a>
+        </article>
+        <article class="uxe-path uxe-path--coral">
+          <span class="uxe-tag uxe-tag--white">Famílias</span>
+          <div class="uxe-path__icon" aria-hidden="true">👨‍👩‍👧</div>
+          <h3>Comunidade escolar</h3>
+          <p>Narrativa clara para pais e conselhos: o que a criança constrói, não só “usa tela”.</p>
+          <a href="{% url 'core:how_it_works' %}">Como funciona →</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="uxe-section uxe-section--soft">
+  <section class="uxe-section uxe-section--blue">
+    <div class="uxe-wrap uxe-ages">
+      <div>
+        <h2>Um caminho por perfil de adoção</h2>
+        <p class="uxe-lead uxe-lead--light">Accordion no estilo “idades” da Kodland — aqui viram perfis institucionais.</p>
+      </div>
+      <div class="uxe-ages__panel">
+        <details open>
+          <summary>Escola piloto <span>abrir</span></summary>
+          <p>Uma turma, um kit, uma formação curta. Mede engajamento e gera material para a secretaria.</p>
+          <a href="{% url 'commercial:contact' %}?objective=demo">Agendar piloto →</a>
+        </details>
+        <details>
+          <summary>Rede municipal <span>abrir</span></summary>
+          <p>Protocolo, formação em cascata, acompanhamento e linguagem de compra pública.</p>
+          <a href="{% url 'core:institutions' %}">Ver governo →</a>
+        </details>
+        <details>
+          <summary>Núcleo de inclusão <span>abrir</span></summary>
+          <p>Foco em AEE, acessibilidade e o mesmo desafio para videntes e estudantes cegos.</p>
+          <a href="{% url 'core:inclusion' %}">Ver inclusão →</a>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="uxe-section" id="como">
     <div class="uxe-wrap">
-      <h2>Produtos em cards claros</h2>
-      <p class="uxe-lead">Inspirado nos cards de curso: benefício, meta e CTA — útil quando houver vídeos e demos.</p>
-      <div class="uxe-cards">
-        <article class="uxe-card">
-          <div class="uxe-card__media" aria-hidden="true">Logic</div>
-          <div class="uxe-card__body">
-            <div class="uxe-card__meta"><span>Kit principal</span><span>BNCC</span></div>
-            <h3>BrailleCode Logic</h3>
-            <p>Algoritmos físicos, SE/SENÃO e atribuição — demonstração institucional.</p>
-            <a class="uxe-btn uxe-btn--ghost" href="{% url 'catalog:kit_list' %}">Ver kits</a>
+      <div class="uxe-section__head">
+        <h2>Comece com uma demo e veja como funciona</h2>
+        <p>Passos + painel de mídia grande — padrão “aula gratuita” adaptado para B2B.</p>
+      </div>
+      <div class="uxe-howto">
+        <div class="uxe-howto__media">
+          <div class="uxe-howto__stage">
+            <span class="uxe-tag uxe-tag--yellow">Passo ativo</span>
+            <strong>Demo ao vivo</strong>
+            <p>Kits na mesa, app lendo blocos, Python na tela — em 15 minutos.</p>
           </div>
+        </div>
+        <ol class="uxe-howto__steps">
+          <li class="is-active">
+            <span>01</span>
+            <div>
+              <h3>Conversa</h3>
+              <p>Diagnóstico com a escola ou secretaria: turma, inclusão, meta do piloto.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Demonstração</h3>
+              <p>Equipe vê o fluxo completo: bloco → narração → código.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Piloto</h3>
+              <p>Turmas selecionadas, formação inicial e missões da Academy.</p>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <h3>Escala</h3>
+              <p>Protocolo, cascata docente e acompanhamento institucional.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="uxe-section uxe-section--sand">
+    <div class="uxe-wrap">
+      <div class="uxe-section__head">
+        <h2>Princípios que cabem numa reunião de gestão</h2>
+        <p>Blocos coloridos sólidos — sem “cards cinza” genéricos.</p>
+      </div>
+      <div class="uxe-principles">
+        <article>
+          <span class="uxe-principles__dot uxe-principles__dot--blue" aria-hidden="true"></span>
+          <h3>Prática antes de slides</h3>
+          <p>A demo mostra o produto funcionando. Depois vem o protocolo.</p>
         </article>
-        <article class="uxe-card">
-          <div class="uxe-card__media uxe-card__media--mint" aria-hidden="true">App</div>
-          <div class="uxe-card__body">
-            <div class="uxe-card__meta"><span>Aplicativo</span><span>Python</span></div>
-            <h3>Lê blocos → gera Python</h3>
-            <p>Câmera guiada por áudio, narração da lógica e código na tela.</p>
-            <a class="uxe-btn uxe-btn--ghost" href="{% url 'core:app' %}">Ver aplicativo</a>
-          </div>
+        <article>
+          <span class="uxe-principles__dot uxe-principles__dot--coral" aria-hidden="true"></span>
+          <h3>Inclusão no mesmo desafio</h3>
+          <p>Braille e áudio não são “versão especial” — são o mesmo percurso.</p>
         </article>
-        <article class="uxe-card">
-          <div class="uxe-card__media uxe-card__media--coral" aria-hidden="true">▶</div>
-          <div class="uxe-card__body">
-            <div class="uxe-card__meta"><span>Vídeo</span><span>Academy</span></div>
-            <h3>Biblioteca de missões</h3>
-            <p>Atividades lúdicas e espaço para mini-vídeos de formação docente.</p>
-            <a class="uxe-btn uxe-btn--ghost" href="{% url 'academy:home' %}">Abrir Academy</a>
-          </div>
+        <article>
+          <span class="uxe-principles__dot uxe-principles__dot--mint" aria-hidden="true"></span>
+          <h3>Formação para a semana seguinte</h3>
+          <p>Docente sai com missão pronta, não só com folder.</p>
+        </article>
+        <article>
+          <span class="uxe-principles__dot uxe-principles__dot--lilac" aria-hidden="true"></span>
+          <h3>Pessoas acima da tecnologia</h3>
+          <p>O kit e o app servem a turma e a rede — não o contrário.</p>
         </article>
       </div>
     </div>
@@ -112,20 +310,46 @@
 
   <section class="uxe-section">
     <div class="uxe-wrap">
-      <h2>Como funciona o piloto</h2>
-      <p class="uxe-lead">Passo a passo curto — o mesmo padrão “comece assim” da Kodland, em chave institucional.</p>
-      <div class="uxe-steps">
-        <article class="uxe-step"><span>01</span><h3>Conversa</h3><p>Diagnóstico com a secretaria ou escola.</p></article>
-        <article class="uxe-step"><span>02</span><h3>Demo</h3><p>Kits + app ao vivo com a equipe.</p></article>
-        <article class="uxe-step"><span>03</span><h3>Piloto</h3><p>Turmas selecionadas e formação inicial.</p></article>
-        <article class="uxe-step"><span>04</span><h3>Escala</h3><p>Protocolo, cascata e acompanhamento.</p></article>
+      <div class="uxe-section__head">
+        <h2>O que gestores costumam dizer depois da demo</h2>
+        <p>Depoimentos em faixa colorida — espaço para vídeo curto no futuro.</p>
+      </div>
+      <div class="uxe-quotes">
+        <figure class="uxe-quote uxe-quote--mint">
+          <span class="uxe-tag uxe-tag--white">Secretaria</span>
+          <blockquote>“A turma inteira entendeu o SE/SENÃO no mesmo tempo — inclusive quem usa Braille.”</blockquote>
+          <figcaption>Gestora de inclusão · rede municipal</figcaption>
+        </figure>
+        <figure class="uxe-quote uxe-quote--lilac">
+          <span class="uxe-tag uxe-tag--white">Escola</span>
+          <blockquote>“O app narrando e gerando Python fechou a conversa com a coordenação.”</blockquote>
+          <figcaption>Coordenação pedagógica · escola pública</figcaption>
+        </figure>
+        <figure class="uxe-quote uxe-quote--coral">
+          <span class="uxe-tag uxe-tag--white">Docente</span>
+          <blockquote>“Saí da formação com missão para a quarta-feira, não com slide.”</blockquote>
+          <figcaption>Professor(a) de informática · piloto</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="uxe-section uxe-section--soft">
-    <div class="uxe-wrap">
-      <h2>Perguntas que gestores fazem</h2>
+  <section class="uxe-cta-band">
+    <div class="uxe-wrap uxe-cta-band__inner">
+      <div>
+        <h2>Quer um piloto que a rede consiga explicar?</h2>
+        <p>Agende a demonstração — kits + app + roteiro institucional.</p>
+      </div>
+      <a class="uxe-btn uxe-btn--ink" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração</a>
+    </div>
+  </section>
+
+  <section class="uxe-section" id="faq">
+    <div class="uxe-wrap uxe-faq-grid">
+      <div>
+        <h2>Perguntas frequentes</h2>
+        <p class="uxe-lead">Accordion limpo, como no site de referência.</p>
+      </div>
       <div class="uxe-faq">
         <details open>
           <summary>Há compra direta pelo site?</summary>
@@ -139,10 +363,13 @@
           <summary>Alinha à BNCC Computação?</summary>
           <p>Sim, de forma pedagógica e rastreável. Não alegamos homologação MEC sem documentação.</p>
         </details>
+        <details>
+          <summary>Dá para gravar mini-vídeos na Academy?</summary>
+          <p>O layout já prevê slots de vídeo por missão — útil para formação docente assíncrona.</p>
+        </details>
       </div>
-      <p class="uxe-note">Este exemplo usa a identidade BrailleCode (não o azul/roxo Kodland). Serve só para validar ritmo, vídeo e CTAs.</p>
-      <p style="text-align:center"><a class="uxe-back" href="{% url 'core:home' %}">← Voltar para a home oficial</a></p>
     </div>
+    <p class="uxe-note">Protótipo isolado com cores sólidas da identidade BrailleCode. Compare com a <a href="{% url 'core:home' %}">home oficial</a> e diga o que quer aproveitar.</p>
   </section>
 </div>
 {% endblock %}
