@@ -62,3 +62,22 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://braillecode.com.br,https://www.braillecode.c
 ## 5. Reiniciar
 
 **Salvar** / Restart na Python App.
+
+## Se o site não atualizar (404 em /painel/)
+
+O Pull do Git sozinho **não** atualiza a Python App. Rode no **Terminal SSH** do cPanel:
+
+```bash
+bash ~/repositories/braillecode/site/deploy_cpanel.sh
+```
+
+Isso faz: `git pull` → apaga/copia `apps`, `config`, `templates`, `static` → `migrate` → `seed_demo` → `collectstatic` → `touch tmp/restart.txt`.
+
+Confirme:
+
+```bash
+ls ~/braillecode.com.br/apps/painel
+grep painel ~/braillecode.com.br/config/urls.py
+```
+
+Se `apps/painel` não existir, o Git no servidor está atrasado — faça Pull + Deploy HEAD de novo e rode o script.
