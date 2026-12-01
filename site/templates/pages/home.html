@@ -273,5 +273,24 @@
   </div>
 </section>
 
-{% include 'components/cta_band.html' with title="Pronto para conversar?" body="Manifeste interesse institucional, solicite demonstração ou planeje um projeto-piloto." %}
+<section class="section" aria-labelledby="gov-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">ESCOLAS E GOVERNOS</p>
+      <h2 id="gov-title">Soluções para gestores, secretarias e redes</h2>
+      <p class="lead">Kits físicos, aplicativo, formação docente e rastreabilidade à BNCC — com protocolo institucional para piloto e escala. Sem compra direta pelo site.</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'core:institutions' %}">Para escolas e governos</a>
+        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=network">Solicitar proposta</a>
+      </div>
+    </div>
+    <div class="feature-stack">
+      <article><h3>Secretarias</h3><p>Implantação curricular, formação em cascata e acompanhamento da rede.</p></article>
+      <article><h3>Órgãos e programas</h3><p>Demonstração com kits e app; conversa para projetos-piloto de inclusão e educação digital.</p></article>
+      <article><h3>Escolas e AEE</h3><p>Mesmo percurso na sala regular e no atendimento especializado.</p></article>
+    </div>
+  </div>
+</section>
+
+{% include 'components/cta_band.html' with title="Pronto para conversar?" body="Manifeste interesse institucional, solicite demonstração ou planeje um projeto-piloto com a sua secretaria ou rede." %}
 {% endblock %}

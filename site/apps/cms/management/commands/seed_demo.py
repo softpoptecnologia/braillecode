@@ -110,7 +110,12 @@ class Command(BaseCommand):
             ('computacao-desplugada', 'Computação desplugada', 'Infraestrutura', 'Comece sem laboratório.'),
             ('educacao-inclusiva', 'Educação inclusiva', 'Acessibilidade', 'Experiências compartilhadas.'),
             ('para-educadores', 'Para educadores', 'Docência', 'Planos, metodologias e orientações.'),
-            ('para-escolas-e-governos', 'Para escolas e governos', 'Institucional', 'Computação inclusiva com kits físicos, Braille e BNCC — para escolas, secretarias e programas de inclusão.'),
+            (
+                'para-escolas-e-governos',
+                'Para escolas e governos',
+                'Soluções institucionais',
+                'Propostas para gestores, secretarias municipais e estaduais, redes de ensino e programas de inclusão — com kits físicos, Braille, aplicativo e rastreabilidade à BNCC.',
+            ),
             ('ciencia-e-inovacao', 'Ciência e inovação', 'Pesquisa', 'Da concepção na escola pública à atuação em educação e educação assistiva.'),
             ('quem-somos', 'Quem somos', 'Institucional', 'Missão, visão e valores da BrailleCode.'),
             ('contato', 'Fale com a BrailleCode', 'Comercial', 'Converse agora pelo WhatsApp ou envie uma solicitação institucional.'),
@@ -135,6 +140,33 @@ class Command(BaseCommand):
                     'published_at': timezone.now(),
                 },
             )
+
+        # Texto institucional / governamental (aparece em /para-escolas-e-governos/).
+        self._upsert(
+            PageContent,
+            {'slug': 'para-escolas-e-governos'},
+            {
+                'title': 'Para escolas e governos',
+                'eyebrow': 'Soluções institucionais',
+                'lead': (
+                    'Propostas para gestores, secretarias municipais e estaduais, redes de ensino '
+                    'e programas de inclusão — com kits físicos, Braille, aplicativo e rastreabilidade à BNCC.'
+                ),
+                'body': (
+                    'A BrailleCode foi pensada para a esfera pública e para redes de ensino que precisam '
+                    'de computação inclusiva com evidência pedagógica.\n\n'
+                    'Gestores e secretarias encontram um percurso completo: kits físicos com Braille, '
+                    'formação docente, atividades alinhadas à BNCC Computação e o aplicativo que lê a '
+                    'montagem, narra a lógica e gera Python — demonstrável em visita institucional.\n\n'
+                    'Não há compra direta pelo site. Geramos protocolo comercial, proposta e acompanhamento '
+                    'para piloto e escala na rede. Também dialogamos com órgãos e programas de governo '
+                    'interessados em inclusão e educação digital, com origem na escola pública de Garanhuns/PE '
+                    'e reconhecimento no Ideathon da UPE e na Ciência Jovem.'
+                ),
+                'status': PUBLISHED,
+                'published_at': timezone.now(),
+            },
+        )
 
     def _home(self):
         sections = [

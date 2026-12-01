@@ -5,7 +5,7 @@
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Soluções institucionais" }}</p>
     <h1>{{ page.title|default:"Para escolas e governos" }}</h1>
-    <p class="lead on-dark">{{ page.lead|default:"Computação inclusiva com kits físicos, Braille e rastreabilidade à BNCC — para escolas, secretarias e programas de inclusão." }}</p>
+    <p class="lead on-dark">{{ page.lead|default:"Propostas para gestores, secretarias municipais e estaduais, redes de ensino e programas de inclusão que desejam computação inclusiva com rastreabilidade à BNCC." }}</p>
     <div class="actions">
       <a class="btn" href="{% url 'commercial:contact' %}?objective=network">Solicitar proposta institucional</a>
       {% if whatsapp_url %}
@@ -15,10 +15,18 @@
   </div>
 </section>
 
+{% if page.body %}
 <section class="section">
+  <div class="wrap prose-page">
+    <div class="prose">{{ page.body|linebreaks }}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section{% if page.body %} section--lilac{% endif %}">
   <div class="wrap">
     <p class="eyebrow">Para quem é</p>
-    <h2>Três portas de entrada na rede</h2>
+    <h2>Quatro portas de entrada na esfera pública e na rede</h2>
     <div class="institution-grid">
       <article>
         <span>01</span>
@@ -33,10 +41,10 @@
       </article>
       <article>
         <span>02</span>
-        <h2 class="h3">Secretarias e redes</h2>
-        <p>Implantação curricular com rastreabilidade à BNCC Computação, formação em cascata e acompanhamento institucional.</p>
+        <h2 class="h3">Secretarias municipais e estaduais</h2>
+        <p>Implantação curricular com rastreabilidade à BNCC Computação, formação em cascata e acompanhamento institucional para a rede.</p>
         <ul class="plain-list">
-          <li>Mapa por eixo e habilidade</li>
+          <li>Mapa por eixo e habilidade oficial</li>
           <li>Piloto controlado antes da escala</li>
           <li>Protocolo comercial e de formação</li>
         </ul>
@@ -44,12 +52,23 @@
       </article>
       <article>
         <span>03</span>
-        <h2 class="h3">Programas de inclusão</h2>
+        <h2 class="h3">Órgãos e programas de governo</h2>
+        <p>Demonstração institucional com kits físicos, aplicativo (leitura dos blocos → Python) e proposta alinhada a políticas de inclusão e educação digital.</p>
+        <ul class="plain-list">
+          <li>Origem em escola pública (Garanhuns/PE)</li>
+          <li>Reconhecimento (Ideathon UPE, Ciência Jovem)</li>
+          <li>Conversa para projetos-piloto e escala</li>
+        </ul>
+        <a class="text-link" href="{% url 'commercial:contact' %}?objective=partnership">Falar com a equipe →</a>
+      </article>
+      <article>
+        <span>04</span>
+        <h2 class="h3">Programas de inclusão / AEE</h2>
         <p>Recursos táteis, visuais e sonoros para educação assistiva e experiências compartilhadas entre estudantes com e sem deficiência visual.</p>
         <ul class="plain-list">
           <li>Braille e alto contraste nos blocos</li>
           <li>Colaboração em duplas mistas</li>
-          <li>Foco pedagógico e inclusão na escola</li>
+          <li>Sem alegações terapêuticas indevidas</li>
         </ul>
         <a class="text-link" href="{% url 'commercial:contact' %}?objective=partnership">Conhecer a proposta →</a>
       </article>
@@ -57,7 +76,7 @@
   </div>
 </section>
 
-<section class="section section--lilac">
+<section class="section">
   <div class="wrap">
     <p class="eyebrow">Por que a BrailleCode</p>
     <h2>O que o governo e a rede ganham</h2>
@@ -68,7 +87,11 @@
       </article>
       <article>
         <h3>BNCC rastreável</h3>
-        <p>Exemplos por eixo (pensamento computacional, mundo digital e cultura digital) com habilidades oficiais citáveis.</p>
+        <p>Exemplos por eixo (pensamento computacional, mundo digital e cultura digital) com habilidades oficiais citáveis — sem alegar homologação MEC indevida.</p>
+      </article>
+      <article>
+        <h3>Aplicativo institucional</h3>
+        <p>Lê os blocos, narra a lógica e gera Python — demonstrável em visita técnica a escolas e secretarias.</p>
       </article>
       <article>
         <h3>Inclusão de verdade</h3>
@@ -79,48 +102,44 @@
         <p>Roteiros, missões da Academy e demonstrações para o professor conduzir com segurança.</p>
       </article>
       <article>
-        <h3>Infraestrutura flexível</h3>
-        <p>Começa desplugado e evolui para o percurso híbrido com o ecossistema digital BrailleCode.</p>
-      </article>
-      <article>
-        <h3>Origem escolar pública</h3>
-        <p>Nascida em Garanhuns/PE, com reconhecimento no Ideathon da UPE e Ciência Jovem 2026.</p>
+        <h3>Protocolo comercial</h3>
+        <p>Valores e compra são tratados em conversa institucional — com protocolo, acompanhamento e proposta para a rede.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--lilac">
   <div class="wrap">
     <p class="eyebrow">Implantação</p>
-    <h2>Como funciona o piloto</h2>
+    <h2>Como funciona o piloto na rede</h2>
     <ol class="quest-steps">
       <li class="quest-step">
         <span class="quest-step__num" aria-hidden="true">01</span>
         <div>
           <h3>Diagnóstico rápido</h3>
-          <p>Conversamos sobre turmas, AEE, infraestrutura e metas da rede.</p>
+          <p>Conversamos sobre turmas, AEE, infraestrutura, metas da secretaria e indicadores da rede.</p>
         </div>
       </li>
       <li class="quest-step">
         <span class="quest-step__num" aria-hidden="true">02</span>
         <div>
           <h3>Demonstração institucional</h3>
-          <p>Apresentamos kits, blocos Braille e uma atividade completa com a equipe pedagógica.</p>
+          <p>Apresentamos kits, blocos Braille, o aplicativo (câmera → narração → Python) e uma atividade completa.</p>
         </div>
       </li>
       <li class="quest-step">
         <span class="quest-step__num" aria-hidden="true">03</span>
         <div>
           <h3>Projeto-piloto</h3>
-          <p>Seleção de escolas/turmas, formação inicial e acompanhamento das primeiras missões.</p>
+          <p>Seleção de escolas/turmas, formação inicial e acompanhamento das primeiras missões com a equipe pedagógica.</p>
         </div>
       </li>
       <li class="quest-step">
         <span class="quest-step__num" aria-hidden="true">04</span>
         <div>
           <h3>Escala na rede</h3>
-          <p>Expansão com protocolo, formação em cascata e suporte comercial institucional.</p>
+          <p>Expansão com protocolo, formação em cascata, suporte comercial institucional e acompanhamento de resultados.</p>
         </div>
       </li>
     </ol>
@@ -152,5 +171,5 @@
   </div>
 </section>
 
-{% include 'components/cta_band.html' with title="Agende uma conversa institucional" body="Fale com a equipe sobre kits, formação e implantação — com protocolo e acompanhamento comercial." %}
+{% include 'components/cta_band.html' with title="Agende uma conversa com gestores e secretarias" body="Fale com a equipe sobre kits, aplicativo, formação e implantação — com protocolo comercial e acompanhamento institucional. Sem compra direta pelo site: geramos proposta e protocolo para a sua rede." %}
 {% endblock %}
