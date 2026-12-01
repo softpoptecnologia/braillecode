@@ -4,11 +4,11 @@ from apps.core.models import PublishableModel, SEOFields, SluggedModel
 
 
 class TeamMember(PublishableModel):
-    name = models.CharField(max_length=120)
-    role = models.CharField(max_length=120, blank=True)
-    bio = models.TextField(blank=True)
-    photo = models.ImageField(upload_to='institutional/team/', blank=True, null=True)
-    photo_ready = models.BooleanField(default=False)
+    name = models.CharField('nome', max_length=120)
+    role = models.CharField('cargo / função', max_length=120, blank=True)
+    bio = models.TextField('biografia', blank=True)
+    photo = models.ImageField('foto', upload_to='institutional/team/', blank=True, null=True)
+    photo_ready = models.BooleanField('foto pronta', default=False)
 
     class Meta:
         verbose_name = 'membro da equipe'
@@ -20,18 +20,19 @@ class TeamMember(PublishableModel):
 
 
 class Award(PublishableModel):
-    title = models.CharField(max_length=160)
-    year = models.PositiveIntegerField(blank=True, null=True)
-    description = models.TextField(blank=True)
+    title = models.CharField('título', max_length=160)
+    year = models.PositiveIntegerField('ano', blank=True, null=True)
+    description = models.TextField('descrição', blank=True)
     verification_note = models.CharField(
+        'nota de verificação',
         max_length=255,
         blank=True,
         help_text='Categoria oficial e registros a confirmar quando aplicável.',
     )
-    is_verified = models.BooleanField(default=False)
+    is_verified = models.BooleanField('verificado', default=False)
 
     class Meta:
-        verbose_name = 'premição'
+        verbose_name = 'premiação'
         verbose_name_plural = 'premiações'
         ordering = ['sort_order', '-year', 'title']
 
@@ -40,11 +41,11 @@ class Award(PublishableModel):
 
 
 class Event(PublishableModel):
-    title = models.CharField(max_length=160)
-    event_date = models.DateField(blank=True, null=True)
-    location = models.CharField(max_length=160, blank=True)
-    description = models.TextField(blank=True)
-    is_planned = models.BooleanField(default=True)
+    title = models.CharField('título', max_length=160)
+    event_date = models.DateField('data do evento', blank=True, null=True)
+    location = models.CharField('local', max_length=160, blank=True)
+    description = models.TextField('descrição', blank=True)
+    is_planned = models.BooleanField('evento planejado', default=True)
 
     class Meta:
         verbose_name = 'evento'
@@ -56,10 +57,15 @@ class Event(PublishableModel):
 
 
 class NewsItem(PublishableModel, SluggedModel, SEOFields):
-    title = models.CharField(max_length=180)
-    summary = models.TextField(blank=True)
-    body = models.TextField(blank=True)
-    cover_image = models.ImageField(upload_to='institutional/news/', blank=True, null=True)
+    title = models.CharField('título', max_length=180)
+    summary = models.TextField('resumo', blank=True)
+    body = models.TextField('texto', blank=True)
+    cover_image = models.ImageField(
+        'imagem de capa',
+        upload_to='institutional/news/',
+        blank=True,
+        null=True,
+    )
 
     class Meta:
         verbose_name = 'notícia'
@@ -75,8 +81,8 @@ class NewsItem(PublishableModel, SluggedModel, SEOFields):
 
 
 class InstitutionalValue(PublishableModel):
-    title = models.CharField(max_length=120)
-    description = models.TextField()
+    title = models.CharField('título', max_length=120)
+    description = models.TextField('descrição')
 
     class Meta:
         verbose_name = 'valor institucional'
@@ -93,9 +99,9 @@ class MissionVision(PublishableModel):
         VISION = 'vision', 'Visão'
         ORIGIN = 'origin', 'Origem'
 
-    kind = models.CharField(max_length=20, choices=Kind.choices, unique=True)
-    title = models.CharField(max_length=120)
-    body = models.TextField()
+    kind = models.CharField('tipo', max_length=20, choices=Kind.choices, unique=True)
+    title = models.CharField('título', max_length=120)
+    body = models.TextField('texto')
 
     class Meta:
         verbose_name = 'missão / visão / origem'

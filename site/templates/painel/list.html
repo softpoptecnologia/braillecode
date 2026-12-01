@@ -1,0 +1,81 @@
+{% extends 'painel/base.html' %}
+
+{% block title %}{{ model_meta.verbose_name_plural|capfirst }}{% endblock %}
+{% block page_title %}{{ model_meta.verbose_name_plural|capfirst }}{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item active">{{ model_meta.verbose_name_plural|capfirst }}</li>
+{% endblock %}
+
+{% block content %}
+{% include 'painel/_site_help.html' %}
+<div class="card">
+  <div class="card-header">
+    <div class="d-flex flex-wrap align-items-center justify-content-between">
+      <form class="form-inline" method="get">
+        <div class="input-group input-group-sm">
+          <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar…">
+          <div class="input-group-append">
+            <button class="btn btn-default" type="submit" title="Buscar"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+      </form>
+      <div class="btn-group btn-group-sm mt-2 mt-md-0">
+        {% if can_add %}
+        <a class="btn btn-primary" href="{% url 'painel:create' resource.app_label resource.model_name %}">
+          <i class="fas fa-plus"></i> Novo registro
+        </a>
+        {% endif %}
+        {% if resource.admin_link %}
+        <a class="btn btn-outline-secondary" href="{{ admin_changelist_url }}" target="_blank" rel="noopener">
+          Abrir no admin Django
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0 table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          {% for label in field_labels %}
+          <th>{{ label|capfirst }}</th>
+          {% endfor %}
+          <th style="width:160px">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for value in row.values %}
+          <td>{{ value }}</td>
+          {% endfor %}
+          <td>
+            {% if can_change %}
+            <a class="btn btn-xs btn-info" href="{% url 'painel:edit' resource.app_label resource.model_name row.obj.pk %}">Editar</a>
+            {% endif %}
+            {% if can_delete %}
+            <a class="btn btn-xs btn-danger" href="{% url 'painel:delete' resource.app_label resource.model_name row.obj.pk %}">Excluir</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ field_labels|length|add:1 }}" class="text-muted p-3">Nenhum registro encontrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div class="card-footer clearfix">
+    <ul class="pagination pagination-sm m-0 float-right">
+      {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ page_obj.previous_page_number }}">«</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?q={{ q }}&page={{ page_obj.next_page_number }}">»</a></li>
+      {% endif %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

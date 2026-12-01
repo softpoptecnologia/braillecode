@@ -4,8 +4,8 @@ from apps.core.models import PublishableModel, TimeStampedModel
 
 
 class SchoolStage(PublishableModel):
-    name = models.CharField(max_length=80, unique=True)
-    code = models.CharField(max_length=40, blank=True)
+    name = models.CharField('nome', max_length=80, unique=True)
+    code = models.CharField('código', max_length=40, blank=True)
 
     class Meta:
         verbose_name = 'etapa escolar'
@@ -21,9 +21,10 @@ class SchoolYear(PublishableModel):
         SchoolStage,
         on_delete=models.CASCADE,
         related_name='years',
+        verbose_name='etapa escolar',
     )
-    name = models.CharField(max_length=80)
-    code = models.CharField(max_length=40, blank=True)
+    name = models.CharField('nome', max_length=80)
+    code = models.CharField('código', max_length=40, blank=True)
 
     class Meta:
         verbose_name = 'ano escolar'
@@ -36,9 +37,9 @@ class SchoolYear(PublishableModel):
 
 
 class CurriculumAxis(PublishableModel):
-    name = models.CharField(max_length=120, unique=True)
-    description = models.TextField(blank=True)
-    focus_note = models.CharField(max_length=255, blank=True)
+    name = models.CharField('nome', max_length=120, unique=True)
+    description = models.TextField('descrição', blank=True)
+    focus_note = models.CharField('nota de foco', max_length=255, blank=True)
 
     class Meta:
         verbose_name = 'eixo curricular'
@@ -55,13 +56,15 @@ class Skill(PublishableModel):
         PENDING = 'pending', 'Pendente de verificação'
         PROPOSED = 'proposed', 'Associação pedagógica proposta'
 
-    code = models.CharField(max_length=40, unique=True)
-    description = models.TextField()
+    code = models.CharField('código', max_length=40, unique=True)
+    description = models.TextField('descrição')
     official_source = models.CharField(
+        'fonte oficial',
         max_length=255,
         default='Anexo ao Parecer CNE/CEB nº 2/2022',
     )
     source_url = models.URLField(
+        'URL da fonte',
         blank=True,
         default=(
             'https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/'
@@ -74,14 +77,17 @@ class Skill(PublishableModel):
         related_name='skills',
         null=True,
         blank=True,
+        verbose_name='ano / série',
     )
     axis = models.ForeignKey(
         CurriculumAxis,
         on_delete=models.PROTECT,
         related_name='skills',
+        verbose_name='eixo curricular',
     )
-    knowledge_object = models.CharField(max_length=160, blank=True)
+    knowledge_object = models.CharField('objeto de conhecimento', max_length=160, blank=True)
     verification_status = models.CharField(
+        'status de verificação',
         max_length=20,
         choices=VerificationStatus.choices,
         default=VerificationStatus.PENDING,
@@ -106,6 +112,7 @@ class PedagogicalLink(TimeStampedModel):
         related_name='pedagogical_links',
         null=True,
         blank=True,
+        verbose_name='kit',
     )
     learning_phase = models.ForeignKey(
         'catalog.LearningPhase',
@@ -113,6 +120,7 @@ class PedagogicalLink(TimeStampedModel):
         null=True,
         blank=True,
         related_name='pedagogical_links',
+        verbose_name='fase de aprendizagem',
     )
     activity = models.ForeignKey(
         'academy.Activity',
@@ -120,17 +128,20 @@ class PedagogicalLink(TimeStampedModel):
         related_name='pedagogical_links',
         null=True,
         blank=True,
+        verbose_name='atividade',
     )
     skill = models.ForeignKey(
         Skill,
         on_delete=models.CASCADE,
         related_name='pedagogical_links',
+        verbose_name='habilidade',
     )
-    assessment_note = models.TextField(blank=True)
+    assessment_note = models.TextField('nota de avaliação', blank=True)
     is_proposed_association = models.BooleanField(
+        'associação proposta (ainda não confirmada)',
         default=True,
         help_text=(
-            'True = associação pedagógica proposta, sem alegar homologação MEC.'
+            'Marcado = associação pedagógica proposta, sem alegar homologação MEC.'
         ),
     )
 

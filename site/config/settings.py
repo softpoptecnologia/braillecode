@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'apps.curriculum',
     'apps.institutional',
     'apps.commercial',
+    'apps.painel',
 ]
 
 MIDDLEWARE = [

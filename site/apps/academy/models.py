@@ -5,8 +5,8 @@ from apps.core.models import PublishableModel, SEOFields, SluggedModel
 
 
 class VideoCategory(PublishableModel, SluggedModel):
-    name = models.CharField(max_length=120)
-    description = models.TextField(blank=True)
+    name = models.CharField('nome', max_length=120)
+    description = models.TextField('descrição', blank=True)
 
     class Meta:
         verbose_name = 'categoria de vídeo'
@@ -26,17 +26,18 @@ class MiniVideo(PublishableModel, SluggedModel, SEOFields):
         VideoCategory,
         on_delete=models.PROTECT,
         related_name='videos',
+        verbose_name='categoria',
     )
-    title = models.CharField(max_length=160)
-    summary = models.TextField(blank=True)
-    duration_seconds = models.PositiveIntegerField(blank=True, null=True)
-    cover_image = models.ImageField(upload_to='academy/covers/', blank=True, null=True)
-    local_file = models.FileField(upload_to='academy/videos/', blank=True, null=True)
-    external_url = models.URLField(blank=True)
+    title = models.CharField('título', max_length=160)
+    summary = models.TextField('resumo', blank=True)
+    duration_seconds = models.PositiveIntegerField('duração (segundos)', blank=True, null=True)
+    cover_image = models.ImageField('imagem de capa', upload_to='academy/covers/', blank=True, null=True)
+    local_file = models.FileField('arquivo local', upload_to='academy/videos/', blank=True, null=True)
+    external_url = models.URLField('URL externa', blank=True)
     captions_text = models.TextField('legendas', blank=True)
     transcript = models.TextField('transcrição', blank=True)
     is_media_ready = models.BooleanField(
-        'mídia disponível para reprodução',
+        'mídia pronta para reprodução',
         default=False,
     )
     script_notes = models.TextField(
@@ -63,9 +64,9 @@ class MiniVideo(PublishableModel, SluggedModel, SEOFields):
 
 
 class LearningTrail(PublishableModel, SluggedModel, SEOFields):
-    title = models.CharField(max_length=160)
-    summary = models.TextField(blank=True)
-    level = models.CharField(max_length=80, blank=True)
+    title = models.CharField('título', max_length=160)
+    summary = models.TextField('resumo', blank=True)
+    level = models.CharField('nível', max_length=80, blank=True)
 
     class Meta:
         verbose_name = 'trilha'
@@ -91,21 +92,22 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         HYBRID = 'hybrid', 'Híbrida'
         DIGITAL = 'digital', 'Digital integrada'
 
-    title = models.CharField(max_length=160)
-    cover_art_label = models.CharField(max_length=40, blank=True)
-    accent_color = models.CharField(max_length=20, default='#c5d8ff')
-    cover_image = models.ImageField(upload_to='academy/activities/', blank=True, null=True)
-    summary = models.TextField()
-    objectives = models.TextField(blank=True)
-    duration_minutes = models.PositiveIntegerField(default=30)
-    materials = models.TextField(blank=True)
+    title = models.CharField('título', max_length=160)
+    cover_art_label = models.CharField('rótulo da capa', max_length=40, blank=True)
+    accent_color = models.CharField('cor de destaque', max_length=20, default='#c5d8ff')
+    cover_image = models.ImageField('imagem de capa', upload_to='academy/activities/', blank=True, null=True)
+    summary = models.TextField('resumo')
+    objectives = models.TextField('objetivos', blank=True)
+    duration_minutes = models.PositiveIntegerField('duração (minutos)', default=30)
+    materials = models.TextField('materiais', blank=True)
     steps = models.TextField('passo a passo', blank=True)
     pedagogical_notes = models.TextField('orientações pedagógicas', blank=True)
-    accessibility_notes = models.TextField(blank=True)
-    challenges = models.TextField(blank=True)
-    assessment = models.TextField(blank=True)
-    level = models.CharField(max_length=20, choices=Level.choices, default=Level.INTRO)
+    accessibility_notes = models.TextField('notas de acessibilidade', blank=True)
+    challenges = models.TextField('desafios', blank=True)
+    assessment = models.TextField('avaliação', blank=True)
+    level = models.CharField('nível', max_length=20, choices=Level.choices, default=Level.INTRO)
     modality = models.CharField(
+        'modalidade',
         max_length=20,
         choices=Modality.choices,
         default=Modality.UNPLUGGED,
@@ -116,6 +118,7 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         null=True,
         blank=True,
         related_name='activities',
+        verbose_name='etapa escolar',
     )
     school_year = models.ForeignKey(
         'curriculum.SchoolYear',
@@ -123,6 +126,7 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         null=True,
         blank=True,
         related_name='activities',
+        verbose_name='ano / série',
     )
     kit = models.ForeignKey(
         'catalog.Kit',
@@ -130,6 +134,7 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         null=True,
         blank=True,
         related_name='activities',
+        verbose_name='kit',
     )
     learning_phase = models.ForeignKey(
         'catalog.LearningPhase',
@@ -137,18 +142,22 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         null=True,
         blank=True,
         related_name='activities',
+        verbose_name='fase de aprendizagem',
     )
     curriculum_axes = models.ManyToManyField(
         'curriculum.CurriculumAxis',
         blank=True,
         related_name='activities',
+        verbose_name='eixos curriculares',
     )
     skills = models.ManyToManyField(
         'curriculum.Skill',
         blank=True,
         related_name='activities',
+        verbose_name='habilidades',
     )
     accessibility_tags = models.CharField(
+        'tags de acessibilidade',
         max_length=255,
         blank=True,
         help_text='Ex.: tátil, visual, sonora, colaboração',
@@ -159,15 +168,17 @@ class Activity(PublishableModel, SluggedModel, SEOFields):
         null=True,
         blank=True,
         related_name='activities',
+        verbose_name='vídeo',
     )
-    video_script = models.TextField(blank=True)
-    transcript = models.TextField(blank=True)
+    video_script = models.TextField('roteiro do vídeo', blank=True)
+    transcript = models.TextField('transcrição', blank=True)
     trails = models.ManyToManyField(
         LearningTrail,
         blank=True,
         related_name='activities',
+        verbose_name='trilhas',
     )
-    topic = models.CharField(max_length=80, blank=True)
+    topic = models.CharField('tópico', max_length=80, blank=True)
 
     class Meta:
         verbose_name = 'atividade'

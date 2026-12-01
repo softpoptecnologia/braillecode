@@ -1,0 +1,21 @@
+{% if resource.site_help %}
+<div class="alert alert-info painel-help">
+  <h5 class="mb-2"><i class="fas fa-map-marker-alt"></i> Onde isso aparece no site</h5>
+  <p class="mb-2">{{ resource.site_help }}</p>
+  {% if resource.site_urls %}
+  <p class="mb-0 small">
+    <strong>Endereços:</strong>
+    {% for u in resource.site_urls %}
+      {% if u|slice:":1" == "/" %}
+        <a href="{{ u }}" target="_blank" rel="noopener">{{ u }}</a>{% if not forloop.last %}, {% endif %}
+      {% else %}
+        <span class="text-muted">{{ u }}</span>{% if not forloop.last %}, {% endif %}
+      {% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
+  <p class="mb-0 mt-2 small text-muted">
+    Dica: em quase todos os conteúdos, só registros com status <strong>Publicado</strong> saem no site.
+  </p>
+</div>
+{% endif %}

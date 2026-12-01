@@ -1,0 +1,70 @@
+{% extends 'painel/base.html' %}
+
+{% block title %}{% if is_create %}Novo{% else %}Editar{% endif %} {{ model_meta.verbose_name }}{% endblock %}
+{% block page_title %}{% if is_create %}Novo{% else %}Editar{% endif %} {{ model_meta.verbose_name }}{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'painel:list' resource.app_label resource.model_name %}">{{ model_meta.verbose_name_plural|capfirst }}</a></li>
+<li class="breadcrumb-item active">{% if is_create %}Novo{% else %}Editar{% endif %}</li>
+{% endblock %}
+
+{% block content %}
+{% include 'painel/_site_help.html' %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card card-primary">
+      <div class="card-header">
+        <h3 class="card-title">{{ model_meta.verbose_name|capfirst }}</h3>
+      </div>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="card-body">
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+          {% for field in form %}
+          <div class="form-group">
+            {% if field.field.widget.input_type == 'checkbox' %}
+            <div class="form-check">
+              {{ field }}
+              <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            </div>
+            {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+            {% endif %}
+            {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <div class="card-footer">
+          <button type="submit" class="btn btn-primary">Salvar alterações</button>
+          <a href="{% url 'painel:list' resource.app_label resource.model_name %}" class="btn btn-default">Voltar à lista</a>
+          {% if admin_object_url %}
+          <a href="{{ admin_object_url }}" class="btn btn-outline-secondary float-right" target="_blank" rel="noopener">Abrir no admin Django</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if status_history %}
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Histórico de status</h3></div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for h in status_history %}
+          <li class="list-group-item">
+            <div class="small text-muted">{{ h.created_at|date:"d/m/Y H:i" }}{% if h.changed_by %} · {{ h.changed_by }}{% endif %}</div>
+            <div>{{ h.get_from_status_display }} → <strong>{{ h.get_to_status_display }}</strong></div>
+            {% if h.note %}<div class="small">{{ h.note }}</div>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

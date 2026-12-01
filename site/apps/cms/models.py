@@ -10,25 +10,28 @@ from apps.core.models import PublishableModel, SEOFields, TimeStampedModel
 class SiteSettings(TimeStampedModel):
     """Configuração singleton da plataforma."""
 
-    site_name = models.CharField(max_length=120, default='BrailleCode')
+    site_name = models.CharField('nome do site', max_length=120, default='BrailleCode')
     tagline = models.CharField(
+        'slogan',
         max_length=255,
         default='Todo estudante pode aprender computação.',
     )
     support_sentence = models.TextField(
+        'frase de apoio',
         default=(
             'Transformamos o ensino de computação em experiências físicas, '
             'digitais e sensoriais, criando novas possibilidades de aprendizagem para todos.'
         ),
     )
-    contact_email = models.EmailField(blank=True)
+    contact_email = models.EmailField('e-mail de contato', blank=True)
     whatsapp_number = models.CharField(
         'WhatsApp (somente dígitos com DDI)',
         max_length=20,
         blank=True,
-        help_text='Ex.: 5581999999999. Deixe vazio para ocultar o botão público. Pode vir de WHATSAPP_NUMBER no .env.',
+        help_text='Ex.: 5581999999999. Deixe vazio para ocultar o botão público.',
     )
     whatsapp_default_message = models.CharField(
+        'mensagem padrão do WhatsApp',
         max_length=255,
         default=(
             'Olá! Gostaria de conhecer as soluções educacionais da BrailleCode '
@@ -36,6 +39,7 @@ class SiteSettings(TimeStampedModel):
         ),
     )
     privacy_summary = models.TextField(
+        'resumo de privacidade',
         blank=True,
         default=(
             'Coletamos apenas dados institucionais necessários para responder '
@@ -44,10 +48,14 @@ class SiteSettings(TimeStampedModel):
         ),
     )
     footer_text = models.CharField(
+        'texto do rodapé',
         max_length=255,
         default='Tecnologia educacional inclusiva · Pernambuco, Brasil',
     )
-    show_accessibility_toolbar = models.BooleanField(default=True)
+    show_accessibility_toolbar = models.BooleanField(
+        'exibir barra de acessibilidade',
+        default=True,
+    )
 
     class Meta:
         verbose_name = 'configuração do site'
@@ -70,7 +78,6 @@ class SiteSettings(TimeStampedModel):
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         updates = []
-        # .env preenche apenas quando o CMS ainda está vazio (não sobrescreve limpeza manual).
         env_wa = re.sub(r'\D', '', os.getenv('WHATSAPP_NUMBER', '') or '')
         if env_wa and not obj.whatsapp_number:
             obj.whatsapp_number = env_wa
@@ -86,32 +93,39 @@ class SiteSettings(TimeStampedModel):
 
 class HomeSection(PublishableModel, SEOFields):
     class SectionKey(models.TextChoices):
-        HERO = 'hero', 'Hero'
+        HERO = 'hero', 'Abertura (hero)'
         PROBLEM = 'problem', 'Problema educacional'
         SOLUTION = 'solution', 'Solução'
         KITS = 'kits', 'Kits'
-        LEARNING = 'learning', 'Aprendizagem'
+        LEARNING = 'learning', 'Jornada / aprendizagem'
         INCLUSION = 'inclusion', 'Inclusão'
         BNCC = 'bncc', 'BNCC'
-        UNPLUGGED = 'unplugged', 'Desplugada'
-        SCIENCE = 'science', 'Ciência'
+        UNPLUGGED = 'unplugged', 'Computação desplugada'
+        SCIENCE = 'science', 'Ciência e inovação'
         ACTIVITIES = 'activities', 'Atividades'
         CTA = 'cta', 'Chamada comercial'
         CUSTOM = 'custom', 'Personalizada'
 
-    key = models.CharField(max_length=40, choices=SectionKey.choices, unique=True)
-    eyebrow = models.CharField(max_length=120, blank=True)
-    title = models.CharField(max_length=200)
-    subtitle = models.TextField(blank=True)
-    body = models.TextField(blank=True)
-    primary_cta_label = models.CharField(max_length=80, blank=True)
-    primary_cta_url = models.CharField(max_length=200, blank=True)
-    secondary_cta_label = models.CharField(max_length=80, blank=True)
-    secondary_cta_url = models.CharField(max_length=200, blank=True)
+    key = models.CharField(
+        'chave da seção',
+        max_length=40,
+        choices=SectionKey.choices,
+        unique=True,
+        help_text='Define qual faixa da página inicial este bloco alimenta.',
+    )
+    eyebrow = models.CharField('chapéu / etiqueta', max_length=120, blank=True)
+    title = models.CharField('título', max_length=200)
+    subtitle = models.TextField('subtítulo', blank=True)
+    body = models.TextField('texto', blank=True)
+    primary_cta_label = models.CharField('texto do botão principal', max_length=80, blank=True)
+    primary_cta_url = models.CharField('link do botão principal', max_length=200, blank=True)
+    secondary_cta_label = models.CharField('texto do botão secundário', max_length=80, blank=True)
+    secondary_cta_url = models.CharField('link do botão secundário', max_length=200, blank=True)
     media_slot_label = models.CharField(
+        'rótulo do espaço de mídia',
         max_length=120,
         blank=True,
-        help_text='Área administrável para foto/vídeo real futuro.',
+        help_text='Área reservada para foto ou vídeo real.',
     )
 
     class Meta:
@@ -124,14 +138,15 @@ class HomeSection(PublishableModel, SEOFields):
 
 
 class Banner(PublishableModel):
-    title = models.CharField(max_length=160)
-    subtitle = models.CharField(max_length=255, blank=True)
-    cta_label = models.CharField(max_length=80, blank=True)
-    cta_url = models.CharField(max_length=200, blank=True)
+    title = models.CharField('título', max_length=160)
+    subtitle = models.CharField('subtítulo', max_length=255, blank=True)
+    cta_label = models.CharField('texto do botão', max_length=80, blank=True)
+    cta_url = models.CharField('link do botão', max_length=200, blank=True)
     tone = models.CharField(
+        'tom visual',
         max_length=40,
         default='award',
-        help_text='Identificador visual (award, info, cta).',
+        help_text='Identificador visual: award (prêmio), info ou cta.',
     )
 
     class Meta:
@@ -144,14 +159,15 @@ class Banner(PublishableModel):
 
 
 class CTABlock(PublishableModel):
-    title = models.CharField(max_length=160)
-    body = models.TextField(blank=True)
-    button_label = models.CharField(max_length=80)
-    button_url = models.CharField(max_length=200)
+    title = models.CharField('título', max_length=160)
+    body = models.TextField('texto', blank=True)
+    button_label = models.CharField('texto do botão', max_length=80)
+    button_url = models.CharField('link do botão', max_length=200)
     page_slug = models.CharField(
+        'slug da página (onde aparece)',
         max_length=80,
         blank=True,
-        help_text='Opcional: restringe exibição a uma página (ex.: kits).',
+        help_text='Vazio ou “home” = página inicial; “instituicoes” = escolas e governos.',
     )
 
     class Meta:
@@ -164,9 +180,9 @@ class CTABlock(PublishableModel):
 
 
 class FAQ(PublishableModel):
-    question = models.CharField(max_length=255)
-    answer = models.TextField()
-    category = models.CharField(max_length=80, blank=True)
+    question = models.CharField('pergunta', max_length=255)
+    answer = models.TextField('resposta')
+    category = models.CharField('categoria', max_length=80, blank=True)
 
     class Meta:
         verbose_name = 'pergunta frequente'
@@ -184,19 +200,19 @@ class MediaAsset(PublishableModel):
         DOCUMENT = 'document', 'Documento'
         SLOT = 'slot', 'Área reservada'
 
-    title = models.CharField(max_length=160)
-    media_type = models.CharField(max_length=20, choices=MediaType.choices)
-    file = models.FileField(upload_to='cms/media/', blank=True, null=True)
-    external_url = models.URLField(blank=True)
-    alt_text = models.CharField(max_length=255, blank=True)
-    caption = models.CharField(max_length=255, blank=True)
-    transcript = models.TextField(blank=True)
+    title = models.CharField('título', max_length=160)
+    media_type = models.CharField('tipo de mídia', max_length=20, choices=MediaType.choices)
+    file = models.FileField('arquivo', upload_to='cms/media/', blank=True, null=True)
+    external_url = models.URLField('URL externa', blank=True)
+    alt_text = models.CharField('texto alternativo', max_length=255, blank=True)
+    caption = models.CharField('legenda', max_length=255, blank=True)
+    transcript = models.TextField('transcrição', blank=True)
     is_ready = models.BooleanField(
         'conteúdo disponível',
         default=False,
-        help_text='Se falso, a interface indica que o conteúdo está em preparação.',
+        help_text='Se desmarcado, a interface indica que o conteúdo ainda está em preparação.',
     )
-    slot_key = models.CharField(max_length=80, blank=True, db_index=True)
+    slot_key = models.CharField('chave do slot', max_length=80, blank=True, db_index=True)
 
     class Meta:
         verbose_name = 'mídia'
@@ -210,12 +226,16 @@ class MediaAsset(PublishableModel):
 class PageContent(PublishableModel, SEOFields):
     """Conteúdo administrável de páginas institucionais."""
 
-    slug = models.SlugField(unique=True)
-    title = models.CharField(max_length=160)
-    eyebrow = models.CharField(max_length=120, blank=True)
-    lead = models.TextField(blank=True)
-    body = models.TextField(blank=True)
-    template_hint = models.CharField(max_length=80, blank=True)
+    slug = models.SlugField(
+        'slug (URL)',
+        unique=True,
+        help_text='Ex.: quem-somos, bncc-computacao, privacidade.',
+    )
+    title = models.CharField('título', max_length=160)
+    eyebrow = models.CharField('chapéu / etiqueta', max_length=120, blank=True)
+    lead = models.TextField('lead / introdução', blank=True)
+    body = models.TextField('texto principal', blank=True)
+    template_hint = models.CharField('dica de template', max_length=80, blank=True)
 
     class Meta:
         verbose_name = 'conteúdo de página'

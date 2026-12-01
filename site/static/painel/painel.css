@@ -1,0 +1,66 @@
+:root {
+  --bc-navy: #18243a;
+  --bc-blue: #1648d5;
+  --bc-yellow: #ffda50;
+}
+
+.main-sidebar {
+  background-color: var(--bc-navy) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: var(--bc-blue) !important;
+  color: #fff !important;
+}
+
+.brand-link {
+  border-bottom-color: rgba(255, 255, 255, .08) !important;
+}
+
+.btn-primary,
+.badge-primary,
+.bg-primary,
+.card-primary:not(.card-outline) > .card-header,
+.page-item.active .page-link {
+  background-color: var(--bc-blue) !important;
+  border-color: var(--bc-blue) !important;
+}
+
+.painel-login {
+  background: linear-gradient(160deg, #18243a 0%, #243556 55%, #1a2740 100%);
+}
+
+.painel-login .login-logo,
+.painel-login .login-logo a {
+  color: #fff;
+}
+
+.painel-login .login-logo img {
+  display: block;
+  margin: 0 auto 10px;
+  mix-blend-mode: multiply;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.btn-xs {
+  padding: .15rem .4rem;
+  font-size: .75rem;
+}
+
+.painel-help {
+  border-left: 4px solid var(--bc-blue);
+  background: #eef3ff;
+  color: #1b2a44;
+}
+
+.painel-help h5 {
+  font-size: 1rem;
+  font-weight: 700;
+}

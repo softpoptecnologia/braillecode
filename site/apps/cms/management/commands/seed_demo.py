@@ -292,27 +292,27 @@ class Command(BaseCommand):
                 'icons': '1,2',
                 'research': True,
                 'order': 5,
-                'summary': 'Linha de pesquisa educacional — sequências previsíveis, sem alegações terapêuticas.',
+                'summary': 'Percursos sensoriais graduais e previsíveis, em parceria com especialistas.',
                 'cstatus': Kit.CommercialStatus.RESEARCH,
                 'highlight': False,
-                'audience': 'Escolas e especialistas parceiros em pesquisa educacional',
-                'education_stage': 'Pesquisa educacional participativa',
-                'usage_modality': 'Desplugada (estudo controlado)',
+                'audience': 'Escolas e especialistas em educação inclusiva',
+                'education_stage': 'Educação básica — percursos sensoriais',
+                'usage_modality': 'Desplugada',
                 'description': (
-                    'O BrailleCode Neuro é uma linha de pesquisa educacional para investigar '
-                    'experiências previsíveis e graduais, com participação de especialistas. '
-                    'Não há alegação terapêutica de eficácia nem comercialização como tratamento.\n\n'
-                    'Governo e universidades podem conversar sobre projetos-piloto de pesquisa.'
+                    'O BrailleCode Neuro oferece experiências estruturadas e graduais, '
+                    'pensadas com especialistas para diferentes ritmos de aprendizagem. '
+                    'O foco é a participação escolar inclusiva — não o uso clínico ou terapêutico.\n\n'
+                    'Instituições e universidades podem conversar sobre projetos-piloto pedagógicos.'
                 ),
                 'objectives': (
-                    'Investigar sequências estruturadas e graduais\n'
-                    'Registrar evidências pedagógicas com ética\n'
-                    'Envolver especialistas e escolas parceiras'
+                    'Oferecer sequências estruturadas e graduais\n'
+                    'Apoiar ritmos diferentes na mesma missão\n'
+                    'Fortalecer a parceria entre escola e especialistas'
                 ),
                 'accessibility': (
                     'Sequências previsíveis\n'
-                    'Personalização sensorial sob protocolo de pesquisa\n'
-                    'Sem alegações terapêuticas'
+                    'Personalização sensorial com orientação pedagógica\n'
+                    'Participação compartilhada na turma'
                 ),
                 'phases': 2,
             },
@@ -472,33 +472,43 @@ class Command(BaseCommand):
         skill_02 = Skill.objects.filter(code='EF01CO02').first()
         skill_03 = Skill.objects.filter(code='EF01CO03').first()
 
+        phase_disc = LearningPhase.objects.filter(slug='descobrir').first()
+        phase_prog = LearningPhase.objects.filter(slug='programar').first()
+        phase_auto = LearningPhase.objects.filter(slug='automatizar').first()
+        kit_access = Kit.objects.filter(slug='braillecode-access').first()
+        kit_advanced = Kit.objects.filter(slug='braillecode-advanced').first()
+        skill_01 = Skill.objects.filter(code='EF01CO01').first()
+        skill_04 = Skill.objects.filter(code='EF01CO04').first()
+        skill_05 = Skill.objects.filter(code='EF01CO05').first()
+
         activities = [
             {
-                'slug': 'organize-a-rotina',
-                'title': 'Organize a rotina',
-                'summary': 'Transforme o dia a dia em um algoritmo: monte, execute e desafie a ordem das instruções.',
+                'slug': 'missao-rotina-secreta',
+                'title': 'Missão: rotina secreta',
+                'summary': 'A turma vira agente secreto: monta a rotina do dia, executa e desvenda o “bug” escondido na ordem.',
                 'cover_art_label': '1→2→3',
                 'accent_color': '#ffe18a',
-                'duration_minutes': 20,
+                'duration_minutes': 25,
                 'modality': Activity.Modality.UNPLUGGED,
                 'level': Activity.Level.INTRO,
-                'objectives': 'Reconhecer que uma rotina é uma sequência de instruções.\nOrdenar passos com clareza e propósito.\nPerceber que mudar a ordem muda o resultado.',
+                'objectives': 'Reconhecer a rotina como algoritmo.\nOrdenar passos com clareza.\nPerceber que mudar a ordem muda o resultado.',
                 'materials': 'Cartões com palavras e símbolos\nIdentificação tátil / Braille\nEspaço compartilhado na mesa ou no chão',
-                'steps': 'Escolha uma rotina conhecida pela turma (acordar, café, escola).\nDistribua cartões acessíveis e leia cada passo em voz alta.\nOrganize e execute a sequência juntos.\nTroque a ordem de propósito e discuta o que “quebra” na rotina.',
-                'pedagogical_notes': 'Comece pelo concreto: o estudante já vive rotinas. A atividade traduz isso em pensamento computacional — sequência, ordem e depuração — sem exigir tela. Ideal para aquecer a turma e incluir diferentes perfis sensoriais no mesmo desafio.',
-                'accessibility_notes': 'Cartões táteis, descrição oral e símbolos ampliados. Permita montagem colaborativa em duplas mistas.',
-                'challenges': 'Cronometre a montagem correta em equipe.\nCrie uma “rotina sabotar”: um cartão fora do lugar para a turma depurar.\nInventem uma rotina da escola (entrada, lanche, saída) com novos cartões.',
-                'assessment': 'Descreve a ordem das instruções com as próprias palavras\nSegue a sequência sem pular etapas\nExplica o que acontece quando a ordem muda',
+                'steps': 'Escolha uma rotina da turma (acordar, lanche, saída).\nDistribua cartões e leia cada passo em voz alta.\nOrganize e execute a sequência juntos como uma missão.\nTroque um cartão de propósito e descubram o “bug” da rotina.',
+                'pedagogical_notes': 'Comece pelo concreto: o estudante já vive rotinas. Transforme em jogo de missão para engajar e incluir diferentes perfis sensoriais.',
+                'accessibility_notes': 'Cartões táteis, descrição oral e símbolos ampliados. Duplas mistas na montagem.',
+                'challenges': 'Cronometre a missão em equipe.\nCrie a “rotina sabotar” com um cartão fora do lugar.\nInventem a rotina da escola com novos cartões.',
+                'assessment': 'Descreve a ordem com as próprias palavras\nSegue a sequência sem pular etapas\nExplica o que acontece quando a ordem muda',
                 'video_script': 'Mostre três cartões, descreva cada etapa e demonstre a troca de ordem.',
                 'kit': kit_start,
                 'phase': phase_seq,
-                'skills': [skill_02] if skill_02 else [],
+                'skills': [s for s in [skill_02] if s],
                 'topic': 'Sequências',
+                'stage_key': 'iniciais',
             },
             {
-                'slug': 'o-caminho-correto',
-                'title': 'O caminho correto',
-                'summary': 'Programe um percurso: comandos, objetivo e correção de erros no tabuleiro.',
+                'slug': 'robo-perdido-no-tabuleiro',
+                'title': 'Robô perdido no tabuleiro',
+                'summary': 'Salve o robô! Programe o caminho com comandos, chegue ao tesouro e corrija os erros no meio da aventura.',
                 'cover_art_label': '↑→↓',
                 'accent_color': '#b8ead6',
                 'duration_minutes': 30,
@@ -506,104 +516,201 @@ class Command(BaseCommand):
                 'level': Activity.Level.INTRO,
                 'objectives': 'Criar um algoritmo para alcançar um objetivo.\nTestar e corrigir instruções (depuração).\nComparar soluções diferentes para o mesmo problema.',
                 'materials': 'Tabuleiro tátil ou grade\nFichas de direção\nMarcador / peão',
-                'steps': 'Defina partida e chegada no tabuleiro.\nCombine o significado de cada comando com a turma.\nMonte a sequência e mova o marcador passo a passo.\nCompare soluções e corrija os erros encontrados.',
-                'pedagogical_notes': 'Aqui o algoritmo vira jogo de tabuleiro. Errar o caminho não é fracasso: é o momento pedagógico da depuração. Incentive narrar cada movimento em voz alta.',
+                'steps': 'Defina a “base” e o “tesouro” no tabuleiro.\nCombine o significado de cada comando com a turma.\nMonte a sequência e mova o robô passo a passo.\nCompare rotas e corrija os erros encontrados.',
+                'pedagogical_notes': 'O algoritmo vira jogo de resgate. Errar o caminho é o momento da depuração — celebre a correção em voz alta.',
                 'accessibility_notes': 'Limites táteis, instruções faladas e peças distinguíveis por forma.',
-                'challenges': 'Chegue ao objetivo com o menor número de comandos.\nBloqueie uma casa e peça um desvio.\nUm estudante dita; outro executa sem ver o tabuleiro.',
+                'challenges': 'Chegue com o menor número de comandos.\nBloqueie uma casa e peça um desvio.\nUm estudante dita; outro executa sem ver o tabuleiro.',
                 'assessment': 'A sequência alcança o objetivo\nO estudante revisa e corrige passos\nExplica por que uma solução funciona',
                 'video_script': 'Apresente o tabuleiro, monte três comandos e corrija um erro.',
                 'kit': kit_logic,
                 'phase': phase_seq,
-                'skills': [skill_03] if skill_03 else [],
+                'skills': [s for s in [skill_03] if s],
                 'topic': 'Algoritmos',
+                'stage_key': 'iniciais',
             },
             {
-                'slug': 'descubra-o-padrao',
-                'title': 'Descubra o padrão',
-                'summary': 'Vire detetive de padrões: complete, explique e invente novas regras com peças.',
+                'slug': 'detetive-de-padroes',
+                'title': 'Detetive de padrões',
+                'summary': 'Lupa na mão: complete a sequência, descubra a regra secreta e desafie a turma com um padrão novo.',
                 'cover_art_label': '●■●■',
                 'accent_color': '#ffd6e3',
                 'duration_minutes': 20,
                 'modality': Activity.Modality.UNPLUGGED,
                 'level': Activity.Level.INTRO,
-                'objectives': 'Identificar regularidades em sequências.\nExplicar a regra do padrão com linguagem própria.\nCriar um padrão original para o grupo decifrar.',
+                'objectives': 'Identificar regularidades em sequências.\nExplicar a regra do padrão.\nCriar um padrão original para o grupo decifrar.',
                 'materials': 'Peças com formas e texturas diferentes\nEspaço linear para a sequência',
                 'steps': 'Apresente uma sequência alternada incompleta.\nExplore as peças com as mãos e os olhos.\nComplete a sequência e justifique a escolha.\nCrie um padrão próprio e desafie a turma.',
-                'pedagogical_notes': 'Padrões são a porta de entrada para generalização. Peça que verbalizem a regra (“sempre depois do círculo vem o quadrado”) — isso prepara abstração futura.',
+                'pedagogical_notes': 'Padrões abrem a porta da generalização. Peça que verbalizem a regra — isso prepara a abstração.',
                 'accessibility_notes': 'Diferencie peças por forma e textura, não só por cor.',
                 'challenges': 'Padrão de 3 elementos.\nPadrão “com erro” para a turma encontrar.\nPadrão sonoro (palma/toque) espelhando as peças.',
                 'assessment': 'Identifica a regra de repetição\nExplica a escolha da próxima peça\nCria um padrão compreensível para os colegas',
                 'video_script': 'Mostre um padrão alternado e peça a próxima peça.',
                 'kit': kit_start,
-                'phase': LearningPhase.objects.filter(slug='descobrir').first(),
-                'skills': [],
+                'phase': phase_disc,
+                'skills': [s for s in [skill_01] if s],
                 'topic': 'Padrões',
+                'stage_key': 'iniciais',
             },
             {
-                'slug': 'variaveis-sem-misterio',
-                'title': 'Variáveis sem mistério',
-                'summary': 'Dê nome e valor às ideias: atribuição física para entender variáveis de verdade.',
-                'cover_art_label': 'A=B',
+                'slug': 'caca-ao-bug',
+                'title': 'Caça ao bug',
+                'summary': 'Tem um erro escondido na sequência! A turma vira equipe de depuradores e salva a missão.',
+                'cover_art_label': '🐛→✓',
+                'accent_color': '#ffd0bc',
+                'duration_minutes': 25,
+                'modality': Activity.Modality.UNPLUGGED,
+                'level': Activity.Level.INTRO,
+                'objectives': 'Identificar erros em um algoritmo.\nPropor correções com justificativa.\nTrabalhar colaboração na depuração.',
+                'materials': 'Sequência montada com um erro proposital\nPeças BrailleCode\nCartões “bug encontrado”',
+                'steps': 'Mostre uma sequência que “não funciona”.\nA turma narra o que deveria acontecer.\nLocalizem o bug e proponham a correção.\nTestem de novo e celebrem a versão final.',
+                'pedagogical_notes': 'Depuração é habilidade central. Transforme o erro em mistério lúdico, nunca em falha do estudante.',
+                'accessibility_notes': 'Narração oral completa da sequência e peças táteis para reordenar.',
+                'challenges': 'Dois bugs na mesma missão.\nTempo limitado para a caçada.\nCada dupla esconde um bug para a outra.',
+                'assessment': 'Localiza o erro\nExplica por que a sequência falhava\nAplica a correção com sucesso',
+                'video_script': 'Mostre uma sequência quebrada e a correção em três passos.',
+                'kit': kit_logic or kit_start,
+                'phase': phase_seq,
+                'skills': [s for s in [skill_03] if s],
+                'topic': 'Depuração',
+                'stage_key': 'iniciais',
+            },
+            {
+                'slug': 'tesouro-das-variaveis',
+                'title': 'Tesouro das variáveis',
+                'summary': 'Caixas A e B guardam o tesouro: atribua valores, troque pistas e descubra o que cada variável esconde.',
+                'cover_art_label': 'A←B',
                 'accent_color': '#c5d8ff',
                 'duration_minutes': 35,
                 'modality': Activity.Modality.UNPLUGGED,
                 'level': Activity.Level.INTERMEDIATE,
                 'objectives': 'Representar variáveis com peças concretas.\nDistinguir atribuição de comparação.\nObservar o que acontece quando um valor muda.',
-                'materials': 'Peças de atribuição\nCartões de valores\nEspaço para “caixas” A e B',
-                'steps': 'Defina B = 5 com a peça correspondente.\nMonte A = B e narre a transferência.\nRepresente o valor atual de A.\nAltere B e discuta se A muda — e quando.',
-                'pedagogical_notes': 'Variável deixa de ser símbolo abstrato e vira caixa que guarda valor. Use analogias do cotidiano (mochila, etiqueta) e sempre peça para narrar a operação.',
+                'materials': 'Peças de atribuição\nCartões de valores\nEspaço para “baús” A e B',
+                'steps': 'Defina B = 5 com a peça correspondente.\nMonte A ← B e narre a transferência do tesouro.\nMostre o valor atual de A.\nAltere B e discuta se A muda — e quando.',
+                'pedagogical_notes': 'Variável vira baú que guarda valor. Use analogias do cotidiano e peça narrar cada operação.',
                 'accessibility_notes': 'Leia comandos em linguagem natural e use identificação tátil.',
                 'challenges': 'Cadeia A ← B ← C.\nDois valores iguais com significados diferentes.\n“Bug”: atribuir na ordem errada e corrigir.',
-                'assessment': 'Diferencia atribuição de igualdade matemática\nExplica o valor de A após A ← B\nPrevê o efeito de mudar B',
-                'video_script': 'Demonstre B = 5 e A = B, narrando a transferência de valor.',
+                'assessment': 'Diferencia atribuição de igualdade\nExplica o valor de A após A ← B\nPrevê o efeito de mudar B',
+                'video_script': 'Demonstre B = 5 e A ← B, narrando a transferência.',
                 'kit': kit_logic,
                 'phase': phase_res,
                 'skills': [],
                 'topic': 'Atribuição',
+                'stage_key': 'finais',
             },
             {
-                'slug': 'a-maquina-de-decisoes',
-                'title': 'A máquina de decisões',
-                'summary': 'Ligue a máquina SE/SENÃO: escolha caminhos e veja a lógica em movimento.',
+                'slug': 'encruzilhada-se-senao',
+                'title': 'Encruzilhada SE / SENÃO',
+                'summary': 'A turma chega a uma encruzilhada: escolha o caminho verdadeiro ou falso e veja a lógica em movimento.',
                 'cover_art_label': 'SE/SENÃO',
                 'accent_color': '#ddd0ff',
                 'duration_minutes': 40,
                 'modality': Activity.Modality.UNPLUGGED,
                 'level': Activity.Level.INTERMEDIATE,
-                'objectives': 'Compreender condições verdadeiras e falsas.\nSeguir caminhos alternativos de um algoritmo.\nJustificar qual ramo é executado.',
+                'objectives': 'Compreender condições verdadeiras e falsas.\nSeguir caminhos alternativos.\nJustificar qual ramo é executado.',
                 'materials': 'Peças condicionais\nCartões de valores\nMarcadores de caminho SE e SENÃO',
-                'steps': 'Defina A = 4 e B = 2.\nMonte a condição A > B.\nEscolha uma saída para cada caso.\nAltere os valores e percorra o algoritmo de novo.',
-                'pedagogical_notes': 'Decisão é o coração da programação. Trate SE/SENÃO como encruzilhada física: o corpo da turma pode até “caminhar” pelos dois ramos.',
+                'steps': 'Defina A = 4 e B = 2.\nMonte a condição A > B.\nEscolha uma saída para cada caso — a turma pode “caminhar” pelos ramos.\nAltere os valores e percorra de novo.',
+                'pedagogical_notes': 'Trate SE/SENÃO como aventura de encruzilhada: o corpo da turma reforça a decisão.',
                 'accessibility_notes': 'Identifique caminhos por posição/textura e verbalize a condição.',
-                'challenges': 'Condição A = B.\nDuas condições em sequência.\nA turma cria uma regra da vida real (se chove… senão…).',
+                'challenges': 'Condição A = B.\nDuas condições em sequência.\nRegra da vida real (se chove… senão…).',
                 'assessment': 'Explica qual caminho é executado e por quê\nTesta a condição com novos valores\nPropõe uma condição do cotidiano',
                 'video_script': 'Apresente condição verdadeira e depois o senão.',
                 'kit': kit_logic,
                 'phase': phase_dec,
                 'skills': [],
                 'topic': 'Condições',
+                'stage_key': 'finais',
             },
             {
-                'slug': 'do-problema-ao-python',
-                'title': 'Do problema ao Python',
-                'summary': 'Do toque ao código: compare a montagem física com a representação digital.',
-                'cover_art_label': 'print',
+                'slug': 'orquestra-de-comandos',
+                'title': 'Orquestra de comandos',
+                'summary': 'Cada estudante é um instrumento: a turma executa a sequência em coro, no tempo certo.',
+                'cover_art_label': '♪→♪',
+                'accent_color': '#c9f0df',
+                'duration_minutes': 30,
+                'modality': Activity.Modality.UNPLUGGED,
+                'level': Activity.Level.INTRO,
+                'objectives': 'Executar uma sequência colaborativa.\nRespeitar ordem e sincronia.\nRefletir sobre papéis em um algoritmo.',
+                'materials': 'Cartões de comando\nSinais sonoros ou táteis de início/fim\nEspaço para a “orquestra” em círculo',
+                'steps': 'Distribua um comando por estudante.\nEnsaiem a ordem completa em voz alta.\nExecute a “música” da sequência.\nTroquem papéis e comparem o resultado.',
+                'pedagogical_notes': 'Colaboração vira metáfora de programa: cada peça importa e a ordem importa mais ainda.',
+                'accessibility_notes': 'Sinais sonoros, toques guias e descrição oral de cada papel.',
+                'challenges': 'Acelerar o ritmo sem perder a ordem.\nIncluir um comando “silêncio”.\nUm maestro dita; a orquestra executa.',
+                'assessment': 'Mantém a ordem dos comandos\nExplica o próprio papel na sequência\nColabora na correção coletiva',
+                'video_script': 'Mostre a orquestra executando três comandos em sincronia.',
+                'kit': kit_access or kit_start,
+                'phase': phase_seq,
+                'skills': [s for s in [skill_02] if s],
+                'topic': 'Colaboração',
+                'stage_key': 'iniciais',
+            },
+            {
+                'slug': 'loop-da-danca',
+                'title': 'Loop da dança',
+                'summary': 'Repita o passo, acelere e pare: a turma sente o que é um laço de repetição com o corpo.',
+                'cover_art_label': '↻×3',
+                'accent_color': '#ffe9a0',
+                'duration_minutes': 30,
+                'modality': Activity.Modality.UNPLUGGED,
+                'level': Activity.Level.INTERMEDIATE,
+                'objectives': 'Compreender repetição como bloco de um algoritmo.\nContar ciclos com clareza.\nAdaptar um loop a um novo objetivo.',
+                'materials': 'Cartões de ação e de repetição\nMarcador de contagem\nEspaço livre para movimento',
+                'steps': 'Crie uma dança curta de 2 ou 3 passos.\nDefina quantas vezes o loop se repete.\nExecute e conte os ciclos em voz alta.\nMude o número de repetições e compare o efeito.',
+                'pedagogical_notes': 'Repetição deixa de ser abstrata quando o corpo conta os ciclos. Conecte depois às peças de automatizar.',
+                'accessibility_notes': 'Contagem oral e tátil; movimentos adaptáveis sentados ou em pé.',
+                'challenges': 'Loop dentro de outro desafio (chegar a um ponto).\n“Pare quando…” com condição simples.\nInventar uma dança nova com o mesmo loop.',
+                'assessment': 'Explica o que se repete\nConta os ciclos corretamente\nAjusta o número de repetições com intenção',
+                'video_script': 'Mostre três ciclos de uma dança simples com contagem.',
+                'kit': kit_logic,
+                'phase': phase_auto,
+                'skills': [],
+                'topic': 'Repetições',
+                'stage_key': 'finais',
+            },
+            {
+                'slug': 'ponte-do-toque-ao-codigo',
+                'title': 'Ponte do toque ao código',
+                'summary': 'Do bloco ao digital: monte a lógica com as mãos e compare com a representação no ecossistema BrailleCode.',
+                'cover_art_label': '⠿→code',
                 'accent_color': '#ffd0ab',
                 'duration_minutes': 50,
                 'modality': Activity.Modality.HYBRID,
                 'level': Activity.Level.ADVANCED,
                 'objectives': 'Traduzir um algoritmo físico em representação digital.\nComparar intenção e resultado.\nRefletir sobre erros de interpretação.',
-                'materials': 'Peças lógicas BrailleCode\nDispositivo compatível com o ecossistema\nRoteiro da operação simples',
-                'steps': 'Proponha uma operação simples em grupo.\nMonte atribuições e saída com as peças.\nCapture a montagem no ecossistema digital, quando disponível.\nCompare a representação gerada com a lógica esperada.',
-                'pedagogical_notes': 'Feche o ciclo do concreto ao simbólico. O kit continua no centro; o digital só confirma a leitura. Celebre a conversa sobre diferenças entre o que montaram e o que apareceu.',
+                'materials': 'Peças lógicas BrailleCode\nDispositivo com o ecossistema digital\nRoteiro da operação simples',
+                'steps': 'Proponha uma operação simples em grupo.\nMonte atribuições e saída com as peças.\nCapture a montagem no ecossistema digital.\nCompare a representação com a lógica esperada.',
+                'pedagogical_notes': 'Feche o ciclo concreto → simbólico. O kit permanece no centro; o digital confirma a leitura.',
                 'accessibility_notes': 'Use a narração do aplicativo e a revisão oral da montagem.',
-                'challenges': 'Operação com duas variáveis.\nEncontrar e explicar um “bug” de leitura.\nRecontar o algoritmo só com palavras, sem olhar as peças.',
+                'challenges': 'Operação com duas variáveis.\nEncontrar e explicar um “bug” de leitura.\nRecontar o algoritmo só com palavras.',
                 'assessment': 'Explica a relação entre comando físico e representação digital\nIdentifica divergências e corrige\nNarra o algoritmo completo ao final',
-                'video_script': 'Mostre montagem, captura e interpretação — sem expor detalhes estratégicos.',
-                'kit': kit_logic,
-                'phase': LearningPhase.objects.filter(slug='programar').first(),
-                'skills': [],
+                'video_script': 'Mostre montagem, captura e interpretação.',
+                'kit': kit_advanced or kit_logic,
+                'phase': phase_prog,
+                'skills': [s for s in [skill_05] if s],
                 'topic': 'Programação',
+                'stage_key': 'medio',
+            },
+            {
+                'slug': 'mensagem-codificada',
+                'title': 'Mensagem codificada',
+                'summary': 'Crie e decifre um código secreto: a informação muda de forma, mas a mensagem continua a mesma.',
+                'cover_art_label': 'Aa↔⠿',
+                'accent_color': '#e8d9ff',
+                'duration_minutes': 35,
+                'modality': Activity.Modality.UNPLUGGED,
+                'level': Activity.Level.INTRO,
+                'objectives': 'Reconhecer que a informação pode ser representada de vários jeitos.\nCodificar e decodificar uma mensagem simples.\nRelacionar símbolos, Braille e linguagem oral.',
+                'materials': 'Cartões com letras, símbolos e Braille\nTabela-guia acessível\nEspaço para troca de mensagens entre duplas',
+                'steps': 'Combine um código simples com a turma.\nCada dupla cria uma mensagem curta.\nTroquem e decodifiquem em voz alta.\nDiscutam o que permaneceu igual na mensagem.',
+                'pedagogical_notes': 'Introdução lúdica a codificação e mundo digital — sem tela, com forte apelo inclusivo.',
+                'accessibility_notes': 'Tabela tátil, leitura oral e tempo generoso para decodificar.',
+                'challenges': 'Mensagem com um erro proposital.\nCódigo criado pela própria turma.\nVersão sonora da mesma mensagem.',
+                'assessment': 'Codifica com a regra combinada\nDecodifica corretamente\nExplica que a informação pode mudar de forma',
+                'video_script': 'Mostre uma mensagem em símbolos e a versão decodificada.',
+                'kit': kit_access or kit_start,
+                'phase': phase_disc,
+                'skills': [s for s in [skill_04, skill_05] if s],
+                'topic': 'Codificação',
+                'stage_key': 'iniciais',
             },
         ]
 
@@ -612,9 +719,9 @@ class Command(BaseCommand):
 
         for i, data in enumerate(activities, start=1):
             st = stage
-            if data['slug'] in {'variaveis-sem-misterio', 'a-maquina-de-decisoes'}:
+            if data.get('stage_key') == 'finais':
                 st = stage_af or stage
-            if data['slug'] == 'do-problema-ao-python':
+            elif data.get('stage_key') == 'medio':
                 st = stage_em or stage
             activity, _ = self._upsert(
                 Activity,
@@ -648,9 +755,10 @@ class Command(BaseCommand):
             )
             if axis_pc:
                 activity.curriculum_axes.set([axis_pc])
-            if data['skills']:
-                activity.skills.set(data['skills'])
-                for skill in data['skills']:
+            skills = [s for s in (data.get('skills') or []) if s]
+            if skills:
+                activity.skills.set(skills)
+                for skill in skills:
                     PedagogicalLink.objects.update_or_create(
                         activity=activity,
                         skill=skill,
@@ -661,6 +769,17 @@ class Command(BaseCommand):
                             'assessment_note': data['assessment'],
                         },
                     )
+
+        # Atividades antigas do seed anterior saem do ar público.
+        legacy_slugs = {
+            'organize-a-rotina',
+            'o-caminho-correto',
+            'descubra-o-padrao',
+            'variaveis-sem-misterio',
+            'a-maquina-de-decisoes',
+            'do-problema-ao-python',
+        }
+        Activity.objects.filter(slug__in=legacy_slugs).update(status='archived')
 
     def _institutional(self):
         from datetime import date

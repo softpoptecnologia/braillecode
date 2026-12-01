@@ -17,14 +17,19 @@ class PublishableModel(TimeStampedModel):
         ARCHIVED = 'archived', 'Arquivado'
 
     status = models.CharField(
-        'status',
+        'status de publicação',
         max_length=20,
         choices=Status.choices,
         default=Status.DRAFT,
         db_index=True,
+        help_text='Só “Publicado” aparece no site público.',
     )
     is_featured = models.BooleanField('destaque', default=False)
-    sort_order = models.PositiveIntegerField('ordem', default=0)
+    sort_order = models.PositiveIntegerField(
+        'ordem de exibição',
+        default=0,
+        help_text='Menor número aparece primeiro.',
+    )
     published_at = models.DateTimeField('publicado em', blank=True, null=True)
 
     class Meta:
@@ -45,7 +50,12 @@ class SEOFields(models.Model):
 
 
 class SluggedModel(models.Model):
-    slug = models.SlugField('slug', max_length=120, unique=True)
+    slug = models.SlugField(
+        'slug (URL)',
+        max_length=120,
+        unique=True,
+        help_text='Identificador na URL. Em geral é gerado automaticamente.',
+    )
 
     class Meta:
         abstract = True

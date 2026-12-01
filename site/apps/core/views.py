@@ -217,14 +217,14 @@ def science_page(request):
         },
         {
             'when': '2023 — 2024',
-            'phase': 'Estudos e ajustes',
-            'title': 'Pesquisa, protótipo e refinamento pedagógico',
+            'phase': 'Design pedagógico',
+            'title': 'Usabilidade tátil e validação em sala',
             'body': (
                 'Estudos de usabilidade tátil, contraste e sequências lógicas; ajuste das peças '
                 'físicas com células Braille; e validação de percursos desplugados que funcionam '
                 'mesmo sem laboratório de informática.'
             ),
-            'place': 'Pesquisa aplicada · prototipagem',
+            'place': 'Design pedagógico · validação escolar',
             'highlight': False,
         },
         {

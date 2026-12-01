@@ -1,0 +1,100 @@
+{% extends 'painel/base.html' %}
+
+{% block title %}Painel inicial{% endblock %}
+{% block page_title %}Painel inicial{% endblock %}
+
+{% block content %}
+<div class="alert alert-light border">
+  Bem-vindo ao painel BrailleCode.
+  Consulte o <a href="{% url 'painel:guide' %}"><strong>Guia do CMS</strong></a>
+  para saber onde cada conteúdo aparece no site.
+</div>
+<div class="row">
+  <div class="col-lg-3 col-6">
+    <div class="small-box bg-info">
+      <div class="inner">
+        <h3>{{ stat_kits }}</h3>
+        <p>Kits cadastrados</p>
+      </div>
+      <div class="icon"><i class="fas fa-cube"></i></div>
+      <a href="{% url 'painel:list' 'catalog' 'kit' %}" class="small-box-footer">Gerenciar kits <i class="fas fa-arrow-circle-right"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box bg-success">
+      <div class="inner">
+        <h3>{{ stat_activities }}</h3>
+        <p>Atividades</p>
+      </div>
+      <div class="icon"><i class="fas fa-tasks"></i></div>
+      <a href="{% url 'painel:list' 'academy' 'activity' %}" class="small-box-footer">Gerenciar atividades <i class="fas fa-arrow-circle-right"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box bg-warning">
+      <div class="inner">
+        <h3>{{ stat_leads_new }}</h3>
+        <p>Interesses novos</p>
+      </div>
+      <div class="icon"><i class="fas fa-handshake"></i></div>
+      <a href="{% url 'painel:list' 'commercial' 'interestrequest' %}" class="small-box-footer">Ver manifestações <i class="fas fa-arrow-circle-right"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box bg-primary">
+      <div class="inner">
+        <h3>{{ stat_pages }}</h3>
+        <p>Páginas publicadas</p>
+      </div>
+      <div class="icon"><i class="fas fa-file-alt"></i></div>
+      <a href="{% url 'painel:list' 'cms' 'pagecontent' %}" class="small-box-footer">Gerenciar páginas <i class="fas fa-arrow-circle-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Últimas manifestações de interesse</h3>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Protocolo</th>
+              <th>Instituição</th>
+              <th>Situação</th>
+              <th>Quando</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lead in recent_leads %}
+            <tr>
+              <td><a href="{% url 'painel:edit' 'commercial' 'interestrequest' lead.pk %}">{{ lead.protocol }}</a></td>
+              <td>{{ lead.institution }}</td>
+              <td><span class="badge badge-secondary">{{ lead.get_status_display }}</span></td>
+              <td>{{ lead.created_at|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-muted p-3">Nenhuma manifestação ainda.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-outline card-primary">
+      <div class="card-header"><h3 class="card-title">Site</h3></div>
+      <div class="card-body">
+        <p class="mb-1"><strong>{{ site_settings.site_name }}</strong></p>
+        <p class="text-muted small">{{ site_settings.tagline }}</p>
+        <p class="mb-1">E-mail: {{ site_settings.contact_email|default:"—" }}</p>
+        <p class="mb-3">WhatsApp: {{ site_settings.whatsapp_number|default:"—" }}</p>
+        <a class="btn btn-primary btn-sm" href="{% url 'painel:settings' %}">Editar configurações</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

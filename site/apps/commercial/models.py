@@ -35,17 +35,18 @@ class InterestRequest(TimeStampedModel):
         CONVERTED = 'converted', 'Convertido'
         CLOSED = 'closed', 'Encerrado'
 
-    protocol = models.CharField(max_length=32, unique=True, editable=False)
+    protocol = models.CharField('protocolo', max_length=32, unique=True, editable=False)
     responsible_name = models.CharField('nome do responsável', max_length=160)
     institution = models.CharField('instituição', max_length=200)
     role = models.CharField('cargo', max_length=120, blank=True)
     institution_type = models.CharField(
+        'tipo de instituição',
         max_length=40,
         choices=InstitutionType.choices,
     )
     city = models.CharField('município', max_length=120)
     state = models.CharField('estado (UF)', max_length=2)
-    email = models.EmailField()
+    email = models.EmailField('e-mail')
     phone = models.CharField('telefone/WhatsApp', max_length=40, blank=True)
     kit_interest = models.ForeignKey(
         'catalog.Kit',
@@ -60,19 +61,24 @@ class InterestRequest(TimeStampedModel):
         blank=True,
         null=True,
     )
-    objective = models.CharField(max_length=40, choices=Objective.choices)
-    message = models.TextField()
-    privacy_accepted = models.BooleanField(default=False)
+    objective = models.CharField(
+        'objetivo',
+        max_length=40,
+        choices=Objective.choices,
+    )
+    message = models.TextField('mensagem')
+    privacy_accepted = models.BooleanField('privacidade aceita', default=False)
     status = models.CharField(
+        'status',
         max_length=30,
         choices=Status.choices,
         default=Status.NEW,
         db_index=True,
     )
     internal_notes = models.TextField('observações internas', blank=True)
-    honeypot = models.CharField(max_length=100, blank=True, editable=False)
-    ip_address = models.GenericIPAddressField(blank=True, null=True)
-    user_agent = models.CharField(max_length=255, blank=True)
+    honeypot = models.CharField('honeypot', max_length=100, blank=True, editable=False)
+    ip_address = models.GenericIPAddressField('endereço IP', blank=True, null=True)
+    user_agent = models.CharField('navegador / user-agent', max_length=255, blank=True)
 
     class Meta:
         verbose_name = 'manifestação de interesse'
@@ -103,15 +109,17 @@ class InterestStatusHistory(TimeStampedModel):
         InterestRequest,
         on_delete=models.CASCADE,
         related_name='history',
+        verbose_name='manifestação',
     )
-    from_status = models.CharField(max_length=30, blank=True)
-    to_status = models.CharField(max_length=30)
-    note = models.TextField(blank=True)
+    from_status = models.CharField('status anterior', max_length=30, blank=True)
+    to_status = models.CharField('novo status', max_length=30)
+    note = models.TextField('nota', blank=True)
     changed_by = models.ForeignKey(
         'auth.User',
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
+        verbose_name='alterado por',
     )
 
     class Meta:
@@ -120,4 +128,21 @@ class InterestStatusHistory(TimeStampedModel):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f'{self.interest.protocol}: {self.from_status} → {self.to_status}'
+        return (
+            f'{self.interest.protocol}: '
+            f'{self.get_from_status_display()} → {self.get_to_status_display()}'
+        )
+
+    def _status_label(self, code: str) -> str:
+        if not code:
+            return '—'
+        try:
+            return InterestRequest.Status(code).label
+        except ValueError:
+            return code
+
+    def get_from_status_display(self):
+        return self._status_label(self.from_status)
+
+    def get_to_status_display(self):
+        return self._status_label(self.to_status)

@@ -5,14 +5,15 @@ from apps.core.models import PublishableModel, SEOFields, SluggedModel
 
 
 class ProductLine(PublishableModel, SluggedModel, SEOFields):
-    name = models.CharField(max_length=120)
-    short_description = models.CharField(max_length=255, blank=True)
-    description = models.TextField(blank=True)
-    accent_color = models.CharField(max_length=20, default='#c5d8ff')
+    name = models.CharField('nome', max_length=120)
+    short_description = models.CharField('descrição curta', max_length=255, blank=True)
+    description = models.TextField('descrição', blank=True)
+    accent_color = models.CharField('cor de destaque', max_length=20, default='#c5d8ff')
     icon_labels = models.CharField(
+        'rótulos de ícone',
         max_length=40,
         blank=True,
-        help_text='Dois símbolos separados por vígula, ex.: SE,→',
+        help_text='Dois símbolos separados por vírgula, ex.: SE,→',
     )
     is_research_line = models.BooleanField(
         'linha de pesquisa futura',
@@ -34,15 +35,15 @@ class ProductLine(PublishableModel, SluggedModel, SEOFields):
 
 
 class LearningPhase(PublishableModel, SluggedModel):
-    name = models.CharField(max_length=80)
-    focus = models.CharField(max_length=120, blank=True)
-    description = models.TextField(blank=True)
+    name = models.CharField('nome', max_length=80)
+    focus = models.CharField('foco', max_length=120, blank=True)
+    description = models.TextField('descrição', blank=True)
     is_available_now = models.BooleanField(
-        'capacidade existente',
+        'capacidade existente agora',
         default=True,
-        help_text='False marca proposta futura (ex.: Automatizar/repetições).',
+        help_text='Desmarque para marcar etapa futura (ex.: Automatizar/repetições).',
     )
-    future_note = models.CharField(max_length=255, blank=True)
+    future_note = models.CharField('nota de etapa futura', max_length=255, blank=True)
 
     class Meta:
         verbose_name = 'fase de aprendizagem'
@@ -69,20 +70,23 @@ class Kit(PublishableModel, SluggedModel, SEOFields):
         ProductLine,
         on_delete=models.PROTECT,
         related_name='kits',
+        verbose_name='linha de produto',
     )
-    name = models.CharField(max_length=120)
-    summary = models.CharField(max_length=255)
-    description = models.TextField()
-    audience = models.CharField(max_length=255, blank=True)
-    education_stage = models.CharField(max_length=120, blank=True)
-    objectives = models.TextField(blank=True)
-    accessibility_features = models.TextField(blank=True)
+    name = models.CharField('nome', max_length=120)
+    summary = models.CharField('resumo', max_length=255)
+    description = models.TextField('descrição')
+    audience = models.CharField('público-alvo', max_length=255, blank=True)
+    education_stage = models.CharField('etapa de ensino', max_length=120, blank=True)
+    objectives = models.TextField('objetivos', blank=True)
+    accessibility_features = models.TextField('recursos de acessibilidade', blank=True)
     usage_modality = models.CharField(
+        'modalidade de uso',
         max_length=80,
         blank=True,
         help_text='Desplugada, Híbrida, Digital integrada etc.',
     )
     commercial_status = models.CharField(
+        'status comercial',
         max_length=20,
         choices=CommercialStatus.choices,
         default=CommercialStatus.DEVELOPMENT,
@@ -96,15 +100,18 @@ class Kit(PublishableModel, SluggedModel, SEOFields):
         LearningPhase,
         blank=True,
         related_name='kits',
+        verbose_name='fases de aprendizagem',
     )
     cover_slot = models.CharField(
+        'slot da capa',
         max_length=80,
         blank=True,
         default='kit-cover',
         help_text='Chave de mídia administrável.',
     )
-    accent_color = models.CharField(max_length=20, blank=True)
+    accent_color = models.CharField('cor de destaque', max_length=20, blank=True)
     interest_cta_label = models.CharField(
+        'texto do botão de interesse',
         max_length=80,
         default='Manifeste interesse institucional',
     )
@@ -133,10 +140,10 @@ class Kit(PublishableModel, SluggedModel, SEOFields):
     @property
     def display_status(self):
         if self.product_line and self.product_line.is_research_line:
-            return 'Linha de pesquisa'
+            return 'Linha especializada'
         labels = {
             self.CommercialStatus.PROTOTYPE: 'Kit principal',
-            self.CommercialStatus.RESEARCH: 'Linha de pesquisa',
+            self.CommercialStatus.RESEARCH: 'Linha especializada',
             self.CommercialStatus.DEVELOPMENT: 'Linha pedagógica',
             self.CommercialStatus.AVAILABLE: 'Disponível',
             self.CommercialStatus.UNAVAILABLE: 'Sob consulta',
@@ -164,15 +171,21 @@ class Kit(PublishableModel, SluggedModel, SEOFields):
 
 
 class KitImage(PublishableModel):
-    kit = models.ForeignKey(Kit, on_delete=models.CASCADE, related_name='images')
-    title = models.CharField(max_length=120)
-    image = models.ImageField(upload_to='catalog/kits/', blank=True, null=True)
-    alt_text = models.CharField(max_length=255, blank=True)
-    is_placeholder = models.BooleanField(
-        default=True,
-        help_text='True enquanto não houver fotografia real autorizada.',
+    kit = models.ForeignKey(
+        Kit,
+        on_delete=models.CASCADE,
+        related_name='images',
+        verbose_name='kit',
     )
-    caption = models.CharField(max_length=255, blank=True)
+    title = models.CharField('título', max_length=120)
+    image = models.ImageField('imagem', upload_to='catalog/kits/', blank=True, null=True)
+    alt_text = models.CharField('texto alternativo', max_length=255, blank=True)
+    is_placeholder = models.BooleanField(
+        'é placeholder',
+        default=True,
+        help_text='Marque enquanto não houver fotografia real autorizada.',
+    )
+    caption = models.CharField('legenda', max_length=255, blank=True)
 
     class Meta:
         verbose_name = 'imagem do kit'

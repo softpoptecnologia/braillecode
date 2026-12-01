@@ -5,6 +5,7 @@ from django.views.static import serve
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('painel/', include('apps.painel.urls')),
     path('', include('apps.core.urls')),
     path('kits/', include('apps.catalog.urls')),
     path('academy/', include('apps.academy.urls')),
