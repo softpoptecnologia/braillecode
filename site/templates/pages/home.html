@@ -66,21 +66,36 @@
     </div>
     <div class="feature-row">
       <article>
-        <h3>Produto físico em destaque</h3>
-        <p>O kit é o centro da experiência comercial e pedagógica.</p>
+        <h3>Kits físicos com Braille</h3>
+        <p>O produto tangível no centro da aula — a turma programa com as mãos.</p>
       </article>
       <article>
-        <h3>Ecossistema digital</h3>
-        <p>O aplicativo integra o percurso pedagógico e aparece em demonstrações com a equipe.</p>
+        <h3>Aplicativo que lê a montagem</h3>
+        <p>Lê os blocos, narra o que foi construído e transforma em Python.</p>
       </article>
       <article>
-        <h3>Para qualquer infraestrutura</h3>
-        <p>Atividades desplugadas permitem começar mesmo sem laboratório de informática.</p>
+        <h3>Começa desplugado</h3>
+        <p>Atividades sem laboratório; o app entra quando a turma digitaliza a lógica.</p>
       </article>
     </div>
     <div class="actions">
-      <a class="btn" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
-      <a class="btn btn--outline" href="{% url 'core:demos' %}">Conheça nossa tecnologia</a>
+      <a class="btn" href="{% url 'core:app' %}">Conhecer o aplicativo</a>
+      <a class="btn btn--outline" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="aplicativo" aria-labelledby="app-title">
+  <div class="wrap">
+    <div class="app-band-head">
+      <p class="eyebrow">APLICATIVO BRAILLECODE</p>
+      <h2 id="app-title">Lê os blocos. Fala a lógica. Gera Python.</h2>
+      <p class="app-band-head__lead">Orientação por áudio, leitura da montagem e código Python na mesma aula.</p>
+    </div>
+    {% include 'components/app_showcase.html' %}
+    <div class="actions app-band-actions">
+      <a class="btn" href="{% url 'core:app' %}">Ver o aplicativo completo</a>
+      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração</a>
     </div>
   </div>
 </section>

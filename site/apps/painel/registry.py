@@ -106,11 +106,12 @@ RESOURCES = [
         search_fields=('title', 'slot_key'),
         order_by=('sort_order', 'id'),
         site_help=(
-            'Biblioteca de mídias / slots (fotos e vídeos reservados). Use para organizar '
-            'arquivos e marcar se a mídia já está pronta. A integração visual no site '
-            'depende da chave do slot e do template correspondente.'
+            'Biblioteca de mídias. Para as 3 telas do aplicativo no site, use as chaves: '
+            'app-home, app-capture e app-result. Envie a imagem, marque “conteúdo disponível” '
+            'e status Publicado — o site troca a imagem padrão automaticamente. Se não houver '
+            'arquivo no painel, vale a imagem padrão do site.'
         ),
-        site_urls=('uso interno / slots de mídia nas páginas',),
+        site_urls=('/', '/aplicativo/', '/como-funciona/', '/demonstracoes/'),
     ),
     PainelResource(
         'cms', 'pagecontent', 'Site e conteúdo', 'fas fa-file-alt',
@@ -119,12 +120,14 @@ RESOURCES = [
         order_by=('sort_order', 'id'),
         site_help=(
             'Textos das páginas institucionais. O slug liga ao endereço público, por exemplo: '
-            'como-funciona, jornada-de-aprendizagem, bncc-computacao, computacao-desplugada, '
-            'educacao-inclusiva, para-educadores, para-escolas-e-governos, ciencia-e-inovacao, '
-            'quem-somos, privacidade, demonstracoes. Só status Publicado aparece no site.'
+            'como-funciona, aplicativo, jornada-de-aprendizagem, bncc-computacao, '
+            'computacao-desplugada, educacao-inclusiva, para-educadores, '
+            'para-escolas-e-governos, ciencia-e-inovacao, quem-somos, privacidade, '
+            'demonstracoes. Só status Publicado aparece no site.'
         ),
         site_urls=(
             '/como-funciona/',
+            '/aplicativo/',
             '/jornada-de-aprendizagem/',
             '/bncc-computacao/',
             '/quem-somos/',

@@ -1,5 +1,8 @@
 """Popula conteúdos demonstrativos institucionais (idempotente)."""
 
+from pathlib import Path
+
+from django.core.files import File
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
@@ -10,9 +13,11 @@ from apps.cms.models import (
     CTABlock,
     FAQ,
     HomeSection,
+    MediaAsset,
     PageContent,
     SiteSettings,
 )
+from apps.core.context_processors import APP_SHOWCASE_DEFAULTS
 from apps.curriculum.models import (
     CurriculumAxis,
     PedagogicalLink,
@@ -38,6 +43,7 @@ class Command(BaseCommand):
         SiteSettings.load()
         self._pages()
         self._home()
+        self._app_media()
         self._catalog()
         self._curriculum()
         self._academy()
@@ -48,6 +54,51 @@ class Command(BaseCommand):
     def _upsert(self, model, lookup, defaults):
         obj, created = model.objects.update_or_create(defaults=defaults, **lookup)
         return obj, created
+
+    def _app_media(self):
+        """Garante as 3 telas do app no painel (Mídias), com arquivo padrão já ligado."""
+        static_root = Path(__file__).resolve().parents[4] / 'static'
+        for i, shot in enumerate(APP_SHOWCASE_DEFAULTS, start=1):
+            asset, _ = MediaAsset.objects.get_or_create(
+                slot_key=shot['slot'],
+                defaults={
+                    'title': shot['title'],
+                    'media_type': MediaAsset.MediaType.IMAGE,
+                    'alt_text': shot['alt'],
+                    'caption': shot['caption'],
+                    'is_ready': True,
+                    'status': PUBLISHED,
+                    'sort_order': i,
+                    'published_at': timezone.now(),
+                },
+            )
+            changed = False
+            if asset.title != shot['title'] and not asset.file:
+                asset.title = shot['title']
+                changed = True
+            if not asset.caption:
+                asset.caption = shot['caption']
+                changed = True
+            if not asset.alt_text:
+                asset.alt_text = shot['alt']
+                changed = True
+            if asset.status != PUBLISHED:
+                asset.status = PUBLISHED
+                asset.published_at = timezone.now()
+                changed = True
+            if not asset.is_ready:
+                asset.is_ready = True
+                changed = True
+            if not asset.file:
+                src = static_root / shot['static']
+                if src.exists():
+                    with src.open('rb') as fh:
+                        asset.file.save(src.name, File(fh), save=False)
+                    changed = True
+            if changed:
+                asset.sort_order = i
+                asset.media_type = MediaAsset.MediaType.IMAGE
+                asset.save()
 
     def _pages(self):
         pages = [
@@ -65,6 +116,12 @@ class Command(BaseCommand):
             ('contato', 'Fale com a BrailleCode', 'Comercial', 'Converse agora pelo WhatsApp ou envie uma solicitação institucional.'),
             ('privacidade', 'Privacidade', 'Proteção de dados', 'Aviso sobre dados institucionais coletados.'),
             ('demonstracoes', 'Demonstrações', 'Tecnologia', 'Blocos físicos com Braille formando algoritmos em movimento.'),
+            (
+                'aplicativo',
+                'Digitalizar a lógica. Gerar Python.',
+                'Aplicativo BrailleCode',
+                'Orientação por áudio, leitura dos blocos físicos, narração da lógica e geração de código Python.',
+            ),
         ]
         for slug, title, eyebrow, lead in pages:
             self._upsert(
@@ -83,7 +140,7 @@ class Command(BaseCommand):
         sections = [
             ('hero', 'Todo estudante pode aprender computação.', 'Transformamos o ensino de computação em experiências físicas, digitais e sensoriais.', 'Inovação educacional brasileira', 'Conheça nossos kits', '/kits/', 'Explore as atividades', '/academy/', 1),
             ('problem', 'Computação ainda chega de forma desigual.', 'Escolas enfrentam barreiras de infraestrutura e acessibilidade.', 'O desafio', '', '', '', '', 2),
-            ('solution', 'Kits físicos. Lógica sensível. Tecnologia sob controle.', 'Produto físico no centro, com ecossistema digital para apoiar a leitura da lógica montada.', 'A solução', 'Veja como funciona', '/como-funciona/', '', '', 3),
+            ('solution', 'Kits físicos. Lógica sensível. Aplicativo que lê os blocos.', 'Monte com as mãos. O app reconhece a montagem, narra a lógica e gera Python.', 'A solução', 'Conhecer o aplicativo', '/aplicativo/', 'Como funciona', '/como-funciona/', 3),
             ('kits', 'Uma jornada. Infinitas descobertas.', 'Família de kits para acompanhar a evolução do estudante — do primeiro contato tátil à programação.', 'Nossos kits', '', '', '', '', 4),
             ('learning', 'A lógica começa nas mãos.', 'Da exploração física à programação digital.', 'Jornada', '', '', '', '', 5),
             ('inclusion', 'O mesmo desafio. Diferentes formas de interagir.', 'Toque, visão, áudio e colaboração em experiências compartilhadas.', 'Inclusão', '', '', '', '', 6),
@@ -858,9 +915,18 @@ class Command(BaseCommand):
 
     def _faqs_ctas(self):
         faqs = [
-            ('O aplicativo está disponível para download?', 'O acesso ao aplicativo é institucional. Agende uma demonstração com a equipe para conhecer o ecossistema completo.'),
+            (
+                'O que o aplicativo BrailleCode faz?',
+                'Orienta o enquadramento por áudio, lê os blocos físicos na foto, narra a lógica '
+                'em português e gera o código Python correspondente — do toque ao código na mesma aula.',
+            ),
+            (
+                'O aplicativo está disponível para download?',
+                'O acesso é institucional. Agende uma demonstração para ver câmera guiada, '
+                'narração e geração de Python ao vivo.',
+            ),
             ('Há preços publicados no site?', 'Não. Valores comerciais são tratados em conversa institucional.'),
-            ('Funciona sem computador?', 'Sim. Há percurso desplugado com materiais manipuláveis.'),
+            ('Funciona sem computador?', 'Sim. Há percurso desplugado com materiais manipuláveis; o app entra no modo híbrido.'),
             ('A BrailleCode é homologada pelo MEC?', 'O alinhamento à BNCC Computação é pedagógico e rastreável. Não afirmamos homologação sem documentação comprobatória.'),
         ]
         for i, (q, a) in enumerate(faqs, start=1):
@@ -874,7 +940,7 @@ class Command(BaseCommand):
             CTABlock,
             {'title': 'Solicite uma demonstração institucional'},
             {
-                'body': 'Converse com nossa equipe sobre kits, formação e projetos-piloto.',
+                'body': 'Veja kits, o aplicativo lendo os blocos e a geração de Python com a equipe.',
                 'button_label': 'Fale com nossa equipe',
                 'button_url': '/contato/?objective=demo',
                 'page_slug': 'home',

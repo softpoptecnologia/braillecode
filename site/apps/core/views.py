@@ -309,3 +309,8 @@ def privacy_page(request):
 def demos_page(request):
     page = published(PageContent.objects.filter(slug='demonstracoes')).first()
     return render(request, 'pages/demos.html', {'page': page})
+
+
+def app_page(request):
+    page = published(PageContent.objects.filter(slug='aplicativo')).first()
+    return render(request, 'pages/app.html', {'page': page})

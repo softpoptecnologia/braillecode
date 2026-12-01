@@ -17,4 +17,5 @@ urlpatterns = [
     path('quem-somos/', views.about_page, name='about'),
     path('privacidade/', views.privacy_page, name='privacy'),
     path('demonstracoes/', views.demos_page, name='demos'),
+    path('aplicativo/', views.app_page, name='app'),
 ]

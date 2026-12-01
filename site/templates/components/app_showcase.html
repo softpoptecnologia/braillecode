@@ -1,0 +1,73 @@
+{% load static %}
+<div class="app-flow" aria-label="Aplicativo BrailleCode em três telas">
+  {% for shot in app_showcase_shots %}
+  <article class="app-flow__step">
+    <div class="phone" aria-hidden="false">
+      <div class="phone__body">
+        <span class="phone__btn phone__btn--silent" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--vol-up" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--vol-down" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
+        <div class="phone__notch" aria-hidden="true"><i></i></div>
+        <div class="phone__screen">
+          <img
+            src="{% if shot.url %}{{ shot.url }}{% else %}{% static shot.static %}{% endif %}"
+            width="360"
+            height="640"
+            loading="lazy"
+            alt="{{ shot.alt }}"
+          >
+        </div>
+        <div class="phone__home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="app-flow__title">{{ shot.title }}</p>
+    <p class="app-flow__caption">{{ shot.caption }}</p>
+  </article>
+  {% if not forloop.last %}
+  <div class="app-flow__arrow" aria-hidden="true">→</div>
+  {% endif %}
+  {% empty %}
+  <article class="app-flow__step">
+    <div class="phone">
+      <div class="phone__body">
+        <div class="phone__notch" aria-hidden="true"><i></i></div>
+        <div class="phone__screen">
+          <img src="{% static 'images/app/app-home.jpg' %}" width="360" height="640" alt="Tela inicial do app" loading="lazy">
+        </div>
+        <div class="phone__home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="app-flow__title">01 · Abrir o app</p>
+    <p class="app-flow__caption">Digitalizar lógica com orientação por áudio.</p>
+  </article>
+  <div class="app-flow__arrow" aria-hidden="true">→</div>
+  <article class="app-flow__step">
+    <div class="phone">
+      <div class="phone__body">
+        <div class="phone__notch" aria-hidden="true"><i></i></div>
+        <div class="phone__screen">
+          <img src="{% static 'images/app/app-capture.jpg' %}" width="360" height="640" alt="Câmera lendo os blocos" loading="lazy">
+        </div>
+        <div class="phone__home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="app-flow__title">02 · Ler os blocos</p>
+    <p class="app-flow__caption">A câmera captura a montagem física.</p>
+  </article>
+  <div class="app-flow__arrow" aria-hidden="true">→</div>
+  <article class="app-flow__step">
+    <div class="phone">
+      <div class="phone__body">
+        <div class="phone__notch" aria-hidden="true"><i></i></div>
+        <div class="phone__screen">
+          <img src="{% static 'images/app/app-result.jpg' %}" width="360" height="640" alt="Resultado com Python" loading="lazy">
+        </div>
+        <div class="phone__home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="app-flow__title">03 · Narrar e gerar Python</p>
+    <p class="app-flow__caption">Explica a lógica e mostra o código.</p>
+  </article>
+  {% endfor %}
+</div>

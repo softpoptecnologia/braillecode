@@ -170,5 +170,25 @@
 </section>
 {% endif %}
 
-{% include 'components/cta_band.html' with title="Leve este kit para a sua rede" body="Demonstração institucional, formação docente e proposta comercial com protocolo de acompanhamento." %}
+<section class="section section--sand">
+  <div class="wrap split">
+    <div>
+      <h2>Com o aplicativo BrailleCode</h2>
+      <p>Depois de montar os blocos deste kit, o app lê a sequência, narra o que foi construído e transforma a lógica em Python — do toque ao código na mesma aula.</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'core:app' %}">Ver o aplicativo</a>
+        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?kit={{ kit.pk }}&objective=demo">Demonstração com o app</a>
+      </div>
+    </div>
+    <aside class="app-code-card" aria-label="Fluxo do aplicativo">
+      <p class="micro">Fluxo</p>
+      <ul class="check-list">
+        <li>Lê os blocos físicos com a câmera</li>
+        <li>Fala o que a turma construiu</li>
+        <li>Gera o Python correspondente</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% include 'components/cta_band.html' with title="Leve este kit para a sua rede" body="Demonstração institucional com kits e aplicativo, formação docente e proposta comercial." %}
 {% endblock %}

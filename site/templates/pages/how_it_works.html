@@ -1,43 +1,36 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Como funciona | BrailleCode{% endblock %}
 {% block content %}
 <section class="page-hero section--dark">
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Metodologia" }}</p>
     <h1>{{ page.title|default:"Como funciona" }}</h1>
-    <p class="lead on-dark">{{ page.lead|default:"Uma jornada do toque à interpretação: explorar, montar, construir a lógica, digitalizar quando aplicável, interpretar e aprender." }}</p>
+    <p class="lead on-dark">{{ page.lead|default:"Do toque ao código: montar os blocos, ler com o aplicativo, ouvir a lógica e ver o Python gerado." }}</p>
   </div>
 </section>
 <section class="section">
-    <div class="wrap steps-grid">
+  <div class="wrap steps-grid">
     <article class="step-card"><span>01</span><h2>Explorar</h2><p>Descobrir peças, texturas, símbolos e o espaço de trabalho compartilhado.</p></article>
-    <article class="step-card"><span>02</span><h2>Montar</h2><p>Organizar elementos físicos que representam comandos e valores.</p></article>
+    <article class="step-card"><span>02</span><h2>Montar</h2><p>Organizar blocos físicos que representam comandos e valores.</p></article>
     <article class="step-card"><span>03</span><h2>Construir a lógica</h2><p>Sequenciar, atribuir e decidir com estruturas concretas.</p></article>
-    <article class="step-card"><span>04</span><h2>Digitalizar</h2><p>Capturar a montagem com o ecossistema digital BrailleCode e acompanhar a leitura da lógica.</p></article>
-    <article class="step-card"><span>05</span><h2>Interpretar</h2><p>Ler, ouvir e discutir o resultado — do bloco físico à representação digital.</p></article>
-    <article class="step-card"><span>06</span><h2>Aprender</h2><p>Refletir, corrigir e criar novos desafios em grupo.</p></article>
+    <article class="step-card"><span>04</span><h2>Ler com o app</h2><p>O aplicativo reconhece a montagem pela câmera.</p></article>
+    <article class="step-card"><span>05</span><h2>Ouvir e interpretar</h2><p>A narração fala o que foi construído; a turma discute a lógica.</p></article>
+    <article class="step-card"><span>06</span><h2>Ver o Python</h2><p>Os blocos físicos viram código Python na tela do aplicativo.</p></article>
   </div>
 </section>
+
 <section class="section section--lilac">
-  <div class="wrap split">
-    <div>
-      <h2>O aplicativo no ecossistema</h2>
-      <p>O aplicativo é parte integrante da solução BrailleCode e apoia a leitura da montagem física em demonstrações com educadores e gestores.</p>
-      <p>O acesso ao aplicativo é institucional — conversamos com sua escola ou rede para apresentar o percurso completo.</p>
-      <div class="actions">
-        <a class="btn" href="{% url 'core:demos' %}">Conheça nossa tecnologia</a>
-        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
-      </div>
+  <div class="wrap">
+    <div class="app-band-head">
+      <p class="eyebrow">APLICATIVO</p>
+      <h2>O app que lê os blocos físicos</h2>
+      <p class="app-band-head__lead">Reconhece a montagem, narra em português e gera o código Python.</p>
     </div>
-    <div class="showcase-panel showcase-panel--tall media-slot--braille" aria-hidden="true">
-      <div class="bc-block bc-block--showcase">
-        <div class="bc-cell" data-pattern="se"></div>
-        <div class="bc-block__meta"><strong>SE</strong><span>decidir</span></div>
-      </div>
-      <div class="bc-block bc-block--showcase bc-block--mint">
-        <div class="bc-cell" data-pattern="print"></div>
-        <div class="bc-block__meta"><strong>print</strong><span>saída</span></div>
-      </div>
+    {% include 'components/app_showcase.html' %}
+    <div class="actions app-band-actions">
+      <a class="btn" href="{% url 'core:app' %}">Página do aplicativo</a>
+      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Solicitar demonstração</a>
     </div>
   </div>
 </section>

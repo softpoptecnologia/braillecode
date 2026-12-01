@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Aplicativo BrailleCode | Do bloco físico ao Python{% endblock %}
+{% block meta_description %}Aplicativo BrailleCode: orientação por áudio, leitura dos blocos físicos, narração da lógica e geração de código Python.{% endblock %}
+{% block content %}
+<section class="page-hero section--dark">
+  <div class="wrap app-hero">
+    <div>
+      <p class="eyebrow">{{ page.eyebrow|default:"Aplicativo BrailleCode" }}</p>
+      <h1>{{ page.title|default:"Digitalizar a lógica. Gerar Python." }}</h1>
+      <p class="lead on-dark">{{ page.lead|default:"O aplicativo BrailleCode lê os blocos físicos com a câmera, narra o que foi construído e transforma a montagem em código Python — com orientação por áudio para alunos cegos e baixa visão." }}</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração do app</a>
+        <a class="btn btn--outline btn--on-dark" href="{% url 'core:demos' %}">Ver demonstrações</a>
+      </div>
+    </div>
+    <aside class="app-hero__visual">
+      {% with shot=app_showcase_shots.0 %}
+      <div class="phone">
+        <div class="phone__body">
+          <span class="phone__btn phone__btn--silent" aria-hidden="true"></span>
+          <span class="phone__btn phone__btn--vol-up" aria-hidden="true"></span>
+          <span class="phone__btn phone__btn--vol-down" aria-hidden="true"></span>
+          <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
+          <div class="phone__notch" aria-hidden="true"><i></i></div>
+          <div class="phone__screen">
+            <img
+              class="app-hero__shot"
+              src="{% if shot.url %}{{ shot.url }}{% else %}{% static shot.static|default:'images/app/app-home.jpg' %}{% endif %}"
+              width="420"
+              height="560"
+              alt="{{ shot.alt|default:'Tela inicial do aplicativo BrailleCode' }}"
+            >
+          </div>
+          <div class="phone__home" aria-hidden="true"></div>
+        </div>
+      </div>
+      {% endwith %}
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="app-band-head">
+      <p class="eyebrow">O APP REAL</p>
+      <h2>Três telas do fluxo completo</h2>
+      <p class="app-band-head__lead">Home → câmera guiada por áudio → resultado com narração e Python.</p>
+    </div>
+    {% include 'components/app_showcase.html' %}
+  </div>
+</section>
+
+<section class="section section--mint">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">COMO FUNCIONA</p>
+        <h2>Do enquadramento ao código</h2>
+      </div>
+    </div>
+    <div class="feature-row">
+      <article>
+        <h3>1. Orientação por áudio</h3>
+        <p>O app ajuda a enquadrar os blocos (aproxime, afaste, ilumine) e captura quando a montagem está estável.</p>
+      </article>
+      <article>
+        <h3>2. Lê o que foi construído</h3>
+        <p>Interpreta a foto da montagem física e monta o programa correspondente.</p>
+      </article>
+      <article>
+        <h3>3. Narra e gera Python</h3>
+        <p>Fala a lógica em português e mostra o código Python na tela — pronto para copiar e discutir na turma.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilac">
+  <div class="wrap split">
+    <div>
+      <h2>Por que isso importa na sala de aula</h2>
+      <ul class="check-list">
+        <li>Une blocos físicos com Braille ao código Python na mesma aula</li>
+        <li>Narração e orientação sonora para inclusão (cegos e baixa visão)</li>
+        <li>A turma compara a mesa com o resultado na tela e depura juntas</li>
+        <li>Acesso institucional — apresentamos o app em demonstrações com escolas e redes</li>
+      </ul>
+      <div class="actions">
+        {% if whatsapp_url %}
+        <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        {% endif %}
+        <a class="btn {% if whatsapp_url %}btn--outline{% endif %}" href="{% url 'commercial:contact' %}?objective=demo">Solicitar demonstração</a>
+      </div>
+    </div>
+    <aside class="app-code-card" aria-label="Exemplo de transformação">
+      <img src="{% static 'images/app/braillecode-app-logo.png' %}" alt="" width="72" height="72" style="justify-self:start">
+      <p class="micro">Exemplo do app</p>
+      <div class="app-code-card__blocks" aria-hidden="true">
+        <span>INÍCIO</span><span>A = 5</span><span>print(A)</span><span>FIM</span>
+      </div>
+      <pre class="app-code-card__code"><code>A = 5
+print(A)</code></pre>
+      <p>Os blocos da mesa viram Python — e a voz explica o programa.</p>
+    </aside>
+  </div>
+</section>
+
+{% include 'components/cta_band.html' with title="Quer ver o app lendo os blocos ao vivo?" body="Agende uma demonstração institucional e acompanhe câmera guiada, narração e geração de Python com a equipe BrailleCode." %}
+{% endblock %}

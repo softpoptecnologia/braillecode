@@ -7,7 +7,22 @@
   <div class="wrap">
     <p class="eyebrow">{{ page.eyebrow|default:"Tecnologia educacional" }}</p>
     <h1>{{ page.title|default:"Blocos, Braille e lógica em movimento" }}</h1>
-    <p class="lead on-dark">{{ page.lead|default:"Experimente como os blocos físicos com células Braille formam algoritmos — de forma visual, tátil e animada." }}</p>
+    <p class="lead on-dark">{{ page.lead|default:"Experimente a lógica dos blocos — o mesmo percurso que o aplicativo BrailleCode lê, narra e transforma em Python." }}</p>
+  </div>
+</section>
+
+<section class="section section--mint" aria-labelledby="app-demos-title">
+  <div class="wrap">
+    <div class="app-band-head">
+      <p class="eyebrow">APLICATIVO BRAILLECODE</p>
+      <h2 id="app-demos-title">Do bloco físico ao Python</h2>
+      <p class="app-band-head__lead">Nas demonstrações, o app lê a montagem, narra a lógica e mostra o Python gerado.</p>
+    </div>
+    {% include 'components/app_showcase.html' %}
+    <div class="actions app-band-actions">
+      <a class="btn" href="{% url 'core:app' %}">Conhecer o aplicativo</a>
+      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração</a>
+    </div>
   </div>
 </section>
 
