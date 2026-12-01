@@ -1,0 +1,15 @@
+{% load static %}
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="{% url 'core:home' %}">
+      <img src="{% static 'images/logo.png' %}" alt="BrailleCode" width="166" height="71">
+    </a>
+    <button type="button" class="nav-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Principal">
+      {% for item in nav_items %}
+      <a href="{{ item.url }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn btn--small" href="{% url 'commercial:contact' %}?objective=demo">Solicitar demonstração</a>
+  </div>
+</header>

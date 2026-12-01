@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Ciência e inovação | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero section--sand">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Pesquisa" }}</p>
+    <h1>{{ page.title|default:"Ciência e inovação" }}</h1>
+    <p class="lead">{{ page.lead|default:"História do projeto, reconhecimento científico e agenda de pesquisa — com status transparentes quando a verificação documental estiver pendente." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose-page">
+    {% if page.body %}<div class="prose">{{ page.body|linebreaks }}</div>{% endif %}
+    <h2>Premiações e reconhecimentos</h2>
+    <div class="feature-row">
+      {% for award in awards %}
+      <article class="history-card">
+        <h3>{{ award.title }}{% if award.year %} · {{ award.year }}{% endif %}</h3>
+        <p>{{ award.description }}</p>
+        {% if not award.is_verified %}<small>Status: verificação documental pendente{% if award.verification_note %} — {{ award.verification_note }}{% endif %}</small>{% endif %}
+      </article>
+      {% empty %}
+      <p>Registros serão publicados após confirmação.</p>
+      {% endfor %}
+    </div>
+    <h2>Eventos</h2>
+    <ul>
+      {% for event in events %}
+      <li><strong>{{ event.title }}</strong>{% if event.event_date %} — {{ event.event_date|date:"d/m/Y" }}{% endif %}{% if event.location %} · {{ event.location }}{% endif %}
+        <p>{{ event.description }}</p>
+      </li>
+      {% empty %}
+      <li>Agenda em atualização no CMS.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

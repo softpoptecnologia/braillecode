@@ -1,0 +1,123 @@
+import uuid
+
+from django.db import models
+from django.utils import timezone
+
+from apps.core.models import TimeStampedModel
+
+
+class InterestRequest(TimeStampedModel):
+    class InstitutionType(models.TextChoices):
+        PUBLIC_SCHOOL = 'public_school', 'Escola pública'
+        PRIVATE_SCHOOL = 'private_school', 'Escola privada'
+        MUNICIPAL = 'municipal', 'Secretaria municipal'
+        STATE = 'state', 'Secretaria estadual'
+        NETWORK = 'network', 'Rede de ensino'
+        GOVERNMENT = 'government', 'Órgão governamental'
+        INCLUSION = 'inclusion', 'Programa de inclusão / AEE'
+        OTHER = 'other', 'Outro'
+
+    class Objective(models.TextChoices):
+        ACQUISITION = 'acquisition', 'Aquisição de kits'
+        DEMO = 'demo', 'Demonstração'
+        TRAINING = 'training', 'Formação de professores'
+        NETWORK = 'network', 'Implantação em rede'
+        PILOT = 'pilot', 'Projeto-piloto'
+        PARTNERSHIP = 'partnership', 'Parceria institucional'
+
+    class Status(models.TextChoices):
+        NEW = 'new', 'Novo'
+        REVIEW = 'review', 'Em análise'
+        CONTACTED = 'contacted', 'Contato realizado'
+        DEMO_SCHEDULED = 'demo_scheduled', 'Demonstração agendada'
+        PROPOSAL = 'proposal', 'Proposta enviada'
+        NEGOTIATION = 'negotiation', 'Negociação'
+        CONVERTED = 'converted', 'Convertido'
+        CLOSED = 'closed', 'Encerrado'
+
+    protocol = models.CharField(max_length=32, unique=True, editable=False)
+    responsible_name = models.CharField('nome do responsável', max_length=160)
+    institution = models.CharField('instituição', max_length=200)
+    role = models.CharField('cargo', max_length=120, blank=True)
+    institution_type = models.CharField(
+        max_length=40,
+        choices=InstitutionType.choices,
+    )
+    city = models.CharField('município', max_length=120)
+    state = models.CharField('estado (UF)', max_length=2)
+    email = models.EmailField()
+    phone = models.CharField('telefone/WhatsApp', max_length=40, blank=True)
+    kit_interest = models.ForeignKey(
+        'catalog.Kit',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='interest_requests',
+        verbose_name='kit de interesse',
+    )
+    estimated_classes = models.PositiveIntegerField(
+        'quantidade estimada de turmas',
+        blank=True,
+        null=True,
+    )
+    objective = models.CharField(max_length=40, choices=Objective.choices)
+    message = models.TextField()
+    privacy_accepted = models.BooleanField(default=False)
+    status = models.CharField(
+        max_length=30,
+        choices=Status.choices,
+        default=Status.NEW,
+        db_index=True,
+    )
+    internal_notes = models.TextField('observações internas', blank=True)
+    honeypot = models.CharField(max_length=100, blank=True, editable=False)
+    ip_address = models.GenericIPAddressField(blank=True, null=True)
+    user_agent = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        verbose_name = 'manifestação de interesse'
+        verbose_name_plural = 'manifestações de interesse'
+        ordering = ['-created_at']
+        permissions = [
+            ('export_interestrequest', 'Pode exportar manifestações em CSV'),
+        ]
+
+    def __str__(self):
+        return f'{self.protocol} — {self.institution}'
+
+    def save(self, *args, **kwargs):
+        if not self.protocol:
+            self.protocol = self._generate_protocol()
+        self.state = (self.state or '').upper()[:2]
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def _generate_protocol():
+        stamp = timezone.now().strftime('%Y%m%d')
+        suffix = uuid.uuid4().hex[:8].upper()
+        return f'BC-{stamp}-{suffix}'
+
+
+class InterestStatusHistory(TimeStampedModel):
+    interest = models.ForeignKey(
+        InterestRequest,
+        on_delete=models.CASCADE,
+        related_name='history',
+    )
+    from_status = models.CharField(max_length=30, blank=True)
+    to_status = models.CharField(max_length=30)
+    note = models.TextField(blank=True)
+    changed_by = models.ForeignKey(
+        'auth.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        verbose_name = 'histórico de status'
+        verbose_name_plural = 'históricos de status'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.interest.protocol}: {self.from_status} → {self.to_status}'

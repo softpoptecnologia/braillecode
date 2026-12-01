@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Jornada de aprendizagem | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Progressão" }}</p>
+    <h1>{{ page.title|default:"Jornada de aprendizagem" }}</h1>
+    <p class="lead">{{ page.lead|default:"Níveis progressivos do descobrir ao criar. Capacitades existentes e propostas futuras são identificadas com transparência." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="phase-list">
+      {% for phase in phases %}
+      <article class="phase-row">
+        <div class="phase-index">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</div>
+        <div>
+          <h2>{{ phase.name }}</h2>
+          <p>{{ phase.focus }}</p>
+          <p>{{ phase.description }}</p>
+          {% if phase.is_available_now %}
+          <span class="tag tag--ok">Capacidade existente / em consolidação</span>
+          {% else %}
+          <span class="tag">Proposta futura{% if phase.future_note %} — {{ phase.future_note }}{% endif %}</span>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include 'components/cta_band.html' with title="Quer levar essa jornada à sua rede?" %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Nossos kits | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Catálogo" }}</p>
+    <h1>{{ page.title|default:"Nossos kits" }}</h1>
+    <p class="lead">{{ page.lead|default:"Produtos físicos para o ensino inclusivo de computação. Status comerciais e linhas futuras são gerenciados no CMS." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="kits">
+      {% for kit in kits %}
+      <article class="kit{% if kit.highlight_existing %} kit--featured{% endif %}">
+        <div class="kit-art" style="--card:{{ kit.accent_color|default:'#c5d8ff' }}" aria-hidden="true">
+          <span>{{ kit.name|slice:":1" }}</span>
+          <span>⠿</span>
+        </div>
+        <div class="kit-body">
+          <span class="status">{{ kit.display_status }}</span>
+          <h2 class="h3">{{ kit.name }}</h2>
+          <p>{{ kit.summary }}</p>
+          <p class="micro">{{ kit.audience }}{% if kit.education_stage %} · {{ kit.education_stage }}{% endif %}</p>
+          <a class="btn btn--small" href="{{ kit.get_absolute_url }}">Ver kit</a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Nenhum kit publicado.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include 'components/cta_band.html' %}
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}BrailleCode Academy{% endblock %}
+{% block content %}
+<section class="page-hero section--lilac">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Biblioteca pedagógica" }}</p>
+    <h1>{{ page.title|default:"BrailleCode Academy" }}</h1>
+    <p class="lead">{{ page.lead|default:"Atividades demonstrativas e mini vídeos educacionais. Conteúdo aberto nesta fase; arquitetura preparada para áreas restritas no futuro." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <form class="filter-panel" method="get" action="{% url 'academy:home' %}" role="search" aria-label="Filtrar atividades">
+      <label>Etapa
+        <select name="stage">
+          <option value="">Todas</option>
+          {% for s in filters.stages %}<option value="{{ s.id }}" {% if active_filters.stage == s.id|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Ano
+        <select name="year">
+          <option value="">Todos</option>
+          {% for y in filters.years %}<option value="{{ y.id }}" {% if active_filters.year == y.id|stringformat:'s' %}selected{% endif %}>{{ y.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Kit
+        <select name="kit">
+          <option value="">Todos</option>
+          {% for k in filters.kits %}<option value="{{ k.id }}" {% if active_filters.kit == k.id|stringformat:'s' %}selected{% endif %}>{{ k.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Fase
+        <select name="phase">
+          <option value="">Todas</option>
+          {% for p in filters.phases %}<option value="{{ p.id }}" {% if active_filters.phase == p.id|stringformat:'s' %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Nível
+        <select name="level">
+          <option value="">Todos</option>
+          {% for val,label in filters.levels %}<option value="{{ val }}" {% if active_filters.level == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Modalidade
+        <select name="modality">
+          <option value="">Todas</option>
+          {% for val,label in filters.modalities %}<option value="{{ val }}" {% if active_filters.modality == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Eixo
+        <select name="axis">
+          <option value="">Todos</option>
+          {% for a in filters.axes %}<option value="{{ a.id }}" {% if active_filters.axis == a.id|stringformat:'s' %}selected{% endif %}>{{ a.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Habilidade BNCC
+        <select name="skill">
+          <option value="">Todas</option>
+          {% for s in filters.skills %}<option value="{{ s.id }}" {% if active_filters.skill == s.id|stringformat:'s' %}selected{% endif %}>{{ s.code }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Acessibilidade
+        <input type="text" name="accessibility" value="{{ active_filters.accessibility }}" placeholder="Ex.: tátil">
+      </label>
+      <label>Duração
+        <select name="duration">
+          <option value="">Todas</option>
+          <option value="short" {% if active_filters.duration == 'short' %}selected{% endif %}>Até 25 min</option>
+          <option value="medium" {% if active_filters.duration == 'medium' %}selected{% endif %}>26–40 min</option>
+          <option value="long" {% if active_filters.duration == 'long' %}selected{% endif %}>Mais de 40 min</option>
+        </select>
+      </label>
+      <label>Buscar
+        <input type="search" name="q" value="{{ active_filters.q }}" placeholder="Ex.: algoritmo">
+      </label>
+      <div class="filter-actions">
+        <button class="btn" type="submit">Filtrar</button>
+        <a class="btn btn--outline" href="{% url 'academy:home' %}">Limpar</a>
+      </div>
+    </form>
+    <p id="academy-count" role="status">{{ result_count }} atividade(s) encontrada(s)</p>
+    <div class="activities">
+      {% for activity in activities %}
+      <article class="activity">
+        <div class="activity-art" style="--card:{{ activity.accent_color }}" aria-hidden="true">{{ activity.cover_art_label|default:"▸" }}</div>
+        <div class="activity-body">
+          <span class="tag">{{ activity.school_stage.name|default:"Etapa aberta" }}</span>
+          <span class="tag">{{ activity.duration_minutes }} min</span>
+          <span class="tag">{{ activity.get_modality_display }}</span>
+          <h2 class="h3">{{ activity.title }}</h2>
+          <p>{{ activity.summary|truncatewords:24 }}</p>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir plano →</a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Nenhuma atividade encontrada. Experimente outros filtros.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--sand">
+  <div class="wrap">
+    <h2>Biblioteca audiovisual</h2>
+    <p>Mini vídeos só exibem reprodução quando a mídia estiver disponível no CMS.</p>
+    <div class="video-grid">
+      {% for video in videos %}
+      <article class="video-card">
+        <h3>{{ video.title }}</h3>
+        <p class="micro">{{ video.category.name }}{% if video.duration_seconds %} · {{ video.duration_seconds }}s{% endif %}</p>
+        {% if video.can_play %}
+          {% if video.external_url %}
+          <a class="btn btn--small" href="{{ video.external_url }}" target="_blank" rel="noopener">Assistir</a>
+          {% elif video.local_file %}
+          <video controls preload="none" {% if video.cover_image %}poster="{{ video.cover_image.url }}"{% endif %}>
+            <source src="{{ video.local_file.url }}">
+            Seu navegador não suporta vídeo HTML5.
+          </video>
+          {% endif %}
+          {% if video.transcript %}<details><summary>Transcrição</summary><p>{{ video.transcript|linebreaks }}</p></details>{% endif %}
+        {% else %}
+        <p class="status">Conteúdo em preparação</p>
+        {% if video.script_notes %}<p class="micro">Roteiro: {{ video.script_notes|truncatewords:30 }}</p>{% endif %}
+        {% endif %}
+      </article>
+      {% empty %}
+      <p>Categorias de vídeo cadastradas; gravações serão publicadas pelo CMS.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

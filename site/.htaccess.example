@@ -1,0 +1,17 @@
+# Exemplo de configuração Passenger no cPanel.
+# Copie para .htaccess no document root (ou ajuste o Application Root no painel).
+# Substitua USER, DOMÍNIO e caminhos pelos valores reais do servidor.
+
+# PassengerEnabled On
+# PassengerAppRoot /home/USER/braillecode/site
+# PassengerBaseURI /
+# PassengerPython /home/USER/braillecode/site/.venv/bin/python3
+
+# Se o site público apontar para public_html e o código ficar fora:
+# PassengerAppRoot /home/USER/braillecode/site
+# PassengerBaseURI /
+
+# Opcional: redirecionar HTTP → HTTPS (quando o SSL estiver ativo)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

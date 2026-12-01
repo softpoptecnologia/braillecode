@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Educação inclusiva | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero section--mint">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Acessibilidade" }}</p>
+    <h1>{{ page.title|default:"Educação inclusiva" }}</h1>
+    <p class="lead">{{ page.lead|default:"Acessibilidade tátil, visual e sonora para atividades compartilhadas no ensino regular e no AEE." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap feature-row">
+    <article><h2 class="h3">Tátil</h2><p>Braille, texturas e peças distinguíveis por forma.</p></article>
+    <article><h2 class="h3">Visual</h2><p>Contraste, símbolos claros e tipografia legível.</p></article>
+    <article><h2 class="h3">Sonora</h2><p>Narração da lógica e descrições verbais nas atividades.</p></article>
+    <article><h2 class="h3">Colaborativa</h2><p>O mesmo desafio, múltiplas formas de participar.</p></article>
+  </div>
+</section>
+<section class="section section--lilac">
+  <div class="wrap split">
+    <div>
+      <h2>Ensino regular e AEE</h2>
+      <p>A proposta busca apoiar salas regulares e o Atendimento Educacional Especializado com experiências compartilháveis — sem separar estudantes em percursos isolados por padrão.</p>
+      <a class="btn" href="{% url 'commercial:contact' %}?objective=partnership">Manifeste interesse institucional</a>
+    </div>
+    <div>
+      <h2>Linha Neuro</h2>
+      <p>Linha futura de pesquisa e desenvolvimento. Não há alegações terapêuticas nem de eficácia não demonstrada. Qualquer avanço ocorrerá com participação de especialistas e evidências.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Como funciona | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero section--dark">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Metodologia" }}</p>
+    <h1>{{ page.title|default:"Como funciona" }}</h1>
+    <p class="lead on-dark">{{ page.lead|default:"Uma jornada do toque à interpretação: explorar, montar, construir a lógica, digitalizar quando aplicável, interpretar e aprender." }}</p>
+  </div>
+</section>
+<section class="section">
+    <div class="wrap steps-grid">
+    <article class="step-card"><span>01</span><h2>Explorar</h2><p>Descobrir peças, texturas, símbolos e o espaço de trabalho compartilhado.</p></article>
+    <article class="step-card"><span>02</span><h2>Montar</h2><p>Organizar elementos físicos que representam comandos e valores.</p></article>
+    <article class="step-card"><span>03</span><h2>Construir a lógica</h2><p>Sequenciar, atribuir e decidir com estruturas concretas.</p></article>
+    <article class="step-card"><span>04</span><h2>Digitalizar</h2><p>Quando houver dispositivo compatível, capturar a montagem com o ecossistema digital proprietário.</p></article>
+    <article class="step-card"><span>05</span><h2>Interpretar</h2><p>Ler, ouvir e discutir a representação gerada — sem expor a tecnologia estratégica.</p></article>
+    <article class="step-card"><span>06</span><h2>Aprender</h2><p>Refletir, corrigir e criar novos desafios em grupo.</p></article>
+  </div>
+</section>
+<section class="section section--lilac">
+  <div class="wrap split">
+    <div>
+      <h2>O aplicativo no ecossistema</h2>
+      <p>O aplicativo é parte integrante da solução BrailleCode. Nesta fase, ele aparece apenas em imagens, vídeos e demonstrações controladas.</p>
+      <p><strong>Não há download público, APK ou links para lojas.</strong></p>
+      <div class="actions">
+        <a class="btn" href="{% url 'core:demos' %}">Conheça nossa tecnologia</a>
+        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
+      </div>
+    </div>
+    <div class="media-slot media-slot--tall">
+      <p><strong>Área de mídia</strong></p>
+      <p>Vídeo ou captura do ecossistema digital será publicada quando autorizada. Conteúdo em preparação.</p>
+    </div>
+  </div>
+</section>
+{% include 'components/cta_band.html' %}
+{% endblock %}

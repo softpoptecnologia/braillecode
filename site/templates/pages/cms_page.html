@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.title|default:"BrailleCode" }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    {% if page %}<p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p class="lead">{{ page.lead }}</p>{% else %}<h1>Conteúdo em preparação</h1>{% endif %}
+  </div>
+</section>
+{% if page and page.body %}
+<section class="section"><div class="wrap prose-page">{{ page.body|linebreaks }}</div></section>
+{% endif %}
+{% endblock %}

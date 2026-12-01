@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Para educadores | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Docência" }}</p>
+    <h1>{{ page.title|default:"Para educadores" }}</h1>
+    <p class="lead">{{ page.lead|default:"Planos de aula, metodologias e orientações para mediar o pensamento computacional com acessibilidade." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="activities">
+      {% for activity in activities %}
+      <article class="activity">
+        <div class="activity-body">
+          <h2 class="h3">{{ activity.title }}</h2>
+          <p>{{ activity.summary|truncatewords:22 }}</p>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir plano de aula →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <a class="btn" href="{% url 'academy:home' %}">Biblioteca completa</a>
+      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=training">Solicitar formação</a>
+    </div>
+  </div>
+</section>
+{% if faqs %}
+<section class="section section--sand">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    {% for faq in faqs %}
+    <details class="faq"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

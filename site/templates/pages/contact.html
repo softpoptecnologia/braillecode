@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Contato | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero section--dark">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Comercial" }}</p>
+    <h1>{{ page.title|default:"Manifeste interesse institucional" }}</h1>
+    <p class="lead on-dark">{{ page.lead|default:"Preencha o formulário para gerar um protocolo. Não coletamos dados de estudantes." }}</p>
+  </div>
+</section>
+<section class="section contact-section">
+  <div class="wrap split">
+    <div>
+      <h2>Como podemos ajudar?</h2>
+      <ul class="plain-list">
+        <li>Aquisição de kits</li>
+        <li>Demonstração controlada</li>
+        <li>Formação de professores</li>
+        <li>Implantação em rede</li>
+        <li>Projeto-piloto</li>
+        <li>Parceria institucional</li>
+      </ul>
+      <p class="micro">{{ privacy_summary }}</p>
+      <p><a class="text-link" href="{% url 'core:privacy' %}">Ler aviso de privacidade →</a></p>
+    </div>
+    <form method="post" action="{% url 'commercial:contact' %}" class="contact-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        {% if field.name == 'website' %}
+          <div class="hp-wrap" aria-hidden="true">{{ field }}</div>
+        {% else %}
+        <div class="field {% if field.errors %}field--error{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+          {{ field }}
+          {% if field.errors %}<p class="field-error" role="alert">{{ field.errors|striptags }}</p>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      <button class="btn" type="submit">Enviar manifestação</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

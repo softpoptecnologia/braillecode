@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}BNCC Computação | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Currículo" }}</p>
+    <h1>{{ page.title|default:"BNCC Computação" }}</h1>
+    <p class="lead">{{ page.lead|default:"Eixos e habilidades oficiais rastreáveis. Não afirmamos certificação, homologação ou aprovação do MEC sem documentação comprobatória." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="axis">
+      {% for axis in axes %}
+      <article>
+        <span>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+        <h2 class="h3">{{ axis.name }}</h2>
+        <p>{{ axis.description }}</p>
+        {% if axis.focus_note %}<b>{{ axis.focus_note }}</b>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="source-box">
+      <p>Fonte oficial: Anexo ao Parecer CNE/CEB nº 2/2022 · Resolução CNE/CEB nº 1/2022.</p>
+      <a href="https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc" target="_blank" rel="noopener">Consultar documentos do MEC ↗</a>
+    </div>
+  </div>
+</section>
+<section class="section section--lilac">
+  <div class="wrap">
+    <h2>Habilidades cadastradas e verificadas</h2>
+    <div class="skill-list">
+      {% for skill in skills %}
+      <article class="skill-card">
+        <h3>{{ skill.code }}</h3>
+        <p>{{ skill.description }}</p>
+        <p class="micro">{{ skill.axis.name }}{% if skill.year %} · {{ skill.year.name }}{% endif %} · {{ skill.get_verification_status_display }}</p>
+        <p class="micro">Fonte: {{ skill.official_source }}</p>
+      </article>
+      {% empty %}
+      <p>Habilidades serão publicadas após verificação em fonte oficial.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

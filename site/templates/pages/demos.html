@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Demonstrações interativas | BrailleCode{% endblock %}
+{% block extra_js %}<script src="{% static 'js/demos.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="page-hero section--dark">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Tecnologia educacional" }}</p>
+    <h1>{{ page.title|default:"Conheça nossa tecnologia" }}</h1>
+    <p class="lead on-dark">{{ page.lead|default:"Experiências educativas de marketing — não substituem o kit comercial nem expõem software proprietário." }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="demo1-title">
+  <div class="wrap demo-layout">
+    <div>
+      <h2 id="demo1-title">Demonstração 01 — Construa uma sequência</h2>
+      <p>Organize comandos simples e verifique a ordem lógica. Use botões ou teclado. Não há execução arbitrária de código.</p>
+      <div class="pedagogy-box">
+        <h3>Explicação pedagógica</h3>
+        <p>Algoritmos são sequências de passos. Se a ordem mudar, o resultado muda — base do pensamento computacional.</p>
+      </div>
+    </div>
+    <div class="demo-panel" id="sequence-demo" data-demo="sequence">
+      <p class="micro">Objetivo: chegar à escola na ordem correta.</p>
+      <div class="demo-pool" role="list" aria-label="Comandos disponíveis"></div>
+      <div class="demo-program" role="list" aria-label="Sua sequência" aria-live="polite"></div>
+      <div class="demo-actions">
+        <button type="button" class="btn btn--small" data-action="check">Verificar ordem</button>
+        <button type="button" class="btn btn--outline btn--small" data-action="reset">Reiniciar</button>
+      </div>
+      <p class="demo-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilac" aria-labelledby="demo2-title">
+  <div class="wrap demo-layout">
+    <div>
+      <h2 id="demo2-title">Demonstração 02 — Máquina de decisões</h2>
+      <p>Escolha valores e compreenda uma estrutura SE / SENÃO. Alternativas acessíveis ao arrastar e soltar.</p>
+      <div class="pedagogy-box">
+        <h3>Explicação pedagógica</h3>
+        <p>Condições permitem caminhos alternativos. O computador avalia uma pergunta verdadeira/falsa e segue um ramo.</p>
+      </div>
+    </div>
+    <div class="demo-panel" id="decision-demo" data-demo="decision">
+      <div class="field-row">
+        <label>Valor de A <input type="number" id="val-a" value="4" min="-20" max="20"></label>
+        <label>Valor de B <input type="number" id="val-b" value="2" min="-20" max="20"></label>
+        <label>Comparação
+          <select id="val-op" aria-label="Operador de comparação">
+            <option value="gt">A &gt; B</option>
+            <option value="lt">A &lt; B</option>
+            <option value="eq">A = B</option>
+          </select>
+        </label>
+      </div>
+      <div class="decision-tree" aria-hidden="true">
+        <div class="decision-node">SE condição</div>
+        <div class="decision-branches">
+          <div class="branch-yes" id="branch-yes">Então: mostrar "Caminho verdadeiro"</div>
+          <div class="branch-no" id="branch-no">Senão: mostrar "Caminho alternativo"</div>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="btn btn--small" id="run-decision">Avaliar condição</button>
+      </div>
+      <p class="demo-feedback" id="decision-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Quer ver o ecossistema completo?</h2>
+      <p>Demonstrações institucionais são agendadas com nossa equipe. Não há download do aplicativo nesta fase.</p>
+      <a class="btn" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
+    </div>
+    <div class="media-slot">
+      <p><strong>Área de mídia administrável</strong></p>
+      <p>Capturas e vídeos controlados serão publicados pelo CMS quando autorizados.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

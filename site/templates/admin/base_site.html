@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | BrailleCode CMS{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% static 'images/logo.png' %}" alt="BrailleCode" height="36" style="vertical-align:middle;margin-right:8px;mix-blend-mode:multiply;">
+    BrailleCode CMS
+  </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

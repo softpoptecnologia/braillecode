@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Quem somos | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Institucional" }}</p>
+    <h1>{{ page.title|default:"Quem somos" }}</h1>
+    <p class="lead">{{ page.lead|default:"EdTech brasileira em evolução, nascida na escola pública pernambucana." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="feature-row">
+      {% for block in mission_blocks %}
+      <article>
+        <p class="eyebrow">{{ block.get_kind_display }}</p>
+        <h2 class="h3">{{ block.title }}</h2>
+        <p>{{ block.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--mint">
+  <div class="wrap">
+    <h2>Valores</h2>
+    <div class="feature-row">
+      {% for value in values %}
+      <article><h3>{{ value.title }}</h3><p>{{ value.description }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if team %}
+<section class="section">
+  <div class="wrap">
+    <h2>Equipe</h2>
+    <div class="feature-row">
+      {% for member in team %}
+      <article>
+        <h3>{{ member.name }}</h3>
+        <p class="micro">{{ member.role }}</p>
+        <p>{{ member.bio }}</p>
+        {% if not member.photo_ready %}<p class="status">Foto em preparação</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

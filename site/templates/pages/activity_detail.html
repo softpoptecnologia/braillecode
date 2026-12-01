@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ activity.title }} | Academy{% endblock %}
+{% block content %}
+<article class="section">
+  <div class="wrap prose-page">
+    <p class="eyebrow">BrailleCode Academy</p>
+    <h1>{{ activity.title }}</h1>
+    <p class="lead">{{ activity.summary }}</p>
+    <p>
+      <span class="tag">{{ activity.get_modality_display }}</span>
+      <span class="tag">{{ activity.get_level_display }}</span>
+      <span class="tag">{{ activity.duration_minutes }} min</span>
+      {% if activity.school_stage %}<span class="tag">{{ activity.school_stage.name }}</span>{% endif %}
+    </p>
+    {% if activity.objectives %}<h2>Objetivos</h2><div class="prose">{{ activity.objectives|linebreaks }}</div>{% endif %}
+    {% if activity.materials %}<h2>Materiais</h2><div class="prose">{{ activity.materials|linebreaks }}</div>{% endif %}
+    {% if activity.steps %}<h2>Passo a passo</h2><ol>{% for step in activity.steps_list %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+    {% if activity.pedagogical_notes %}<h2>Orientações pedagógicas</h2><div class="prose">{{ activity.pedagogical_notes|linebreaks }}</div>{% endif %}
+    {% if activity.accessibility_notes %}<h2>Acessibilidade</h2><div class="prose">{{ activity.accessibility_notes|linebreaks }}</div>{% endif %}
+    {% if activity.challenges %}<h2>Desafios</h2><div class="prose">{{ activity.challenges|linebreaks }}</div>{% endif %}
+    {% if activity.assessment %}<h2>Avaliação</h2><div class="prose">{{ activity.assessment|linebreaks }}</div>{% endif %}
+    {% if activity.skills.exists %}
+    <h2>Habilidades relacionadas</h2>
+    <ul>
+      {% for skill in activity.skills.all %}
+      <li><strong>{{ skill.code }}</strong> — {{ skill.description }}
+        <span class="micro">({{ skill.get_verification_status_display }}; associação pedagógica proposta, sem homologação MEC alegada)</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <h2>Mini vídeo</h2>
+    {% if activity.video and activity.video.can_play %}
+      {% if activity.video.external_url %}
+      <a class="btn" href="{{ activity.video.external_url }}" target="_blank" rel="noopener">Assistir tutorial</a>
+      {% elif activity.video.local_file %}
+      <video controls preload="none"><source src="{{ activity.video.local_file.url }}"></video>
+      {% endif %}
+      {% if activity.video.transcript %}<details><summary>Transcrição</summary>{{ activity.video.transcript|linebreaks }}</details>{% endif %}
+    {% else %}
+    <p class="status">Vídeo em preparação.</p>
+    {% if activity.video_script %}<p>{{ activity.video_script }}</p>{% endif %}
+    {% endif %}
+    <div class="actions">
+      <a class="btn btn--outline" href="{% url 'academy:home' %}">Voltar à Academy</a>
+      <a class="btn" href="{% url 'commercial:contact' %}?objective=training">Falar sobre formação</a>
+    </div>
+  </div>
+</article>
+{% endblock %}

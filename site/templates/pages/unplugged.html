@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Computação desplugada | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero section--mint">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Infraestrutura limitada" }}</p>
+    <h1>{{ page.title|default:"Computação desplugada" }}</h1>
+    <p class="lead">{{ page.lead|default:"Comece o pensamento computacional com materiais manipuláveis — mesmo sem laboratório de informática." }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Por que desplugada?</h2>
+      <p>Escolas com infraestrutura tecnológica limitada podem oferecer experiências concretas de algoritmos, padrões e decisões usando o kit físico e propostas da Academy.</p>
+      <p>A digitalização é complementar: entra quando houver dispositivo compatível e interesse pedagógico.</p>
+      <a class="btn" href="{% url 'academy:home' %}?modality=unplugged">Ver atividades desplugadas</a>
+    </div>
+    <div class="feature-stack">
+      <article><h3>01 · Desplugada</h3><p>Peças, cartões e discussão em grupo.</p></article>
+      <article><h3>02 · Híbrida</h3><p>Montagem física + interpretação digital controlada.</p></article>
+      <article><h3>03 · Digital integrada</h3><p>Ecossistema proprietário em demonstrações institucionais.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section section--sand">
+  <div class="wrap">
+    <h2>Atividades sugeridas</h2>
+    <div class="activities">
+      {% for activity in activities %}
+      <article class="activity">
+        <div class="activity-body">
+          <h3>{{ activity.title }}</h3>
+          <p>{{ activity.summary|truncatewords:20 }}</p>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir →</a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Publique atividades desplugadas no CMS.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include 'components/cta_band.html' %}
+{% endblock %}

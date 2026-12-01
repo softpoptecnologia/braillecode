@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}{{ kit.name }} | BrailleCode{% endblock %}
+{% block meta_description %}{{ kit.summary }}{% endblock %}
+{% block content %}
+<article class="section">
+  <div class="wrap kit-detail">
+    <div>
+      <p class="eyebrow">{{ kit.product_line.name }}</p>
+      <h1>{{ kit.name }}</h1>
+      <p class="status">{{ kit.display_status }}</p>
+      <p class="lead">{{ kit.summary }}</p>
+      <div class="prose">{{ kit.description|linebreaks }}</div>
+      <div class="actions">
+        <a class="btn" href="{% url 'commercial:contact' %}?kit={{ kit.pk }}&objective=demo">{{ kit.interest_cta_label }}</a>
+        <a class="btn btn--outline" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
+      </div>
+    </div>
+    <aside class="kit-panel" style="--card:{{ kit.accent_color|default:'#c5d8ff' }}">
+      <div class="media-slot">
+        <p><strong>Área de mídia administrável</strong></p>
+        <p>Fotografia real do produto será inserida após autorização. Ilustração conceitual abaixo.</p>
+        <div class="kit-art kit-art--large" aria-hidden="true"><span>⠿</span><span>{{ kit.name|slice:":2" }}</span></div>
+      </div>
+      <dl class="meta-list">
+        <div><dt>Público</dt><dd>{{ kit.audience|default:"Em definição" }}</dd></div>
+        <div><dt>Etapa</dt><dd>{{ kit.education_stage|default:"Em definição" }}</dd></div>
+        <div><dt>Modalidade</dt><dd>{{ kit.usage_modality|default:"Desplugada / híbrida" }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
+<section class="section section--lilac">
+  <div class="wrap split">
+    <div>
+      <h2>Objetivos pedagógicos</h2>
+      <div class="prose">{{ kit.objectives|linebreaks|default:"Em elaboração no CMS." }}</div>
+    </div>
+    <div>
+      <h2>Recursos de acessibilidade</h2>
+      <div class="prose">{{ kit.accessibility_features|linebreaks|default:"Em elaboração no CMS." }}</div>
+    </div>
+  </div>
+</section>
+{% if phases %}
+<section class="section">
+  <div class="wrap">
+    <h2>Fases de aprendizagem relacionadas</h2>
+    <div class="journey journey--compact">
+      {% for phase in phases %}
+      <article class="phase"><strong>{{ phase.name }}</strong><small>{{ phase.focus }}</small></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if kit.activities.exists %}
+<section class="section section--sand">
+  <div class="wrap">
+    <h2>Atividades relacionadas</h2>
+    <div class="activities">
+      {% for activity in kit.activities.all %}
+        {% if activity.is_public %}
+        <article class="activity">
+          <div class="activity-body">
+            <h3>{{ activity.title }}</h3>
+            <p>{{ activity.summary|truncatewords:20 }}</p>
+            <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir →</a>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if related %}
+<section class="section">
+  <div class="wrap">
+    <h2>Outras linhas</h2>
+    <div class="kits">
+      {% for item in related %}
+      <article class="kit">
+        <div class="kit-body">
+          <span class="status">{{ item.display_status }}</span>
+          <h3>{{ item.name }}</h3>
+          <a class="text-link" href="{{ item.get_absolute_url }}">Conhecer →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

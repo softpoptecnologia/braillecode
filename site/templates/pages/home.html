@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}BrailleCode | Todo estudante pode aprender computação{% endblock %}
+
+{% block content %}
+{% with hero=sections.hero %}
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {{ hero.eyebrow|default:"Inovação educacional brasileira" }}</p>
+      <h1 id="hero-title">{{ hero.title|default:site_settings.tagline }}</h1>
+      <p class="lead">{{ hero.subtitle|default:site_settings.support_sentence }}</p>
+      <div class="actions">
+        <a class="btn" href="{{ hero.primary_cta_url|default:'/kits/' }}">{{ hero.primary_cta_label|default:"Conheça nossos kits" }}</a>
+        <a class="btn btn--outline" href="{{ hero.secondary_cta_url|default:'/academy/' }}">{{ hero.secondary_cta_label|default:"Explore as atividades" }}</a>
+      </div>
+      <p class="micro">Pensamento computacional · Inclusão · Aprendizagem desplugada</p>
+    </div>
+    <div class="hero-art" aria-label="Composição gráfica: do toque ao código">
+      <span class="art-label">DO TOQUE AO CÓDIGO</span>
+      <div class="tile tile-a"><small>01 / EXPLORAR</small><div class="braille" aria-hidden="true">⠃</div><b>Toque e descubra.</b></div>
+      <div class="tile tile-b"><small>02 / CONSTRUIR</small><strong>SE</strong><div class="branch" aria-hidden="true">↙ &nbsp; ↘</div><b>Monte a lógica.</b></div>
+      <div class="tile tile-c"><small>03 / INTERPRETAR</small><code>A = 5<br>print(A)</code><b>Conecte ao digital.</b></div>
+      <div class="art-sticker" aria-hidden="true">✳<br><small>Aprender<br>fazendo</small></div>
+      <span class="art-caption">Representação gráfica · área reservada para fotografia real do kit</span>
+    </div>
+  </div>
+</section>
+{% endwith %}
+
+{% for banner in banners %}
+<section class="award-band" aria-label="{{ banner.title }}">
+  <div class="wrap award-inner">
+    <span class="medal" aria-hidden="true">★</span>
+    <div>
+      <strong>{{ banner.title }}</strong>
+      {% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+    </div>
+    {% if banner.cta_url %}
+    <a href="{{ banner.cta_url }}">{{ banner.cta_label|default:"Saiba mais →" }}</a>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="section" aria-labelledby="problem-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">01 / O DESAFIO</p>
+      <h2 id="problem-title">{{ sections.problem.title|default:"Computação ainda chega de forma desigual às salas de aula." }}</h2>
+    </div>
+    <div>
+      <p class="lead">{{ sections.problem.subtitle|default:"Muitas escolas enfrentam laboratórios limitados, barreiras de acessibilidade e metodologias pouco inclusivas. Estudantes cegos, com baixa visão e não cegos precisam de experiências compartilháveis — não de caminhos separados." }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mint" aria-labelledby="solution-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 / A SOLUÇÃO</p>
+        <h2 id="solution-title">{{ sections.solution.title|default:"Kits físicos. Lógica sensível. Tecnologia sob controle." }}</h2>
+      </div>
+      <p>{{ sections.solution.subtitle|default:"A BrailleCode une peças manipuláveis, recursos táteis, visuais e sonoros, e um ecossistema digital proprietário para apoiar o ensino de computação inclusivo." }}</p>
+    </div>
+    <div class="feature-row">
+      <article>
+        <h3>Produto físico em destaque</h3>
+        <p>O kit é o centro da experiência comercial e pedagógica.</p>
+      </article>
+      <article>
+        <h3>Ecossistema digital</h3>
+        <p>O aplicativo integra o percurso — apresentado por demonstrações controladas, sem download público.</p>
+      </article>
+      <article>
+        <h3>Para qualquer infraestrutura</h3>
+        <p>Atividades desplugadas permitem começar mesmo sem laboratório de informática.</p>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="btn" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
+      <a class="btn btn--outline" href="{% url 'core:demos' %}">Conheça nossa tecnologia</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kits" aria-labelledby="kits-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 / NOSSOS KITS</p>
+        <h2 id="kits-title">{{ sections.kits.title|default:"Uma jornada. Infinitas descobertas." }}</h2>
+      </div>
+      <p>{{ sections.kits.subtitle|default:"Família de kits para acompanhar a evolução do estudante. Linhas futuras aparecem como pesquisa — nunca como disponibilidade comercial." }}</p>
+    </div>
+    <div class="kits">
+      {% for kit in kits %}
+      <article class="kit{% if kit.highlight_existing %} kit--featured{% endif %}">
+        <div class="kit-art" style="--card:{{ kit.accent_color|default:kit.product_line.accent_color }}" aria-hidden="true">
+          <span>⠿</span>
+          <span>{{ kit.name|slice:":2" }}</span>
+        </div>
+        <div class="kit-body">
+          <span class="status">{{ kit.display_status }}</span>
+          <h3>{{ kit.name }}</h3>
+          <p>{{ kit.summary }}</p>
+          <a class="text-link" href="{{ kit.get_absolute_url }}">Conhecer proposta →</a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Catálogo em preparação no CMS.</p>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <a class="btn" href="{% url 'catalog:kit_list' %}">Ver todos os kits</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark method" aria-labelledby="journey-title">
+  <div class="wrap">
+    <p class="eyebrow">04 / JORNADA</p>
+    <h2 id="journey-title">{{ sections.learning.title|default:"A lógica começa nas mãos." }}</h2>
+    <p class="intro">{{ sections.learning.subtitle|default:"Da exploração física à programação digital, com desafios que crescem junto com a turma." }}</p>
+    <div class="journey">
+      {% for phase in phases %}
+      <article class="phase">
+        <b>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</b>
+        <strong>{{ phase.name }}</strong>
+        <small>{{ phase.focus }}{% if not phase.is_available_now %} *{% endif %}</small>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="micro on-dark">* Etapas marcadas dependem de desenvolvimento futuro. Capacidades existentes e propostas futuras são identificadas no CMS.</p>
+    <div class="actions">
+      <a class="btn" href="{% url 'core:learning_journey' %}">Ver jornada completa</a>
+      <a class="btn btn--outline btn--on-dark" href="{% url 'core:unplugged' %}">Computação desplugada</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilac" aria-labelledby="inclusion-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">05 / INCLUSÃO</p>
+      <h2 id="inclusion-title">{{ sections.inclusion.title|default:"O mesmo desafio. Diferentes formas de interagir." }}</h2>
+      <p class="lead">{{ sections.inclusion.subtitle|default:"Estudantes cegos, com baixa visão e não cegos exploram a lógica por caminhos sensoriais distintos, em uma experiência compartilhada." }}</p>
+      <div class="pill-row">
+        <span>Toque</span><span>Visão</span><span>Áudio</span><span>Colaboração</span>
+      </div>
+      <a class="text-link" href="{% url 'core:inclusion' %}">Educação inclusiva →</a>
+    </div>
+    <div class="inclusion-cards">
+      <article><h3>Aprendizagem tátil</h3><p>Peças com Braille e elementos manipuláveis.</p></article>
+      <article><h3>Acessibilidade visual e sonora</h3><p>Contraste, símbolos e narração da lógica no ecossistema digital.</p></article>
+      <article><h3>Linha Neuro (pesquisa)</h3><p>Investigação futura com participação de especialistas — sem alegações terapêuticas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="bncc-title">
+  <div class="wrap">
+    <p class="eyebrow">06 / BNCC COMPUTAÇÃO</p>
+    <h2 id="bncc-title">{{ sections.bncc.title|default:"Alinhamento curricular rastreável." }}</h2>
+    <p class="intro">{{ sections.bncc.subtitle|default:"Referência: complemento de Computação à BNCC (Resolução CNE/CEB nº 1/2022). O alinhamento proposto não representa certificação ou homologação pelo MEC." }}</p>
+    <div class="axis">
+      {% for axis in axes %}
+      <article>
+        <span>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+        <h3>{{ axis.name }}</h3>
+        <p>{{ axis.description|truncatewords:28 }}</p>
+        {% if axis.focus_note %}<b>{{ axis.focus_note }}</b>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <a class="text-link" href="{% url 'core:bncc' %}">Explorar habilidades verificadas →</a>
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="science-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">07 / CIÊNCIA E INOVAÇÃO</p>
+      <h2 id="science-title">{{ sections.science.title|default:"Inovação que nasce na escola pública." }}</h2>
+      <p>{{ sections.science.subtitle|default:"O projeto nasceu no Laboratório Espaço Cria e Clube de Robótica Suassuna, na ETE Ariano Vilar Suassuna, em Garanhuns, Pernambuco, e evolui para uma EdTech brasileira." }}</p>
+      <a class="text-link" href="{% url 'core:science' %}">Conheça nossa história →</a>
+    </div>
+    <div>
+      {% for award in awards %}
+      <article class="history-card">
+        <span class="star" aria-hidden="true">✳</span>
+        <h3>{{ award.title }}{% if award.year %} · {{ award.year }}{% endif %}</h3>
+        <p>{{ award.description }}</p>
+        {% if award.verification_note %}<small>{{ award.verification_note }}</small>{% endif %}
+      </article>
+      {% empty %}
+      <article class="history-card">
+        <h3>Reconhecimento científico</h3>
+        <p>Registros oficiais e materiais fotográficos serão inseridos após confirmação documental.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilac" aria-labelledby="academy-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">08 / ACADEMY</p>
+        <h2 id="academy-title">{{ sections.activities.title|default:"Atividades para experimentar e compartilhar." }}</h2>
+      </div>
+      <p>Biblioteca pública de propostas demonstrativas, planos e roteiros — sem instruções de fabricação do produto proprietário.</p>
+    </div>
+    <div class="activities">
+      {% for activity in activities %}
+      <article class="activity">
+        <div class="activity-art" style="--card:{{ activity.accent_color }}" aria-hidden="true">{{ activity.cover_art_label|default:"▸" }}</div>
+        <div class="activity-body">
+          <span class="tag">{{ activity.get_modality_display }}</span>
+          <span class="tag">{{ activity.duration_minutes }} min</span>
+          <h3>{{ activity.title }}</h3>
+          <p>{{ activity.summary|truncatewords:22 }}</p>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir atividade →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <a class="btn" href="{% url 'academy:home' %}">Explorar a Academy</a>
+      <a class="btn btn--outline" href="{% url 'core:demos' %}">Experimentar demonstrações</a>
+    </div>
+  </div>
+</section>
+
+{% include 'components/cta_band.html' with title="Pronto para conversar?" body="Manifeste interesse institucional, solicite demonstração ou planeje um projeto-piloto." %}
+{% endblock %}

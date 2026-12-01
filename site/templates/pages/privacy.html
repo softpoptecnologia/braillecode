@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Privacidade | BrailleCode{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow|default:"Proteção de dados" }}</p>
+    <h1>{{ page.title|default:"Aviso de privacidade" }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose-page">
+    <p>{{ site_settings.privacy_summary }}</p>
+    {% if page.body %}<div class="prose">{{ page.body|linebreaks }}</div>{% else %}
+    <h2>Quais dados coletamos?</h2>
+    <p>Dados institucionais fornecidos voluntariamente no formulário de interesse: nome do responsável, instituição, cargo, tipo de instituição, município, UF, e-mail, telefone/WhatsApp opcional, kit de interesse, quantidade estimada de turmas, objetivo e mensagem.</p>
+    <h2>O que não coletamos</h2>
+    <p>Não coletamos dados pessoais de estudantes, diagnósticos, dados de saúde ou informações sensíveis de menores.</p>
+    <h2>Finalidade</h2>
+    <p>Responder manifestações comerciais, agendar demonstrações e acompanhar oportunidades institucionais.</p>
+    <h2>Armazenamento</h2>
+    <p>As solicitações ficam no banco da plataforma e são acessíveis apenas a usuários administrativos autorizados.</p>
+    <h2>Contato</h2>
+    <p>{% if site_settings.contact_email %}E-mail: {{ site_settings.contact_email }}{% else %}Utilize o formulário de contato institucional.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
