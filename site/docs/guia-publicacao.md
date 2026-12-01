@@ -33,21 +33,45 @@ Clone ou faça pull do repositório no servidor, mantendo a aplicação em uma p
 /home/USER/braillecode/site/
 ```
 
-### 2. Ambiente Python
+### 2. Configurar a aplicação no cPanel (Setup Python App)
 
-No Terminal do cPanel (ou SSH):
+Use **Python 3.10 ou 3.11** (Django 4.2 exige 3.8+; evite 3.6/3.7).
+
+- **Application root:** caminho da pasta `site` (onde estão `manage.py`, `requirements.txt` e `passenger_wsgi.py`)
+- **Application URL:** `braillecode.com.br` (ou o domínio desejado)
+- **Application startup file:** `passenger_wsgi.py`
+- **Application Entry point:** `application`
+- **Configuration file:** `requirements.txt` (o da pasta `site`)
+
+Se a instalação automática falhar:
+
+1. Confirme que o Application root é a pasta `site`, não a raiz do repo.
+2. O `requirements.txt` atual **não inclui Pillow** (ele costuma quebrar o instalador do cPanel).
+3. Após criar a app, abra o Terminal do cPanel e instale manualmente:
 
 ```bash
-cd ~/braillecode/site
-python3 -m venv .venv
-source .venv/bin/activate
+# Ative o virtualenv gerado pelo cPanel (ajuste o caminho mostrado no painel)
+source ~/virtualenv/caminho_da_app/3.11/bin/activate
+cd ~/caminho/para/site
+pip install --upgrade pip
 pip install -r requirements.txt
+# Opcional (imagens no CMS):
+# pip install -r requirements-optional.txt
+```
+
+Se o painel gerar um `passenger_wsgi.py` stub (`It works!`), **substitua** pelo arquivo versionado do repositório.
+
+### 3. Ambiente e banco
+
+```bash
+cd ~/caminho/para/site
 cp .env.example .env
 # Edite .env com SECRET_KEY, DEBUG=False, ALLOWED_HOSTS e CSRF_TRUSTED_ORIGINS
 python manage.py migrate
 python manage.py seed_demo
 python manage.py collectstatic --noinput
 python manage.py createsuperuser
+mkdir -p tmp && touch tmp/restart.txt
 ```
 
 Exemplo de `.env` em produção:
@@ -55,21 +79,9 @@ Exemplo de `.env` em produção:
 ```env
 DJANGO_SECRET_KEY=chave-forte-aqui
 DJANGO_DEBUG=False
-DJANGO_ALLOWED_HOSTS=seudominio.com.br,www.seudominio.com.br
-DJANGO_CSRF_TRUSTED_ORIGINS=https://seudominio.com.br,https://www.seudominio.com.br
+DJANGO_ALLOWED_HOSTS=braillecode.com.br,www.braillecode.com.br
+DJANGO_CSRF_TRUSTED_ORIGINS=https://braillecode.com.br,https://www.braillecode.com.br,http://braillecode.com.br,http://www.braillecode.com.br
 ```
-
-### 3. Configurar a aplicação no cPanel
-
-Em **Setup Python App** / **Application Manager**:
-
-- **Application root:** `/home/USER/braillecode/site`
-- **Application URL:** o domínio ou subdomínio desejado
-- **Application startup file:** `passenger_wsgi.py`
-- **Application Entry point:** `application`
-- **Passenger Python:** `/home/USER/braillecode/site/.venv/bin/python`
-
-Se o painel gerar um `passenger_wsgi.py` stub, **substitua** pelo arquivo versionado do repositório.
 
 Há um exemplo de `.htaccess` em `.htaccess.example`.
 

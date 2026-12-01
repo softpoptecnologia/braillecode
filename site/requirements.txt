@@ -1,3 +1,8 @@
-Django>=5.0,<6.0
-python-dotenv>=1.0,<2.0
-Pillow>=10.0,<12.0
+# Dependências mínimas para cPanel / Passenger.
+# Selecione Python 3.10+ (recomendado: 3.11) na Setup Python App.
+#
+# Pillow fica em requirements-optional.txt — costuma quebrar a
+# instalação automática do cPanel por falta de libs do sistema.
+
+Django==4.2.20
+python-dotenv==1.0.1

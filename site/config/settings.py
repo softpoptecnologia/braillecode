@@ -3,10 +3,14 @@
 from pathlib import Path
 import os
 
-from dotenv import load_dotenv
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / '.env')
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(BASE_DIR / '.env')
+except Exception:
+    pass
 
 SECRET_KEY = os.getenv(
     'DJANGO_SECRET_KEY',
@@ -15,14 +19,19 @@ SECRET_KEY = os.getenv(
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    for h in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        'localhost,127.0.0.1,braillecode.com.br,www.braillecode.com.br',
+    ).split(',')
     if h.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.getenv(
         'DJANGO_CSRF_TRUSTED_ORIGINS',
-        'http://localhost:8000,http://127.0.0.1:8000',
+        'http://localhost:8000,http://127.0.0.1:8000,'
+        'https://braillecode.com.br,https://www.braillecode.com.br,'
+        'http://braillecode.com.br,http://www.braillecode.com.br',
     ).split(',')
     if o.strip()
 ]

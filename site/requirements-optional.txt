@@ -1,0 +1,5 @@
+# Instalar depois, via SSH, se o upload de imagens do CMS for necessário:
+# source ~/virtualenv/SEU_APP/3.11/bin/activate
+# pip install -r requirements-optional.txt
+
+Pillow==10.4.0
