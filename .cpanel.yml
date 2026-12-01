@@ -1,8 +1,17 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/braillecode/braillecode.com.br/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R /home/braillecode/repositories/braillecode/site/. $DEPLOYPATH
-    - /bin/rm -rf $DEPLOYPATH/.venv
-    - /bin/rm -f $DEPLOYPATH/db.sqlite3
+    - export DEPLOYPATH=/home/braillecode/braillecode.com.br
+    - export SRCPATH=/home/braillecode/repositories/braillecode/site
+    - /bin/cp -f $SRCPATH/passenger_wsgi.py $DEPLOYPATH/passenger_wsgi.py
+    - /bin/cp -f $SRCPATH/manage.py $DEPLOYPATH/manage.py
+    - /bin/cp -f $SRCPATH/requirements.txt $DEPLOYPATH/requirements.txt
+    - /bin/cp -f $SRCPATH/install_deps.py $DEPLOYPATH/install_deps.py
+    - /bin/cp -f $SRCPATH/requirements-optional.txt $DEPLOYPATH/requirements-optional.txt 2>/dev/null || true
+    - /bin/cp -a $SRCPATH/apps $DEPLOYPATH/
+    - /bin/cp -a $SRCPATH/config $DEPLOYPATH/
+    - /bin/cp -a $SRCPATH/templates $DEPLOYPATH/
+    - /bin/cp -a $SRCPATH/static $DEPLOYPATH/
+    - /bin/cp -a $SRCPATH/docs $DEPLOYPATH/ 2>/dev/null || true
+    - /bin/mkdir -p $DEPLOYPATH/media $DEPLOYPATH/tmp
+    - /bin/chmod 755 $DEPLOYPATH/passenger_wsgi.py $DEPLOYPATH/manage.py
