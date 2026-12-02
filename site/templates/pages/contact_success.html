@@ -1,19 +1,20 @@
 {% extends 'base.html' %}
-{% block title %}Solicitação registrada | BrailleCode{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Solicitação registrada" %} | BrailleCode{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap success-panel" role="status" aria-live="polite">
-    <p class="eyebrow">Confirmação</p>
-    <h1>Manifestação registrada</h1>
-    <p class="lead">Seu protocolo é <strong>{{ interest.protocol }}</strong>.</p>
-    <p>Recebemos o interesse de <strong>{{ interest.institution }}</strong>. Nossa equipe entrará em contato em breve.</p>
+    <p class="eyebrow">{% trans "Confirmação" %}</p>
+    <h1>{% trans "Manifestação registrada" %}</h1>
+    <p class="lead">{% blocktrans with protocol=interest.protocol %}Seu protocolo é <strong>{{ protocol }}</strong>.{% endblocktrans %}</p>
+    <p>{% blocktrans with institution=interest.institution %}Recebemos o interesse de <strong>{{ institution }}</strong>. Nossa equipe entrará em contato em breve.{% endblocktrans %}</p>
     <div class="actions">
       {% if whatsapp_url %}
-      <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Continuar no WhatsApp com o protocolo</a>
+      <a class="btn" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{% trans "Continuar no WhatsApp com o protocolo" %}</a>
       {% endif %}
-      <a class="btn btn--outline" href="{% url 'core:home' %}">Voltar ao início</a>
+      <a class="btn btn--outline" href="{% url 'core:home' %}">{% trans "Voltar ao início" %}</a>
     </div>
-    <p class="micro">Guarde o protocolo para referência. Evite reenviar o formulário atualizando a página.</p>
+    <p class="micro">{% trans "Guarde o protocolo para referência. Evite reenviar o formulário atualizando a página." %}</p>
   </div>
 </section>
 {% endblock %}

@@ -1,12 +1,13 @@
 from django import forms
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 
 from apps.catalog.models import Kit
 
 from .models import InterestRequest
 
 UF_CHOICES = [
-    ('', 'Selecione'),
+    ('', _('Selecione')),
     ('AC', 'AC'), ('AL', 'AL'), ('AP', 'AP'), ('AM', 'AM'), ('BA', 'BA'),
     ('CE', 'CE'), ('DF', 'DF'), ('ES', 'ES'), ('GO', 'GO'), ('MA', 'MA'),
     ('MT', 'MT'), ('MS', 'MS'), ('MG', 'MG'), ('PA', 'PA'), ('PB', 'PB'),
@@ -25,13 +26,13 @@ class InterestRequestForm(forms.ModelForm):
             'autocomplete': 'off',
             'aria-hidden': 'true',
         }),
-        label='Não preencher',
+        label=_('Não preencher'),
     )
     privacy_accepted = forms.BooleanField(
         required=True,
-        label='Li e estou ciente do aviso de privacidade',
+        label=_('Li e estou ciente do aviso de privacidade'),
     )
-    state = forms.ChoiceField(choices=UF_CHOICES, label='Estado')
+    state = forms.ChoiceField(choices=UF_CHOICES, label=_('Estado'))
 
     class Meta:
         model = InterestRequest
@@ -51,21 +52,51 @@ class InterestRequestForm(forms.ModelForm):
             'privacy_accepted',
         ]
         labels = {
-            'responsible_name': 'Nome do responsável',
-            'institution': 'Instituição',
-            'role': 'Cargo',
-            'institution_type': 'Tipo de instituição',
-            'city': 'Município',
-            'email': 'E-mail',
-            'phone': 'Telefone / WhatsApp',
-            'kit_interest': 'Kit de interesse',
-            'estimated_classes': 'Turmas estimadas',
-            'objective': 'Objetivo do contato',
-            'message': 'Mensagem',
+            'responsible_name': _('Nome do responsável'),
+            'institution': _('Instituição'),
+            'role': _('Cargo'),
+            'institution_type': _('Tipo de instituição'),
+            'city': _('Município'),
+            'email': _('E-mail'),
+            'phone': _('Telefone / WhatsApp'),
+            'kit_interest': _('Kit de interesse'),
+            'estimated_classes': _('Turmas estimadas'),
+            'objective': _('Objetivo do contato'),
+            'message': _('Mensagem'),
         }
         widgets = {
-            'message': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Contexto da rede, turma ou prazo (opcional detalhar)'}),
-            'estimated_classes': forms.NumberInput(attrs={'min': 1}),
+            'responsible_name': forms.TextInput(attrs={
+                'autocomplete': 'name',
+            }),
+            'institution': forms.TextInput(attrs={
+                'autocomplete': 'organization',
+            }),
+            'role': forms.TextInput(attrs={
+                'autocomplete': 'organization-title',
+            }),
+            'city': forms.TextInput(attrs={
+                'autocomplete': 'address-level2',
+            }),
+            'email': forms.EmailInput(attrs={
+                'autocomplete': 'email',
+                'inputmode': 'email',
+            }),
+            'phone': forms.TextInput(attrs={
+                'autocomplete': 'tel',
+                'inputmode': 'tel',
+                'data-mask': 'phone-br',
+                'placeholder': '(00) 00000-0000',
+                'maxlength': '16',
+            }),
+            'estimated_classes': forms.NumberInput(attrs={
+                'min': 1,
+                'inputmode': 'numeric',
+                'data-mask': 'digits',
+            }),
+            'message': forms.Textarea(attrs={
+                'rows': 3,
+                'placeholder': _('Contexto da rede, turma ou prazo'),
+            }),
         }
 
     def __init__(self, *args, **kwargs):
@@ -74,7 +105,7 @@ class InterestRequestForm(forms.ModelForm):
             status=Kit.Status.PUBLISHED,
         ).select_related('product_line')
         self.fields['kit_interest'].required = False
-        self.fields['kit_interest'].empty_label = 'Ainda não sei / vários kits'
+        self.fields['kit_interest'].empty_label = _('Ainda não sei / vários kits')
         for name, field in self.fields.items():
             if name == 'website':
                 continue
@@ -86,16 +117,37 @@ class InterestRequestForm(forms.ModelForm):
     def clean_website(self):
         value = self.cleaned_data.get('website', '')
         if value:
-            raise ValidationError('Envio bloqueado.')
+            raise ValidationError(_('Envio bloqueado.'))
         return value
 
     def clean_privacy_accepted(self):
         if not self.cleaned_data.get('privacy_accepted'):
-            raise ValidationError('É necessário aceitar o aviso de privacidade.')
+            raise ValidationError(_('É necessário aceitar o aviso de privacidade.'))
         return True
 
     def clean_state(self):
         state = (self.cleaned_data.get('state') or '').upper()
         if len(state) != 2:
-            raise ValidationError('Informe a UF com 2 letras.')
+            raise ValidationError(_('Informe a UF com 2 letras.'))
         return state
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone') or ''
+        digits = ''.join(ch for ch in phone if ch.isdigit())
+        if not digits:
+            return ''
+        if len(digits) < 10 or len(digits) > 13:
+            raise ValidationError(
+                _('Informe um telefone válido com DDD (10 ou 11 dígitos).'),
+            )
+        if len(digits) == 11:
+            return f'({digits[:2]}) {digits[2:7]}-{digits[7:]}'
+        if len(digits) == 10:
+            return f'({digits[:2]}) {digits[2:6]}-{digits[6:]}'
+        # Com DDI 55…
+        if digits.startswith('55') and len(digits) in {12, 13}:
+            local = digits[2:]
+            if len(local) == 11:
+                return f'+55 ({local[:2]}) {local[2:7]}-{local[7:]}'
+            return f'+55 ({local[:2]}) {local[2:6]}-{local[6:]}'
+        return phone

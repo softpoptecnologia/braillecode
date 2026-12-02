@@ -1,0 +1,291 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BrailleCode\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Computação para todos"
+msgstr "Computing for everyone"
+
+msgid "Computação para todos."
+msgstr "Computing for everyone."
+
+msgid "Pular para o conteúdo"
+msgstr "Skip to content"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Principal"
+msgstr "Main"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Solicitar demonstração"
+msgstr "Request a demo"
+
+msgid "Kits"
+msgstr "Kits"
+
+msgid "Aplicativo"
+msgstr "App"
+
+msgid "Como funciona"
+msgstr "How it works"
+
+msgid "Academy"
+msgstr "Academy"
+
+msgid "BNCC"
+msgstr "BNCC"
+
+msgid "Instituições"
+msgstr "Institutions"
+
+msgid "Rodapé"
+msgstr "Footer"
+
+msgid "Nossos kits"
+msgstr "Our kits"
+
+msgid "Para escolas e governos"
+msgstr "For schools and governments"
+
+msgid "Ciência e inovação"
+msgstr "Science and innovation"
+
+msgid "Quem somos"
+msgstr "About us"
+
+msgid "Contato"
+msgstr "Contact"
+
+msgid "Privacidade"
+msgstr "Privacy"
+
+msgid "Leve a BrailleCode para sua escola."
+msgstr "Bring BrailleCode to your school."
+
+msgid "Fale com nossa equipe"
+msgstr "Talk to our team"
+
+msgid "Preferências de acessibilidade"
+msgstr "Accessibility preferences"
+
+msgid "Educação sem barreiras"
+msgstr "Education without barriers"
+
+msgid "Diminuir texto"
+msgstr "Decrease text size"
+
+msgid "Aumentar texto"
+msgstr "Increase text size"
+
+msgid "Alto contraste"
+msgstr "High contrast"
+
+msgid "Reduzir movimento"
+msgstr "Reduce motion"
+
+msgid "Comercial"
+msgstr "Sales"
+
+msgid "Fale com a BrailleCode"
+msgstr "Talk to BrailleCode"
+
+msgid ""
+"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos"
+" dados de estudantes."
+msgstr ""
+"Chat on WhatsApp or send an institutional request. We do not collect student"
+" data."
+
+msgid "Resposta rápida da equipe"
+msgstr "Quick reply from our team"
+
+msgid "Ou escreva para"
+msgstr "Or write to"
+
+msgid "Temas de atendimento"
+msgstr "Support topics"
+
+msgid "Kits e aquisição"
+msgstr "Kits and purchasing"
+
+msgid "Demonstração"
+msgstr "Demo"
+
+msgid "Formação docente"
+msgstr "Teacher training"
+
+msgid "Implantação em rede"
+msgstr "Network rollout"
+
+msgid "Projeto-piloto"
+msgstr "Pilot project"
+
+msgid "Parceria"
+msgstr "Partnership"
+
+msgid "Aviso de privacidade →"
+msgstr "Privacy notice →"
+
+msgid "Solicitação institucional"
+msgstr "Institutional request"
+
+msgid "Gera um protocolo de acompanhamento. Campos com * são obrigatórios."
+msgstr "Creates a tracking protocol. Fields marked with * are required."
+
+msgid "Enviar solicitação"
+msgstr "Submit request"
+
+msgid "Solicitação registrada"
+msgstr "Request registered"
+
+msgid "Confirmação"
+msgstr "Confirmation"
+
+msgid "Manifestação registrada"
+msgstr "Interest registered"
+
+msgid "Seu protocolo é <strong>%(protocol)s</strong>."
+msgstr "Your protocol is <strong>%(protocol)s</strong>."
+
+msgid ""
+"Recebemos o interesse de <strong>%(institution)s</strong>. Nossa equipe "
+"entrará em contato em breve."
+msgstr ""
+"We received interest from <strong>%(institution)s</strong>. Our team will "
+"contact you soon."
+
+msgid "Continuar no WhatsApp com o protocolo"
+msgstr "Continue on WhatsApp with the protocol"
+
+msgid "Voltar ao início"
+msgstr "Back to home"
+
+msgid ""
+"Guarde o protocolo para referência. Evite reenviar o formulário atualizando "
+"a página."
+msgstr ""
+"Save the protocol for reference. Avoid resubmitting the form by refreshing "
+"the page."
+
+msgid "Selecione"
+msgstr "Select"
+
+msgid "Não preencher"
+msgstr "Do not fill"
+
+msgid "Li e estou ciente do aviso de privacidade"
+msgstr "I have read and accept the privacy notice"
+
+msgid "Estado"
+msgstr "State"
+
+msgid "Nome do responsável"
+msgstr "Contact name"
+
+msgid "Instituição"
+msgstr "Institution"
+
+msgid "Cargo"
+msgstr "Role"
+
+msgid "Tipo de instituição"
+msgstr "Institution type"
+
+msgid "Município"
+msgstr "City"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Telefone / WhatsApp"
+msgstr "Phone / WhatsApp"
+
+msgid "Kit de interesse"
+msgstr "Kit of interest"
+
+msgid "Turmas estimadas"
+msgstr "Estimated classes"
+
+msgid "Objetivo do contato"
+msgstr "Contact objective"
+
+msgid "Mensagem"
+msgstr "Message"
+
+msgid "Contexto da rede, turma ou prazo"
+msgstr "Network, class or timeline context"
+
+msgid "Ainda não sei / vários kits"
+msgstr "Not sure yet / several kits"
+
+msgid "Envio bloqueado."
+msgstr "Submission blocked."
+
+msgid "É necessário aceitar o aviso de privacidade."
+msgstr "You must accept the privacy notice."
+
+msgid "Informe a UF com 2 letras."
+msgstr "Enter the 2-letter state code."
+
+msgid "Informe um telefone válido com DDD (10 ou 11 dígitos)."
+msgstr "Enter a valid phone number with area code (10 or 11 digits)."
+
+msgid "Não foi possível enviar a solicitação."
+msgstr "Could not submit the request."
+
+msgid "Solicitação registrada. Protocolo %(protocol)s."
+msgstr "Request registered. Protocol %(protocol)s."
+
+msgid "Protocolo não encontrado."
+msgstr "Protocol not found."
+
+msgid "Consulte sua equipe com o protocolo informado."
+msgstr "Share the protocol with your team."
+
+msgid ""
+"Olá! Acabei de registrar a manifestação de interesse %(protocol)s no site da"
+" BrailleCode e gostaria de conversar."
+msgstr ""
+"Hi! I just registered interest %(protocol)s on the BrailleCode website and "
+"would like to talk."
+
+msgid "Escola pública"
+msgstr "Public school"
+
+msgid "Escola privada"
+msgstr "Private school"
+
+msgid "Secretaria municipal"
+msgstr "Municipal education office"
+
+msgid "Secretaria estadual"
+msgstr "State education office"
+
+msgid "Rede de ensino"
+msgstr "School network"
+
+msgid "Órgão governamental"
+msgstr "Government body"
+
+msgid "Programa de inclusão / AEE"
+msgstr "Inclusion program / AEE"
+
+msgid "Outro"
+msgstr "Other"
+
+msgid "Aquisição de kits"
+msgstr "Kit purchase"
+
+msgid "Formação de professores"
+msgstr "Teacher training"
+
+msgid "Parceria institucional"
+msgstr "Institutional partnership"

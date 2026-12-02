@@ -78,4 +78,34 @@
       .join('');
     cell.dataset.ready = '1';
   });
+
+  const onlyDigits = (value) => String(value || '').replace(/\D/g, '');
+
+  const maskPhoneBr = (value) => {
+    const digits = onlyDigits(value).slice(0, 11);
+    if (digits.length <= 2) return digits.length ? `(${digits}` : '';
+    if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    if (digits.length <= 10) {
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+    }
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  };
+
+  const applyMask = (input) => {
+    const type = input.getAttribute('data-mask');
+    if (!type) return;
+    if (type === 'phone-br') {
+      input.value = maskPhoneBr(input.value);
+      return;
+    }
+    if (type === 'digits') {
+      input.value = onlyDigits(input.value).slice(0, 6);
+    }
+  };
+
+  document.querySelectorAll('[data-mask]').forEach((input) => {
+    applyMask(input);
+    input.addEventListener('input', () => applyMask(input));
+    input.addEventListener('blur', () => applyMask(input));
+  });
 })();

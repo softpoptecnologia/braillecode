@@ -1,3 +1,5 @@
+from django.utils.translation import gettext as _
+
 from apps.cms.models import MediaAsset, SiteSettings
 
 # Telas do app: imagem padrão em static + slot no painel (Mídias) para trocar.
@@ -83,11 +85,11 @@ def site_globals(request):
         'whatsapp_url': whatsapp_url,
         'app_showcase_shots': _app_showcase_shots(),
         'nav_items': [
-            {'label': 'Kits', 'url': '/kits/'},
-            {'label': 'Aplicativo', 'url': '/aplicativo/'},
-            {'label': 'Como funciona', 'url': '/como-funciona/'},
-            {'label': 'Academy', 'url': '/academy/'},
-            {'label': 'BNCC', 'url': '/bncc-computacao/'},
-            {'label': 'Instituições', 'url': '/para-escolas-e-governos/'},
+            {'label': _('Kits'), 'url': '/kits/'},
+            {'label': _('Aplicativo'), 'url': '/aplicativo/'},
+            {'label': _('Como funciona'), 'url': '/como-funciona/'},
+            {'label': _('Academy'), 'url': '/academy/'},
+            {'label': _('BNCC'), 'url': '/bncc-computacao/'},
+            {'label': _('Instituições'), 'url': '/para-escolas-e-governos/'},
         ],
     }

@@ -76,6 +76,15 @@ img { max-width: 100%; height: auto; }
 .nav {
   display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: var(--header-h);
 }
+.nav-tools {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.lang-switch select {
+  width: auto; min-width: 7.5rem; padding: 8px 10px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; font-weight: 700; font-size: .82rem;
+  color: var(--ink);
+}
 .brand img, .site-footer img { object-fit: contain; mix-blend-mode: multiply; }
 .primary-nav { display: flex; gap: 22px; align-items: center; }
 .primary-nav a {
@@ -1019,6 +1028,8 @@ body.high-contrast .a11y-bar {
   .contact-page { padding: 28px 0 40px; }
   .contact-form__actions { justify-content: stretch; }
   .contact-form__actions .btn { width: 100%; }
+  .nav-tools .btn--small { display: none; }
+  .lang-switch select { min-width: 0; max-width: 6.8rem; padding: 7px 8px; }
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 32px); }

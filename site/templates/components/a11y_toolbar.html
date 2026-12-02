@@ -1,11 +1,12 @@
-<div class="a11y-bar" role="region" aria-label="Preferências de acessibilidade">
+{% load i18n %}
+<div class="a11y-bar" role="region" aria-label="{% trans 'Preferências de acessibilidade' %}">
   <div class="wrap a11y-bar__inner">
-    <span class="a11y-bar__label">Educação sem barreiras</span>
+    <span class="a11y-bar__label">{% trans "Educação sem barreiras" %}</span>
     <div class="a11y-bar__controls">
-      <button type="button" id="font-minus" aria-label="Diminuir texto">A−</button>
-      <button type="button" id="font-plus" aria-label="Aumentar texto">A+</button>
-      <button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button>
-      <button type="button" id="motion-toggle" aria-pressed="false">Reduzir movimento</button>
+      <button type="button" id="font-minus" aria-label="{% trans 'Diminuir texto' %}">A−</button>
+      <button type="button" id="font-plus" aria-label="{% trans 'Aumentar texto' %}">A+</button>
+      <button type="button" id="contrast-toggle" aria-pressed="false">{% trans "Alto contraste" %}</button>
+      <button type="button" id="motion-toggle" aria-pressed="false">{% trans "Reduzir movimento" %}</button>
     </div>
   </div>
 </div>

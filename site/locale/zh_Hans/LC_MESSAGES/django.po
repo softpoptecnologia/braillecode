@@ -1,0 +1,283 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BrailleCode\n"
+"Language: zh-hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Computação para todos"
+msgstr "人人可用的计算教育"
+
+msgid "Computação para todos."
+msgstr "人人可用的计算教育。"
+
+msgid "Pular para o conteúdo"
+msgstr "跳到内容"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Principal"
+msgstr "主导航"
+
+msgid "Idioma"
+msgstr "语言"
+
+msgid "Solicitar demonstração"
+msgstr "申请演示"
+
+msgid "Kits"
+msgstr "套件"
+
+msgid "Aplicativo"
+msgstr "应用"
+
+msgid "Como funciona"
+msgstr "如何运作"
+
+msgid "Academy"
+msgstr "Academy"
+
+msgid "BNCC"
+msgstr "BNCC"
+
+msgid "Instituições"
+msgstr "机构"
+
+msgid "Rodapé"
+msgstr "页脚"
+
+msgid "Nossos kits"
+msgstr "我们的套件"
+
+msgid "Para escolas e governos"
+msgstr "面向学校与政府"
+
+msgid "Ciência e inovação"
+msgstr "科学与创新"
+
+msgid "Quem somos"
+msgstr "关于我们"
+
+msgid "Contato"
+msgstr "联系"
+
+msgid "Privacidade"
+msgstr "隐私"
+
+msgid "Leve a BrailleCode para sua escola."
+msgstr "把 BrailleCode 带到您的学校。"
+
+msgid "Fale com nossa equipe"
+msgstr "联系我们的团队"
+
+msgid "Preferências de acessibilidade"
+msgstr "无障碍偏好"
+
+msgid "Educação sem barreiras"
+msgstr "无障碍教育"
+
+msgid "Diminuir texto"
+msgstr "缩小文字"
+
+msgid "Aumentar texto"
+msgstr "放大文字"
+
+msgid "Alto contraste"
+msgstr "高对比度"
+
+msgid "Reduzir movimento"
+msgstr "减少动效"
+
+msgid "Comercial"
+msgstr "商务"
+
+msgid "Fale com a BrailleCode"
+msgstr "联系 BrailleCode"
+
+msgid ""
+"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos"
+" dados de estudantes."
+msgstr "通过 WhatsApp 联系或提交机构申请。我们不收集学生数据。"
+
+msgid "Resposta rápida da equipe"
+msgstr "团队快速回复"
+
+msgid "Ou escreva para"
+msgstr "或发邮件至"
+
+msgid "Temas de atendimento"
+msgstr "服务主题"
+
+msgid "Kits e aquisição"
+msgstr "套件与采购"
+
+msgid "Demonstração"
+msgstr "演示"
+
+msgid "Formação docente"
+msgstr "教师培训"
+
+msgid "Implantação em rede"
+msgstr "网络部署"
+
+msgid "Projeto-piloto"
+msgstr "试点项目"
+
+msgid "Parceria"
+msgstr "合作"
+
+msgid "Aviso de privacidade →"
+msgstr "隐私声明 →"
+
+msgid "Solicitação institucional"
+msgstr "机构申请"
+
+msgid "Gera um protocolo de acompanhamento. Campos com * são obrigatórios."
+msgstr "生成跟进编号。标有 * 的字段为必填。"
+
+msgid "Enviar solicitação"
+msgstr "提交申请"
+
+msgid "Solicitação registrada"
+msgstr "申请已登记"
+
+msgid "Confirmação"
+msgstr "确认"
+
+msgid "Manifestação registrada"
+msgstr "意向已登记"
+
+msgid "Seu protocolo é <strong>%(protocol)s</strong>."
+msgstr "您的编号是 <strong>%(protocol)s</strong>。"
+
+msgid ""
+"Recebemos o interesse de <strong>%(institution)s</strong>. Nossa equipe "
+"entrará em contato em breve."
+msgstr "我们已收到 <strong>%(institution)s</strong> 的意向。我们的团队将尽快联系您。"
+
+msgid "Continuar no WhatsApp com o protocolo"
+msgstr "带着编号继续在 WhatsApp 沟通"
+
+msgid "Voltar ao início"
+msgstr "返回首页"
+
+msgid ""
+"Guarde o protocolo para referência. Evite reenviar o formulário atualizando "
+"a página."
+msgstr "请保存编号以备查阅。请勿通过刷新页面重复提交表单。"
+
+msgid "Selecione"
+msgstr "请选择"
+
+msgid "Não preencher"
+msgstr "请勿填写"
+
+msgid "Li e estou ciente do aviso de privacidade"
+msgstr "我已阅读并知晓隐私声明"
+
+msgid "Estado"
+msgstr "州"
+
+msgid "Nome do responsável"
+msgstr "负责人姓名"
+
+msgid "Instituição"
+msgstr "机构"
+
+msgid "Cargo"
+msgstr "职务"
+
+msgid "Tipo de instituição"
+msgstr "机构类型"
+
+msgid "Município"
+msgstr "城市"
+
+msgid "E-mail"
+msgstr "电子邮箱"
+
+msgid "Telefone / WhatsApp"
+msgstr "电话 / WhatsApp"
+
+msgid "Kit de interesse"
+msgstr "感兴趣的套件"
+
+msgid "Turmas estimadas"
+msgstr "预估班级数"
+
+msgid "Objetivo do contato"
+msgstr "联系目的"
+
+msgid "Mensagem"
+msgstr "留言"
+
+msgid "Contexto da rede, turma ou prazo"
+msgstr "网络、班级或时间背景"
+
+msgid "Ainda não sei / vários kits"
+msgstr "尚不确定 / 多个套件"
+
+msgid "Envio bloqueado."
+msgstr "提交已拦截。"
+
+msgid "É necessário aceitar o aviso de privacidade."
+msgstr "必须接受隐私声明。"
+
+msgid "Informe a UF com 2 letras."
+msgstr "请填写 2 位州代码。"
+
+msgid "Informe um telefone válido com DDD (10 ou 11 dígitos)."
+msgstr "请填写含区号的有效电话（10 或 11 位数字）。"
+
+msgid "Não foi possível enviar a solicitação."
+msgstr "无法提交申请。"
+
+msgid "Solicitação registrada. Protocolo %(protocol)s."
+msgstr "申请已登记。编号 %(protocol)s。"
+
+msgid "Protocolo não encontrado."
+msgstr "未找到编号。"
+
+msgid "Consulte sua equipe com o protocolo informado."
+msgstr "请将编号告知您的团队。"
+
+msgid ""
+"Olá! Acabei de registrar a manifestação de interesse %(protocol)s no site da"
+" BrailleCode e gostaria de conversar."
+msgstr "您好！我刚在 BrailleCode 网站登记了意向 %(protocol)s，希望进一步沟通。"
+
+msgid "Escola pública"
+msgstr "公立学校"
+
+msgid "Escola privada"
+msgstr "私立学校"
+
+msgid "Secretaria municipal"
+msgstr "市政教育局"
+
+msgid "Secretaria estadual"
+msgstr "州教育局"
+
+msgid "Rede de ensino"
+msgstr "教育网络"
+
+msgid "Órgão governamental"
+msgstr "政府机构"
+
+msgid "Programa de inclusão / AEE"
+msgstr "融合教育项目 / AEE"
+
+msgid "Outro"
+msgstr "其他"
+
+msgid "Aquisição de kits"
+msgstr "采购套件"
+
+msgid "Formação de professores"
+msgstr "教师培训"
+
+msgid "Parceria institucional"
+msgstr "机构合作"

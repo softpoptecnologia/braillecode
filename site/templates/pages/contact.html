@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Contato | BrailleCode{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Contato" %} | BrailleCode{% endblock %}
 {% block content %}
 <section class="contact-page">
   <div class="wrap contact-page__grid">
     <aside class="contact-aside">
-      <p class="eyebrow">{{ page.eyebrow|default:"Comercial" }}</p>
-      <h1>{{ page.title|default:"Fale com a BrailleCode" }}</h1>
-      <p class="contact-aside__lead">{{ page.lead|default:"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." }}</p>
+      <p class="eyebrow">{% if page and page.eyebrow %}{{ page.eyebrow }}{% else %}{% trans "Comercial" %}{% endif %}</p>
+      <h1>{% if page and page.title %}{{ page.title }}{% else %}{% trans "Fale com a BrailleCode" %}{% endif %}</h1>
+      <p class="contact-aside__lead">{% if page and page.lead %}{{ page.lead }}{% else %}{% trans "Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." %}{% endif %}</p>
 
       {% if whatsapp_url %}
       <a class="whatsapp-card" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
@@ -17,35 +18,35 @@
         </span>
         <span class="whatsapp-card__body">
           <strong>WhatsApp</strong>
-          <span>Resposta rápida da equipe</span>
+          <span>{% trans "Resposta rápida da equipe" %}</span>
         </span>
       </a>
       {% endif %}
 
       {% if site_settings.contact_email %}
       <p class="contact-email">
-        Ou escreva para
+        {% trans "Ou escreva para" %}
         <a class="text-link" href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>
       </p>
       {% endif %}
 
-      <ul class="contact-topics" aria-label="Temas de atendimento">
-        <li>Kits e aquisição</li>
-        <li>Demonstração</li>
-        <li>Formação docente</li>
-        <li>Implantação em rede</li>
-        <li>Projeto-piloto</li>
-        <li>Parceria</li>
+      <ul class="contact-topics" aria-label="{% trans 'Temas de atendimento' %}">
+        <li>{% trans "Kits e aquisição" %}</li>
+        <li>{% trans "Demonstração" %}</li>
+        <li>{% trans "Formação docente" %}</li>
+        <li>{% trans "Implantação em rede" %}</li>
+        <li>{% trans "Projeto-piloto" %}</li>
+        <li>{% trans "Parceria" %}</li>
       </ul>
 
       <p class="micro contact-aside__privacy">{{ privacy_summary }}</p>
-      <p class="contact-aside__privacy-link"><a class="text-link" href="{% url 'core:privacy' %}">Aviso de privacidade →</a></p>
+      <p class="contact-aside__privacy-link"><a class="text-link" href="{% url 'core:privacy' %}">{% trans "Aviso de privacidade →" %}</a></p>
     </aside>
 
-    <form method="post" action="{% url 'commercial:contact' %}" class="contact-form" novalidate>
+    <form method="post" action="{% url 'commercial:contact' %}" class="contact-form" novalidate data-masks="1">
       <div class="contact-form__head">
-        <h2 class="contact-form__title">Solicitação institucional</h2>
-        <p class="micro contact-form__hint">Gera um protocolo de acompanhamento. Campos com * são obrigatórios.</p>
+        <h2 class="contact-form__title">{% trans "Solicitação institucional" %}</h2>
+        <p class="micro contact-form__hint">{% trans "Gera um protocolo de acompanhamento. Campos com * são obrigatórios." %}</p>
       </div>
 
       {% csrf_token %}
@@ -136,7 +137,7 @@
       </div>
 
       <div class="contact-form__actions">
-        <button class="btn" type="submit">Enviar solicitação</button>
+        <button class="btn" type="submit">{% trans "Enviar solicitação" %}</button>
       </div>
     </form>
   </div>

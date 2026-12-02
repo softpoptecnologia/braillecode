@@ -2,28 +2,29 @@ import uuid
 
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
 
 
 class InterestRequest(TimeStampedModel):
     class InstitutionType(models.TextChoices):
-        PUBLIC_SCHOOL = 'public_school', 'Escola pública'
-        PRIVATE_SCHOOL = 'private_school', 'Escola privada'
-        MUNICIPAL = 'municipal', 'Secretaria municipal'
-        STATE = 'state', 'Secretaria estadual'
-        NETWORK = 'network', 'Rede de ensino'
-        GOVERNMENT = 'government', 'Órgão governamental'
-        INCLUSION = 'inclusion', 'Programa de inclusão / AEE'
-        OTHER = 'other', 'Outro'
+        PUBLIC_SCHOOL = 'public_school', _('Escola pública')
+        PRIVATE_SCHOOL = 'private_school', _('Escola privada')
+        MUNICIPAL = 'municipal', _('Secretaria municipal')
+        STATE = 'state', _('Secretaria estadual')
+        NETWORK = 'network', _('Rede de ensino')
+        GOVERNMENT = 'government', _('Órgão governamental')
+        INCLUSION = 'inclusion', _('Programa de inclusão / AEE')
+        OTHER = 'other', _('Outro')
 
     class Objective(models.TextChoices):
-        ACQUISITION = 'acquisition', 'Aquisição de kits'
-        DEMO = 'demo', 'Demonstração'
-        TRAINING = 'training', 'Formação de professores'
-        NETWORK = 'network', 'Implantação em rede'
-        PILOT = 'pilot', 'Projeto-piloto'
-        PARTNERSHIP = 'partnership', 'Parceria institucional'
+        ACQUISITION = 'acquisition', _('Aquisição de kits')
+        DEMO = 'demo', _('Demonstração')
+        TRAINING = 'training', _('Formação de professores')
+        NETWORK = 'network', _('Implantação em rede')
+        PILOT = 'pilot', _('Projeto-piloto')
+        PARTNERSHIP = 'partnership', _('Parceria institucional')
 
     class Status(models.TextChoices):
         NEW = 'new', 'Novo'

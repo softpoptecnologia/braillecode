@@ -2,6 +2,7 @@ from urllib.parse import quote
 
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods
 
 from apps.cms.models import PageContent, SiteSettings
@@ -23,7 +24,7 @@ def contact_page(request):
         form = InterestRequestForm(request.POST)
         if form.is_valid():
             if form.cleaned_data.get('website'):
-                messages.error(request, 'Não foi possível enviar a solicitação.')
+                messages.error(request, _('Não foi possível enviar a solicitação.'))
                 return redirect('commercial:contact')
             obj: InterestRequest = form.save(commit=False)
             obj.honeypot = form.cleaned_data.get('website', '')
@@ -33,7 +34,9 @@ def contact_page(request):
             request.session['last_interest_protocol'] = obj.protocol
             messages.success(
                 request,
-                f'Solicitação registrada. Protocolo {obj.protocol}.',
+                _('Solicitação registrada. Protocolo %(protocol)s.') % {
+                    'protocol': obj.protocol,
+                },
             )
             return redirect('commercial:contact_success', protocol=obj.protocol)
     else:
@@ -60,20 +63,20 @@ def contact_page(request):
 def contact_success(request, protocol):
     interest = InterestRequest.objects.filter(protocol=protocol).first()
     if not interest:
-        messages.warning(request, 'Protocolo não encontrado.')
+        messages.warning(request, _('Protocolo não encontrado.'))
         return redirect('commercial:contact')
     if request.session.get('last_interest_protocol') != protocol:
         # Evita reexibir dados sensíveis por URL adivinhável sem sessão recente.
-        messages.info(request, 'Consulte sua equipe com o protocolo informado.')
+        messages.info(request, _('Consulte sua equipe com o protocolo informado.'))
         return redirect('commercial:contact')
 
     settings_obj = SiteSettings.load()
     whatsapp_url = ''
     if settings_obj.whatsapp_number:
-        msg = (
-            f'Olá! Acabei de registrar a manifestação de interesse '
-            f'{interest.protocol} no site da BrailleCode e gostaria de conversar.'
-        )
+        msg = _(
+            'Olá! Acabei de registrar a manifestação de interesse '
+            '%(protocol)s no site da BrailleCode e gostaria de conversar.'
+        ) % {'protocol': interest.protocol}
         whatsapp_url = (
             f'https://wa.me/{settings_obj.whatsapp_number}?text={quote(msg)}'
         )

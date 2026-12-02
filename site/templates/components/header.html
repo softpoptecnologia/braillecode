@@ -1,15 +1,29 @@
-{% load static %}
+{% load static i18n %}
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="{% url 'core:home' %}">
       <img src="{% static 'images/logo.png' %}" alt="BrailleCode" width="166" height="71">
     </a>
-    <button type="button" class="nav-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Principal">
+    <button type="button" class="nav-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">{% trans "Menu" %}</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="{% trans 'Principal' %}">
       {% for item in nav_items %}
       <a href="{{ item.url }}">{{ item.label }}</a>
       {% endfor %}
     </nav>
-    <a class="btn btn--small" href="{% url 'commercial:contact' %}?objective=demo">Solicitar demonstração</a>
+    <div class="nav-tools">
+      <form class="lang-switch" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <label class="sr-only" for="language-select">{% trans "Idioma" %}</label>
+        <select id="language-select" name="language" onchange="this.form.submit()" aria-label="{% trans 'Idioma' %}">
+          {% get_current_language as CURRENT_LANGUAGE %}
+          {% get_available_languages as LANGUAGES %}
+          {% for lang_code, lang_name in LANGUAGES %}
+          <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>{{ lang_name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      <a class="btn btn--small" href="{% url 'commercial:contact' %}?objective=demo">{% trans "Solicitar demonstração" %}</a>
+    </div>
   </div>
 </header>
