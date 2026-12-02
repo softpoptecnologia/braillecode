@@ -1,0 +1,315 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BrailleCode\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Computação para todos"
+msgstr "L’informatique pour tous"
+
+msgid "Computação para todos."
+msgstr "L’informatique pour tous."
+
+msgid "Pular para o conteúdo"
+msgstr "Aller au contenu"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Principal"
+msgstr "Principal"
+
+msgid "Idioma"
+msgstr "Langue"
+
+msgid "Solicitar demonstração"
+msgstr "Demander une démonstration"
+
+msgid "Kits"
+msgstr "Kits"
+
+msgid "Aplicativo"
+msgstr "Application"
+
+msgid "Como funciona"
+msgstr "Comment ça marche"
+
+msgid "Academy"
+msgstr "Academy"
+
+msgid "BNCC"
+msgstr "BNCC"
+
+msgid "Instituições"
+msgstr "Institutions"
+
+msgid "Rodapé"
+msgstr "Pied de page"
+
+msgid "Nossos kits"
+msgstr "Nos kits"
+
+msgid "Para escolas e governos"
+msgstr "Pour les écoles et les gouvernements"
+
+msgid "Ciência e inovação"
+msgstr "Science et innovation"
+
+msgid "Quem somos"
+msgstr "Qui sommes-nous"
+
+msgid "Contato"
+msgstr "Contact"
+
+msgid "Privacidade"
+msgstr "Confidentialité"
+
+msgid "Leve a BrailleCode para sua escola."
+msgstr "Apportez BrailleCode à votre école."
+
+msgid "Fale com nossa equipe"
+msgstr "Parlez à notre équipe"
+
+msgid "Preferências de acessibilidade"
+msgstr "Préférences d’accessibilité"
+
+msgid "Educação sem barreiras"
+msgstr "Une éducation sans barrières"
+
+msgid "Diminuir texto"
+msgstr "Réduire le texte"
+
+msgid "Aumentar texto"
+msgstr "Agrandir le texte"
+
+msgid "Alto contraste"
+msgstr "Contraste élevé"
+
+msgid "Reduzir movimento"
+msgstr "Réduire les animations"
+
+msgid "Comercial"
+msgstr "Commercial"
+
+msgid "Fale com a BrailleCode"
+msgstr "Parlez à BrailleCode"
+
+msgid ""
+"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos"
+" dados de estudantes."
+msgstr ""
+"Discutez sur WhatsApp ou envoyez une demande institutionnelle. Nous ne "
+"collectons pas de données d’élèves."
+
+msgid "Resposta rápida da equipe"
+msgstr "Réponse rapide de l’équipe"
+
+msgid "Ou escreva para"
+msgstr "Ou écrivez à"
+
+msgid "Temas de atendimento"
+msgstr "Thèmes d’assistance"
+
+msgid "Kits e aquisição"
+msgstr "Kits et acquisition"
+
+msgid "Demonstração"
+msgstr "Démonstration"
+
+msgid "Formação docente"
+msgstr "Formation des enseignants"
+
+msgid "Implantação em rede"
+msgstr "Déploiement en réseau"
+
+msgid "Projeto-piloto"
+msgstr "Projet pilote"
+
+msgid "Parceria"
+msgstr "Partenariat"
+
+msgid "Aviso de privacidade →"
+msgstr "Avis de confidentialité →"
+
+msgid "Solicitação institucional"
+msgstr "Demande institutionnelle"
+
+msgid "Gera um protocolo de acompanhamento. Campos com * são obrigatórios."
+msgstr ""
+"Génère un protocole de suivi. Les champs marqués d’un * sont obligatoires."
+
+msgid "Enviar solicitação"
+msgstr "Envoyer la demande"
+
+msgid "Solicitação registrada"
+msgstr "Demande enregistrée"
+
+msgid "Confirmação"
+msgstr "Confirmation"
+
+msgid "Manifestação registrada"
+msgstr "Manifestation enregistrée"
+
+msgid "Seu protocolo é <strong>%(protocol)s</strong>."
+msgstr "Votre protocole est <strong>%(protocol)s</strong>."
+
+msgid ""
+"Recebemos o interesse de <strong>%(institution)s</strong>. Nossa equipe "
+"entrará em contato em breve."
+msgstr ""
+"Nous avons reçu l’intérêt de <strong>%(institution)s</strong>. Notre équipe "
+"vous contactera bientôt."
+
+msgid "Continuar no WhatsApp com o protocolo"
+msgstr "Continuer sur WhatsApp avec le protocole"
+
+msgid "Voltar ao início"
+msgstr "Retour à l’accueil"
+
+msgid ""
+"Guarde o protocolo para referência. Evite reenviar o formulário atualizando "
+"a página."
+msgstr ""
+"Conservez le protocole pour référence. Évitez de renvoyer le formulaire en "
+"actualisant la page."
+
+msgid "Selecione"
+msgstr "Sélectionnez"
+
+msgid "Não preencher"
+msgstr "Ne pas remplir"
+
+msgid "Li e estou ciente do aviso de privacidade"
+msgstr "J’ai lu et j’accepte l’avis de confidentialité"
+
+msgid "Estado"
+msgstr "État"
+
+msgid "Nome do responsável"
+msgstr "Nom du responsable"
+
+msgid "Instituição"
+msgstr "Institution"
+
+msgid "Cargo"
+msgstr "Fonction"
+
+msgid "Tipo de instituição"
+msgstr "Type d’institution"
+
+msgid "Cidade"
+msgstr "Ville"
+
+msgid "Estado / região"
+msgstr "État / région"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "Ex. : PE, California, Île-de-France"
+
+msgid "País do telefone"
+msgstr "Pays du téléphone"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Telefone / WhatsApp"
+msgstr "Téléphone / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "Indiquez l’état ou la région."
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "Indiquez un téléphone international valide avec indicatif."
+
+msgid "Kit de interesse"
+msgstr "Kit d’intérêt"
+
+msgid "Turmas estimadas"
+msgstr "Classes estimées"
+
+msgid "Objetivo do contato"
+msgstr "Objectif du contact"
+
+msgid "Mensagem"
+msgstr "Message"
+
+msgid "Contexto da rede, turma ou prazo"
+msgstr "Contexte du réseau, de la classe ou du délai"
+
+msgid "Ainda não sei / vários kits"
+msgstr "Je ne sais pas encore / plusieurs kits"
+
+msgid "Envio bloqueado."
+msgstr "Envoi bloqué."
+
+msgid "É necessário aceitar o aviso de privacidade."
+msgstr "Vous devez accepter l’avis de confidentialité."
+
+msgid "Informe a UF com 2 letras."
+msgstr "Indiquez l’UF avec 2 lettres."
+
+msgid "Informe um telefone válido com DDD (10 ou 11 dígitos)."
+msgstr "Indiquez un téléphone valide avec indicatif (10 ou 11 chiffres)."
+
+msgid "Não foi possível enviar a solicitação."
+msgstr "Impossible d’envoyer la demande."
+
+msgid "Solicitação registrada. Protocolo %(protocol)s."
+msgstr "Demande enregistrée. Protocole %(protocol)s."
+
+msgid "Protocolo não encontrado."
+msgstr "Protocole introuvable."
+
+msgid "Consulte sua equipe com o protocolo informado."
+msgstr "Consultez votre équipe avec le protocole indiqué."
+
+msgid ""
+"Olá! Acabei de registrar a manifestação de interesse %(protocol)s no site da"
+" BrailleCode e gostaria de conversar."
+msgstr ""
+"Bonjour ! Je viens d’enregistrer la manifestation d’intérêt %(protocol)s sur"
+" le site BrailleCode et je souhaiterais échanger."
+
+msgid "Escola pública"
+msgstr "École publique"
+
+msgid "Escola privada"
+msgstr "École privée"
+
+msgid "Secretaria municipal"
+msgstr "Secrétariat municipal"
+
+msgid "Secretaria estadual"
+msgstr "Secrétariat d’État"
+
+msgid "Rede de ensino"
+msgstr "Réseau scolaire"
+
+msgid "Órgão governamental"
+msgstr "Organisme gouvernemental"
+
+msgid "Programa de inclusão / AEE"
+msgstr "Programme d’inclusion / AEE"
+
+msgid "Outro"
+msgstr "Autre"
+
+msgid "Aquisição de kits"
+msgstr "Acquisition de kits"
+
+msgid "Formação de professores"
+msgstr "Formation des enseignants"
+
+msgid "Parceria institucional"
+msgstr "Partenariat institutionnel"
+
+msgid ""
+"Coletamos apenas dados institucionais necessários para responder "
+"manifestações de interesse. Não coletamos dados de estudantes."
+msgstr ""
+"Nous collectons uniquement les données institutionnelles nécessaires pour "
+"répondre aux manifestations d’intérêt. Nous ne collectons pas de données "
+"d’élèves."

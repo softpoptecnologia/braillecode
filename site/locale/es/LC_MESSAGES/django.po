@@ -305,3 +305,10 @@ msgstr "Formación de profesores"
 
 msgid "Parceria institucional"
 msgstr "Alianza institucional"
+
+msgid ""
+"Coletamos apenas dados institucionais necessários para responder "
+"manifestações de interesse. Não coletamos dados de estudantes."
+msgstr ""
+"Recopilamos solo datos institucionales necesarios para responder "
+"manifestaciones de interés. No recopilamos datos de estudiantes."

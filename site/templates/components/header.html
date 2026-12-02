@@ -17,10 +17,13 @@
         <label class="sr-only" for="language-select">{% trans "Idioma" %}</label>
         <select id="language-select" name="language" onchange="this.form.submit()" aria-label="{% trans 'Idioma' %}">
           {% get_current_language as CURRENT_LANGUAGE %}
-          {% get_available_languages as LANGUAGES %}
-          {% for lang_code, lang_name in LANGUAGES %}
-          <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>{{ lang_name }}</option>
-          {% endfor %}
+          <option value="pt-br" {% if CURRENT_LANGUAGE == 'pt-br' %}selected{% endif %}>🇧🇷 Português</option>
+          <option value="en" {% if CURRENT_LANGUAGE == 'en' %}selected{% endif %}>🇺🇸 English</option>
+          <option value="es" {% if CURRENT_LANGUAGE == 'es' %}selected{% endif %}>🇪🇸 Español</option>
+          <option value="fr" {% if CURRENT_LANGUAGE == 'fr' %}selected{% endif %}>🇫🇷 Français</option>
+          <option value="ru" {% if CURRENT_LANGUAGE == 'ru' %}selected{% endif %}>🇷🇺 Русский</option>
+          <option value="zh-hans" {% if CURRENT_LANGUAGE == 'zh-hans' %}selected{% endif %}>🇨🇳 中文</option>
+          <option value="yrl" {% if CURRENT_LANGUAGE == 'yrl' %}selected{% endif %}>🌿 Tupi</option>
         </select>
       </form>
       <a class="btn btn--small" href="{% url 'commercial:contact' %}?objective=demo">{% trans "Solicitar demonstração" %}</a>

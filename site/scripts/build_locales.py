@@ -2,11 +2,19 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import polib
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCALE = ROOT / 'locale'
+sys.path.insert(0, str(ROOT / 'scripts'))
+from yrl_translations import YRL  # noqa: E402
+
+# Gera em site/locale e também em apps/core/locale (vai no deploy do apps/).
+LOCALE_TARGETS = [
+    ROOT / 'locale',
+    ROOT / 'apps' / 'core' / 'locale',
+]
 
 # msgid (pt-BR) -> translations
 CATALOG: dict[str, dict[str, str]] = {
@@ -668,6 +676,13 @@ CATALOG: dict[str, dict[str, str]] = {
         'ru': 'Институциональное партнёрство',
         'zh-hans': '机构合作',
     },
+    'Coletamos apenas dados institucionais necessários para responder manifestações de interesse. Não coletamos dados de estudantes.': {
+        'en': 'We only collect institutional data needed to respond to interest requests. We do not collect student data.',
+        'es': 'Recopilamos solo datos institucionales necesarios para responder manifestaciones de interés. No recopilamos datos de estudiantes.',
+        'fr': 'Nous collectons uniquement les données institutionnelles nécessaires pour répondre aux manifestations d’intérêt. Nous ne collectons pas de données d’élèves.',
+        'ru': 'Мы собираем только институциональные данные, необходимые для ответа на заявки. Мы не собираем данные учеников.',
+        'zh-hans': '我们仅收集回复意向所需的机构数据。我们不收集学生数据。',
+    },
 }
 
 LANG_DIRS = {
@@ -676,32 +691,43 @@ LANG_DIRS = {
     'fr': 'fr',
     'ru': 'ru',
     'zh-hans': 'zh_Hans',
+    'yrl': 'yrl',  # Nheengatu / Tupi
 }
 
 
+def _msgstr(msgid: str, lang: str, translations: dict[str, str]) -> str:
+    if lang == 'yrl':
+        return YRL.get(msgid) or translations.get('en') or msgid
+    return translations[lang]
+
+
 def build() -> None:
-    for lang, folder in LANG_DIRS.items():
-        po = polib.POFile()
-        po.metadata = {
-            'Project-Id-Version': 'BrailleCode',
-            'Language': lang,
-            'MIME-Version': '1.0',
-            'Content-Type': 'text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding': '8bit',
-        }
-        for msgid, translations in CATALOG.items():
-            entry = polib.POEntry(
-                msgid=msgid,
-                msgstr=translations[lang],
-            )
-            po.append(entry)
-        out_dir = LOCALE / folder / 'LC_MESSAGES'
-        out_dir.mkdir(parents=True, exist_ok=True)
-        po_path = out_dir / 'django.po'
-        mo_path = out_dir / 'django.mo'
-        po.save(str(po_path))
-        po.save_as_mofile(str(mo_path))
-        print(f'Wrote {po_path.relative_to(ROOT)} and .mo ({len(po)} strings)')
+    missing_yrl = [m for m in CATALOG if m not in YRL]
+    if missing_yrl:
+        print(f'AVISO: {len(missing_yrl)} msgid sem Tupi/Nheengatu (fallback EN/PT)')
+    for locale_root in LOCALE_TARGETS:
+        for lang, folder in LANG_DIRS.items():
+            po = polib.POFile()
+            po.metadata = {
+                'Project-Id-Version': 'BrailleCode',
+                'Language': lang,
+                'MIME-Version': '1.0',
+                'Content-Type': 'text/plain; charset=UTF-8',
+                'Content-Transfer-Encoding': '8bit',
+            }
+            for msgid, translations in CATALOG.items():
+                entry = polib.POEntry(
+                    msgid=msgid,
+                    msgstr=_msgstr(msgid, lang, translations),
+                )
+                po.append(entry)
+            out_dir = locale_root / folder / 'LC_MESSAGES'
+            out_dir.mkdir(parents=True, exist_ok=True)
+            po_path = out_dir / 'django.po'
+            mo_path = out_dir / 'django.mo'
+            po.save(str(po_path))
+            po.save_as_mofile(str(mo_path))
+            print(f'Wrote {po_path.relative_to(ROOT)} and .mo ({len(po)} strings)')
 
 
 if __name__ == '__main__':

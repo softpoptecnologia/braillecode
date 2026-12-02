@@ -304,3 +304,10 @@ msgstr "Teacher training"
 
 msgid "Parceria institucional"
 msgstr "Institutional partnership"
+
+msgid ""
+"Coletamos apenas dados institucionais necessários para responder "
+"manifestações de interesse. Não coletamos dados de estudantes."
+msgstr ""
+"We only collect institutional data needed to respond to interest requests. "
+"We do not collect student data."

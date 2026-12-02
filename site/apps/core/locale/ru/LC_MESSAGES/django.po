@@ -1,0 +1,313 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BrailleCode\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Computação para todos"
+msgstr "Вычисления для всех"
+
+msgid "Computação para todos."
+msgstr "Вычисления для всех."
+
+msgid "Pular para o conteúdo"
+msgstr "Перейти к содержимому"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Principal"
+msgstr "Основное"
+
+msgid "Idioma"
+msgstr "Язык"
+
+msgid "Solicitar demonstração"
+msgstr "Запросить демонстрацию"
+
+msgid "Kits"
+msgstr "Наборы"
+
+msgid "Aplicativo"
+msgstr "Приложение"
+
+msgid "Como funciona"
+msgstr "Как это работает"
+
+msgid "Academy"
+msgstr "Academy"
+
+msgid "BNCC"
+msgstr "BNCC"
+
+msgid "Instituições"
+msgstr "Учреждения"
+
+msgid "Rodapé"
+msgstr "Подвал"
+
+msgid "Nossos kits"
+msgstr "Наши наборы"
+
+msgid "Para escolas e governos"
+msgstr "Для школ и органов власти"
+
+msgid "Ciência e inovação"
+msgstr "Наука и инновации"
+
+msgid "Quem somos"
+msgstr "О нас"
+
+msgid "Contato"
+msgstr "Контакты"
+
+msgid "Privacidade"
+msgstr "Конфиденциальность"
+
+msgid "Leve a BrailleCode para sua escola."
+msgstr "Приведите BrailleCode в свою школу."
+
+msgid "Fale com nossa equipe"
+msgstr "Свяжитесь с нашей командой"
+
+msgid "Preferências de acessibilidade"
+msgstr "Настройки доступности"
+
+msgid "Educação sem barreiras"
+msgstr "Образование без барьеров"
+
+msgid "Diminuir texto"
+msgstr "Уменьшить текст"
+
+msgid "Aumentar texto"
+msgstr "Увеличить текст"
+
+msgid "Alto contraste"
+msgstr "Высокий контраст"
+
+msgid "Reduzir movimento"
+msgstr "Уменьшить движение"
+
+msgid "Comercial"
+msgstr "Коммерция"
+
+msgid "Fale com a BrailleCode"
+msgstr "Свяжитесь с BrailleCode"
+
+msgid ""
+"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos"
+" dados de estudantes."
+msgstr ""
+"Напишите в WhatsApp или отправьте институциональный запрос. Мы не собираем "
+"данные учеников."
+
+msgid "Resposta rápida da equipe"
+msgstr "Быстрый ответ команды"
+
+msgid "Ou escreva para"
+msgstr "Или напишите на"
+
+msgid "Temas de atendimento"
+msgstr "Темы обращений"
+
+msgid "Kits e aquisição"
+msgstr "Наборы и закупка"
+
+msgid "Demonstração"
+msgstr "Демонстрация"
+
+msgid "Formação docente"
+msgstr "Подготовка учителей"
+
+msgid "Implantação em rede"
+msgstr "Внедрение в сети"
+
+msgid "Projeto-piloto"
+msgstr "Пилотный проект"
+
+msgid "Parceria"
+msgstr "Партнёрство"
+
+msgid "Aviso de privacidade →"
+msgstr "Уведомление о конфиденциальности →"
+
+msgid "Solicitação institucional"
+msgstr "Институциональный запрос"
+
+msgid "Gera um protocolo de acompanhamento. Campos com * são obrigatórios."
+msgstr "Создаёт протокол сопровождения. Поля с * обязательны."
+
+msgid "Enviar solicitação"
+msgstr "Отправить запрос"
+
+msgid "Solicitação registrada"
+msgstr "Запрос зарегистрирован"
+
+msgid "Confirmação"
+msgstr "Подтверждение"
+
+msgid "Manifestação registrada"
+msgstr "Заявка зарегистрирована"
+
+msgid "Seu protocolo é <strong>%(protocol)s</strong>."
+msgstr "Ваш протокол: <strong>%(protocol)s</strong>."
+
+msgid ""
+"Recebemos o interesse de <strong>%(institution)s</strong>. Nossa equipe "
+"entrará em contato em breve."
+msgstr ""
+"Мы получили запрос от <strong>%(institution)s</strong>. Наша команда скоро "
+"свяжется с вами."
+
+msgid "Continuar no WhatsApp com o protocolo"
+msgstr "Продолжить в WhatsApp с протоколом"
+
+msgid "Voltar ao início"
+msgstr "Вернуться на главную"
+
+msgid ""
+"Guarde o protocolo para referência. Evite reenviar o formulário atualizando "
+"a página."
+msgstr ""
+"Сохраните протокол для справки. Не отправляйте форму повторно, обновляя "
+"страницу."
+
+msgid "Selecione"
+msgstr "Выберите"
+
+msgid "Não preencher"
+msgstr "Не заполнять"
+
+msgid "Li e estou ciente do aviso de privacidade"
+msgstr "Я прочитал(а) и принимаю уведомление о конфиденциальности"
+
+msgid "Estado"
+msgstr "Штат"
+
+msgid "Nome do responsável"
+msgstr "Имя ответственного"
+
+msgid "Instituição"
+msgstr "Учреждение"
+
+msgid "Cargo"
+msgstr "Должность"
+
+msgid "Tipo de instituição"
+msgstr "Тип учреждения"
+
+msgid "Cidade"
+msgstr "Город"
+
+msgid "Estado / região"
+msgstr "Штат / регион"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "Напр.: PE, California, Île-de-France"
+
+msgid "País do telefone"
+msgstr "Страна телефона"
+
+msgid "E-mail"
+msgstr "Эл. почта"
+
+msgid "Telefone / WhatsApp"
+msgstr "Телефон / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "Укажите штат или регион."
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "Укажите действительный международный телефон с кодом страны."
+
+msgid "Kit de interesse"
+msgstr "Интересующий набор"
+
+msgid "Turmas estimadas"
+msgstr "Оценка числа классов"
+
+msgid "Objetivo do contato"
+msgstr "Цель обращения"
+
+msgid "Mensagem"
+msgstr "Сообщение"
+
+msgid "Contexto da rede, turma ou prazo"
+msgstr "Контекст сети, класса или сроков"
+
+msgid "Ainda não sei / vários kits"
+msgstr "Пока не знаю / несколько наборов"
+
+msgid "Envio bloqueado."
+msgstr "Отправка заблокирована."
+
+msgid "É necessário aceitar o aviso de privacidade."
+msgstr "Необходимо принять уведомление о конфиденциальности."
+
+msgid "Informe a UF com 2 letras."
+msgstr "Укажите код штата из 2 букв."
+
+msgid "Informe um telefone válido com DDD (10 ou 11 dígitos)."
+msgstr "Укажите действительный телефон с кодом региона (10 или 11 цифр)."
+
+msgid "Não foi possível enviar a solicitação."
+msgstr "Не удалось отправить запрос."
+
+msgid "Solicitação registrada. Protocolo %(protocol)s."
+msgstr "Запрос зарегистрирован. Протокол %(protocol)s."
+
+msgid "Protocolo não encontrado."
+msgstr "Протокол не найден."
+
+msgid "Consulte sua equipe com o protocolo informado."
+msgstr "Сообщите протокол своей команде."
+
+msgid ""
+"Olá! Acabei de registrar a manifestação de interesse %(protocol)s no site da"
+" BrailleCode e gostaria de conversar."
+msgstr ""
+"Здравствуйте! Я только что зарегистрировал(а) заявку %(protocol)s на сайте "
+"BrailleCode и хотел(а) бы поговорить."
+
+msgid "Escola pública"
+msgstr "Государственная школа"
+
+msgid "Escola privada"
+msgstr "Частная школа"
+
+msgid "Secretaria municipal"
+msgstr "Муниципальный департамент"
+
+msgid "Secretaria estadual"
+msgstr "Штатный департамент"
+
+msgid "Rede de ensino"
+msgstr "Образовательная сеть"
+
+msgid "Órgão governamental"
+msgstr "Государственный орган"
+
+msgid "Programa de inclusão / AEE"
+msgstr "Программа инклюзии / AEE"
+
+msgid "Outro"
+msgstr "Другое"
+
+msgid "Aquisição de kits"
+msgstr "Закупка наборов"
+
+msgid "Formação de professores"
+msgstr "Подготовка преподавателей"
+
+msgid "Parceria institucional"
+msgstr "Институциональное партнёрство"
+
+msgid ""
+"Coletamos apenas dados institucionais necessários para responder "
+"manifestações de interesse. Não coletamos dados de estudantes."
+msgstr ""
+"Мы собираем только институциональные данные, необходимые для ответа на "
+"заявки. Мы не собираем данные учеников."

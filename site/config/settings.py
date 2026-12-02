@@ -116,8 +116,16 @@ LANGUAGES = [
     ('fr', 'Français'),
     ('ru', 'Русский'),
     ('zh-hans', '中文'),
+    ('yrl', 'Tupi'),  # Nheengatu — língua geral / Tupi moderno
 ]
-LOCALE_PATHS = [BASE_DIR / 'locale']
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+    BASE_DIR / 'apps' / 'core' / 'locale',
+]
+LANGUAGE_COOKIE_NAME = 'django_language'
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_PATH = '/'
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 TIME_ZONE = 'America/Recife'
 USE_I18N = True
 USE_TZ = True

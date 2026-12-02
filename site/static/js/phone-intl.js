@@ -43,6 +43,7 @@
     ru: 'RU',
     'zh-hans': 'CN',
     zh: 'CN',
+    yrl: 'BR',
   };
 
   const digitsOnly = (value) => String(value || '').replace(/\D/g, '');

@@ -296,3 +296,8 @@ msgstr "教师培训"
 
 msgid "Parceria institucional"
 msgstr "机构合作"
+
+msgid ""
+"Coletamos apenas dados institucionais necessários para responder "
+"manifestações de interesse. Não coletamos dados de estudantes."
+msgstr "我们仅收集回复意向所需的机构数据。我们不收集学生数据。"
