@@ -5,9 +5,10 @@ from django.db import models
 from django.core.exceptions import ValidationError
 
 from apps.core.models import PublishableModel, SEOFields, TimeStampedModel
+from apps.cms.translatable import TranslatableMixin
 
 
-class SiteSettings(TimeStampedModel):
+class SiteSettings(TranslatableMixin, TimeStampedModel):
     """Configuração singleton da plataforma."""
 
     site_name = models.CharField('nome do site', max_length=120, default='BrailleCode')
@@ -91,7 +92,7 @@ class SiteSettings(TimeStampedModel):
         return obj
 
 
-class HomeSection(PublishableModel, SEOFields):
+class HomeSection(TranslatableMixin, PublishableModel, SEOFields):
     class SectionKey(models.TextChoices):
         HERO = 'hero', 'Abertura (hero)'
         PROBLEM = 'problem', 'Problema educacional'
@@ -137,7 +138,7 @@ class HomeSection(PublishableModel, SEOFields):
         return f'{self.get_key_display()}: {self.title}'
 
 
-class Banner(PublishableModel):
+class Banner(TranslatableMixin, PublishableModel):
     title = models.CharField('título', max_length=160)
     subtitle = models.CharField('subtítulo', max_length=255, blank=True)
     cta_label = models.CharField('texto do botão', max_length=80, blank=True)
@@ -158,7 +159,7 @@ class Banner(PublishableModel):
         return self.title
 
 
-class CTABlock(PublishableModel):
+class CTABlock(TranslatableMixin, PublishableModel):
     title = models.CharField('título', max_length=160)
     body = models.TextField('texto', blank=True)
     button_label = models.CharField('texto do botão', max_length=80)
@@ -179,7 +180,7 @@ class CTABlock(PublishableModel):
         return self.title
 
 
-class FAQ(PublishableModel):
+class FAQ(TranslatableMixin, PublishableModel):
     question = models.CharField('pergunta', max_length=255)
     answer = models.TextField('resposta')
     category = models.CharField('categoria', max_length=80, blank=True)
@@ -223,7 +224,7 @@ class MediaAsset(PublishableModel):
         return self.title
 
 
-class PageContent(PublishableModel, SEOFields):
+class PageContent(TranslatableMixin, PublishableModel, SEOFields):
     """Conteúdo administrável de páginas institucionais."""
 
     slug = models.SlugField(

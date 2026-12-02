@@ -66,6 +66,7 @@ if [ -f "$VENV" ]; then
   cd "$DEST"
   python manage.py migrate --noinput
   python manage.py seed_demo
+  python manage.py seed_i18n_content
   python manage.py collectstatic --noinput
 else
   echo "AVISO: venv não encontrado em $VENV — pule migrate/seed/collectstatic"

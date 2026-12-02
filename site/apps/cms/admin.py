@@ -17,6 +17,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ('Identidade', {'fields': ('site_name', 'tagline', 'support_sentence', 'footer_text')}),
         ('Contato', {'fields': ('contact_email', 'whatsapp_number', 'whatsapp_default_message')}),
         ('Privacidade e a11y', {'fields': ('privacy_summary', 'show_accessibility_toolbar')}),
+        ('Traduções (JSON)', {'fields': ('i18n',), 'classes': ('collapse',)}),
     )
 
     def has_add_permission(self, request):
@@ -33,6 +34,11 @@ class HomeSectionAdmin(admin.ModelAdmin):
     list_editable = ('status', 'is_featured', 'sort_order')
     search_fields = ('title', 'subtitle', 'body')
     prepopulated_fields = {}
+    fields = (
+        'key', 'eyebrow', 'title', 'subtitle', 'body',
+        'primary_cta_label', 'primary_cta_url', 'secondary_cta_label', 'secondary_cta_url',
+        'media_slot_label', 'status', 'is_featured', 'sort_order', 'i18n',
+    )
 
 
 @admin.register(Banner)

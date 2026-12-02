@@ -1,26 +1,16 @@
 {% extends 'base.html' %}
-{% load i18n %}
-{% block title %}{% trans "Contato" %} | BrailleCode{% endblock %}
+{% load i18n cms_i18n %}
+{% block title %}{% with pt=page|t:'title' %}{% if pt %}{{ pt }}{% else %}{% trans "Contato" %}{% endif %}{% endwith %} | BrailleCode{% endblock %}
 {% block content %}
-{% get_current_language as CURRENT_LANGUAGE %}
+{% trans "Comercial" as contato_eyebrow_fb %}
+{% trans "Fale com a BrailleCode" as contato_title_fb %}
+{% trans "Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." as contato_lead_fb %}
 <section class="contact-page">
   <div class="wrap contact-page__grid">
     <aside class="contact-aside">
-      {% if CURRENT_LANGUAGE == 'pt-br' and page and page.eyebrow %}
-      <p class="eyebrow">{{ page.eyebrow }}</p>
-      {% else %}
-      <p class="eyebrow">{% trans "Comercial" %}</p>
-      {% endif %}
-      {% if CURRENT_LANGUAGE == 'pt-br' and page and page.title %}
-      <h1>{{ page.title }}</h1>
-      {% else %}
-      <h1>{% trans "Fale com a BrailleCode" %}</h1>
-      {% endif %}
-      {% if CURRENT_LANGUAGE == 'pt-br' and page and page.lead %}
-      <p class="contact-aside__lead">{{ page.lead }}</p>
-      {% else %}
-      <p class="contact-aside__lead">{% trans "Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." %}</p>
-      {% endif %}
+      <p class="eyebrow">{% firstof page|t:'eyebrow' contato_eyebrow_fb %}</p>
+      <h1>{% firstof page|t:'title' contato_title_fb %}</h1>
+      <p class="contact-aside__lead">{% firstof page|t:'lead' contato_lead_fb %}</p>
 
       {% if whatsapp_url %}
       <a class="whatsapp-card" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
@@ -52,11 +42,7 @@
         <li>{% trans "Parceria" %}</li>
       </ul>
 
-      {% if CURRENT_LANGUAGE == 'pt-br' %}
-      <p class="micro contact-aside__privacy">{{ privacy_summary }}</p>
-      {% else %}
-      <p class="micro contact-aside__privacy">{% trans "Coletamos apenas dados institucionais necessários para responder manifestações de interesse. Não coletamos dados de estudantes." %}</p>
-      {% endif %}
+      <p class="micro contact-aside__privacy">{{ site_settings|t:'privacy_summary' }}</p>
       <p class="contact-aside__privacy-link"><a class="text-link" href="{% url 'core:privacy' %}">{% trans "Aviso de privacidade →" %}</a></p>
     </aside>
 

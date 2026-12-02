@@ -49,6 +49,10 @@ class Command(BaseCommand):
         self._academy()
         self._institutional()
         self._faqs_ctas()
+        # Traduções CMS (home/contato/settings) para o seletor de idioma
+        from django.core.management import call_command
+
+        call_command('seed_i18n_content')
         self.stdout.write(self.style.SUCCESS('seed_demo concluído com sucesso.'))
 
     def _upsert(self, model, lookup, defaults):

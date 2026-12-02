@@ -1,43 +1,48 @@
 {% extends 'base.html' %}
+{% load i18n cms_i18n %}
 
-{% block title %}BrailleCode | Todo estudante pode aprender computação{% endblock %}
+{% block title %}BrailleCode | {{ site_settings|t:'tagline' }}{% endblock %}
 
 {% block content %}
 {% with hero=sections.hero %}
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {{ hero.eyebrow|default:"Inovação educacional brasileira" }}</p>
-      <h1 id="hero-title">{{ hero.title|default:site_settings.tagline }}</h1>
-      <p class="lead">{{ hero.subtitle|default:site_settings.support_sentence }}</p>
+      {% trans "Inovação educacional brasileira" as hero_eyebrow_fallback %}
+      {% trans "Conheça nossos kits" as hero_cta1_fallback %}
+      {% trans "Explore as atividades" as hero_cta2_fallback %}
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> {% firstof hero|t:'eyebrow' hero_eyebrow_fallback %}</p>
+      <h1 id="hero-title">{% firstof hero|t:'title' site_settings|t:'tagline' %}</h1>
+      <p class="lead">{% firstof hero|t:'subtitle' site_settings|t:'support_sentence' %}</p>
       <div class="actions">
-        <a class="btn" href="{{ hero.primary_cta_url|default:'/kits/' }}">{{ hero.primary_cta_label|default:"Conheça nossos kits" }}</a>
-        <a class="btn btn--outline" href="{{ hero.secondary_cta_url|default:'/academy/' }}">{{ hero.secondary_cta_label|default:"Explore as atividades" }}</a>
+        <a class="btn" href="{{ hero.primary_cta_url|default:'/kits/' }}">{% firstof hero|t:'primary_cta_label' hero_cta1_fallback %}</a>
+        <a class="btn btn--outline" href="{{ hero.secondary_cta_url|default:'/academy/' }}">{% firstof hero|t:'secondary_cta_label' hero_cta2_fallback %}</a>
       </div>
-      <p class="micro">Pensamento computacional · Inclusão · Aprendizagem desplugada</p>
+      <p class="micro">{% trans "Pensamento computacional · Inclusão · Aprendizagem desplugada" %}</p>
     </div>
-    <div class="hero-art" aria-label="Do toque ao código com kits BrailleCode">
-      <span class="art-label">DO TOQUE AO CÓDIGO</span>
-      <div class="tile tile-a"><small>01 / EXPLORAR</small><div class="braille" aria-hidden="true">⠃</div><b>Toque e descubra.</b></div>
-      <div class="tile tile-b"><small>02 / CONSTRUIR</small><strong>SE</strong><div class="branch" aria-hidden="true">↙ &nbsp; ↘</div><b>Monte a lógica.</b></div>
-      <div class="tile tile-c"><small>03 / INTERPRETAR</small><code>A = 5<br>print(A)</code><b>Conecte ao digital.</b></div>
-      <div class="art-sticker" aria-hidden="true">✳<br><small>Aprender<br>fazendo</small></div>
-      <span class="art-caption">Kits físicos com Braille · lógica nas mãos</span>
+    <div class="hero-art" aria-label="{% trans 'Do toque ao código com kits BrailleCode' %}">
+      <span class="art-label">{% trans "DO TOQUE AO CÓDIGO" %}</span>
+      <div class="tile tile-a"><small>{% trans "01 / EXPLORAR" %}</small><div class="braille" aria-hidden="true">⠃</div><b>{% trans "Toque e descubra." %}</b></div>
+      <div class="tile tile-b"><small>{% trans "02 / CONSTRUIR" %}</small><strong>SE</strong><div class="branch" aria-hidden="true">↙ &nbsp; ↘</div><b>{% trans "Monte a lógica." %}</b></div>
+      <div class="tile tile-c"><small>{% trans "03 / INTERPRETAR" %}</small><code>A = 5<br>print(A)</code><b>{% trans "Conecte ao digital." %}</b></div>
+      <div class="art-sticker" aria-hidden="true">✳<br><small>{% trans "Aprender" %}<br>{% trans "fazendo" %}</small></div>
+      <span class="art-caption">{% trans "Kits físicos com Braille · lógica nas mãos" %}</span>
     </div>
   </div>
 </section>
 {% endwith %}
 
 {% for banner in banners %}
-<section class="award-band" aria-label="{{ banner.title }}">
+<section class="award-band" aria-label="{{ banner|t:'title' }}">
   <div class="wrap award-inner">
     <span class="medal" aria-hidden="true">★</span>
     <div>
-      <strong>{{ banner.title }}</strong>
-      {% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+      <strong>{{ banner|t:'title' }}</strong>
+      {% if banner|t:'subtitle' %}<p>{{ banner|t:'subtitle' }}</p>{% endif %}
     </div>
     {% if banner.cta_url %}
-    <a href="{{ banner.cta_url }}">{{ banner.cta_label|default:"Saiba mais →" }}</a>
+    {% trans "Saiba mais →" as banner_cta_fallback %}
+    <a href="{{ banner.cta_url }}">{% firstof banner|t:'cta_label' banner_cta_fallback %}</a>
     {% endif %}
   </div>
 </section>
@@ -46,11 +51,11 @@
 <section class="section" aria-labelledby="problem-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">01 / O DESAFIO</p>
-      <h2 id="problem-title">{{ sections.problem.title|default:"Computação ainda chega de forma desigual às salas de aula." }}</h2>
+      <p class="eyebrow">{% trans "01 / O DESAFIO" %}</p>
+      <h2 id="problem-title">{{ sections.problem|t:'title' }}</h2>
     </div>
     <div>
-      <p class="lead">{{ sections.problem.subtitle|default:"Muitas escolas enfrentam laboratórios limitados, barreiras de acessibilidade e metodologias pouco inclusivas. Estudantes cegos, com baixa visão e não cegos precisam de experiências compartilháveis — não de caminhos separados." }}</p>
+      <p class="lead">{{ sections.problem|t:'subtitle' }}</p>
     </div>
   </div>
 </section>
@@ -59,28 +64,28 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">02 / A SOLUÇÃO</p>
-        <h2 id="solution-title">{{ sections.solution.title|default:"Kits físicos. Lógica sensível. Tecnologia sob controle." }}</h2>
+        <p class="eyebrow">{% trans "02 / A SOLUÇÃO" %}</p>
+        <h2 id="solution-title">{{ sections.solution|t:'title' }}</h2>
       </div>
-      <p>{{ sections.solution.subtitle|default:"A BrailleCode une peças manipuláveis, recursos táteis, visuais e sonoros, e um ecossistema digital proprietário para apoiar o ensino de computação inclusivo." }}</p>
+      <p>{{ sections.solution|t:'subtitle' }}</p>
     </div>
     <div class="feature-row">
       <article>
-        <h3>Kits físicos com Braille</h3>
-        <p>O produto tangível no centro da aula — a turma programa com as mãos.</p>
+        <h3>{% trans "Kits físicos com Braille" %}</h3>
+        <p>{% trans "O produto tangível no centro da aula — a turma programa com as mãos." %}</p>
       </article>
       <article>
-        <h3>Aplicativo que lê a montagem</h3>
-        <p>Lê os blocos, narra o que foi construído e transforma em Python.</p>
+        <h3>{% trans "Aplicativo que lê a montagem" %}</h3>
+        <p>{% trans "Lê os blocos, narra o que foi construído e transforma em Python." %}</p>
       </article>
       <article>
-        <h3>Começa desplugado</h3>
-        <p>Atividades sem laboratório; o app entra quando a turma digitaliza a lógica.</p>
+        <h3>{% trans "Começa desplugado" %}</h3>
+        <p>{% trans "Atividades sem laboratório; o app entra quando a turma digitaliza a lógica." %}</p>
       </article>
     </div>
     <div class="actions">
-      <a class="btn" href="{% url 'core:app' %}">Conhecer o aplicativo</a>
-      <a class="btn btn--outline" href="{% url 'core:how_it_works' %}">Veja como funciona</a>
+      <a class="btn" href="{% url 'core:app' %}">{% trans "Conhecer o aplicativo" %}</a>
+      <a class="btn btn--outline" href="{% url 'core:how_it_works' %}">{% trans "Veja como funciona" %}</a>
     </div>
   </div>
 </section>
@@ -88,14 +93,14 @@
 <section class="section section--sand" id="aplicativo" aria-labelledby="app-title">
   <div class="wrap">
     <div class="app-band-head">
-      <p class="eyebrow">APLICATIVO BRAILLECODE</p>
-      <h2 id="app-title">Lê os blocos. Fala a lógica. Gera Python.</h2>
-      <p class="app-band-head__lead">Orientação por áudio, leitura da montagem e código Python na mesma aula.</p>
+      <p class="eyebrow">{% trans "APLICATIVO BRAILLECODE" %}</p>
+      <h2 id="app-title">{% trans "Lê os blocos. Fala a lógica. Gera Python." %}</h2>
+      <p class="app-band-head__lead">{% trans "Orientação por áudio, leitura da montagem e código Python na mesma aula." %}</p>
     </div>
     {% include 'components/app_showcase.html' %}
     <div class="actions app-band-actions">
-      <a class="btn" href="{% url 'core:app' %}">Ver o aplicativo completo</a>
-      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">Agendar demonstração</a>
+      <a class="btn" href="{% url 'core:app' %}">{% trans "Ver o aplicativo completo" %}</a>
+      <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=demo">{% trans "Agendar demonstração" %}</a>
     </div>
   </div>
 </section>
@@ -104,10 +109,10 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">03 / NOSSOS KITS</p>
-        <h2 id="kits-title">{{ sections.kits.title|default:"Uma jornada. Infinitas descobertas." }}</h2>
+        <p class="eyebrow">{% trans "03 / NOSSOS KITS" %}</p>
+        <h2 id="kits-title">{{ sections.kits|t:'title' }}</h2>
       </div>
-        <p>{{ sections.kits.subtitle|default:"Família de kits para acompanhar a evolução do estudante — do primeiro contato tátil à programação." }}</p>
+        <p>{{ sections.kits|t:'subtitle' }}</p>
     </div>
     <div class="kits">
       {% for kit in kits %}
@@ -120,15 +125,15 @@
           <span class="status">{{ kit.display_status }}</span>
           <h3>{{ kit.name }}</h3>
           <p>{{ kit.summary }}</p>
-          <a class="text-link" href="{{ kit.get_absolute_url }}">Conhecer proposta →</a>
+          <a class="text-link" href="{{ kit.get_absolute_url }}">{% trans "Conhecer proposta →" %}</a>
         </div>
       </article>
       {% empty %}
-      <p>Conheça a família de kits BrailleCode.</p>
+      <p>{% trans "Conheça a família de kits BrailleCode." %}</p>
       {% endfor %}
     </div>
     <div class="actions">
-      <a class="btn" href="{% url 'catalog:kit_list' %}">Ver todos os kits</a>
+      <a class="btn" href="{% url 'catalog:kit_list' %}">{% trans "Ver todos os kits" %}</a>
     </div>
   </div>
 </section>
@@ -137,19 +142,19 @@
   <div class="wrap">
     <div class="journey-head">
       <div>
-        <p class="eyebrow">04 / JORNADA</p>
-        <h2 id="journey-title">{{ sections.learning.title|default:"A lógica começa nas mãos." }}</h2>
+        <p class="eyebrow">{% trans "04 / JORNADA" %}</p>
+        <h2 id="journey-title">{{ sections.learning|t:'title' }}</h2>
       </div>
-      <p class="intro">{{ sections.learning.subtitle|default:"Sete fases em três tempos: explorar, construir e criar. Do toque ao código." }}</p>
+      <p class="intro">{{ sections.learning|t:'subtitle' }}</p>
     </div>
 
-    <div class="path" aria-label="Jornada de aprendizagem em sete fases">
+    <div class="path" aria-label="{% trans 'Jornada de aprendizagem em sete fases' %}">
       <div class="path__legend" aria-hidden="true">
-        <span class="path__chip path__chip--a">Explorar</span>
+        <span class="path__chip path__chip--a">{% trans "Explorar" %}</span>
         <span class="path__arrow">→</span>
-        <span class="path__chip path__chip--b">Construir</span>
+        <span class="path__chip path__chip--b">{% trans "Construir" %}</span>
         <span class="path__arrow">→</span>
-        <span class="path__chip path__chip--c">Criar</span>
+        <span class="path__chip path__chip--c">{% trans "Criar" %}</span>
       </div>
 
       <ol class="path__row">
@@ -165,8 +170,8 @@
     </div>
 
     <div class="actions">
-      <a class="btn" href="{% url 'core:learning_journey' %}">Ver jornada completa</a>
-      <a class="btn btn--outline btn--on-dark" href="{% url 'core:unplugged' %}">Computação desplugada</a>
+      <a class="btn" href="{% url 'core:learning_journey' %}">{% trans "Ver jornada completa" %}</a>
+      <a class="btn btn--outline btn--on-dark" href="{% url 'core:unplugged' %}">{% trans "Computação desplugada" %}</a>
     </div>
   </div>
 </section>
@@ -174,27 +179,27 @@
 <section class="section section--lilac" aria-labelledby="inclusion-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">05 / INCLUSÃO</p>
-      <h2 id="inclusion-title">{{ sections.inclusion.title|default:"O mesmo desafio. Diferentes formas de interagir." }}</h2>
-      <p class="lead">{{ sections.inclusion.subtitle|default:"Estudantes cegos, com baixa visão e não cegos exploram a lógica por caminhos sensoriais distintos, em uma experiência compartilhada." }}</p>
+      <p class="eyebrow">{% trans "05 / INCLUSÃO" %}</p>
+      <h2 id="inclusion-title">{{ sections.inclusion|t:'title' }}</h2>
+      <p class="lead">{{ sections.inclusion|t:'subtitle' }}</p>
       <div class="pill-row">
-        <span>Toque</span><span>Visão</span><span>Áudio</span><span>Colaboração</span>
+        <span>{% trans "Toque" %}</span><span>{% trans "Visão" %}</span><span>{% trans "Áudio" %}</span><span>{% trans "Colaboração" %}</span>
       </div>
-      <a class="text-link" href="{% url 'core:inclusion' %}">Educação inclusiva →</a>
+      <a class="text-link" href="{% url 'core:inclusion' %}">{% trans "Educação inclusiva →" %}</a>
     </div>
     <div class="inclusion-cards">
-      <article><h3>Aprendizagem tátil</h3><p>Peças com Braille e elementos manipuláveis.</p></article>
-      <article><h3>Acessibilidade visual e sonora</h3><p>Contraste, símbolos e narração da lógica no ecossistema digital.</p></article>
-      <article><h3>Linha Neuro</h3><p>Percursos sensoriais graduais, pensados com especialistas para diferentes ritmos de aprendizagem.</p></article>
+      <article><h3>{% trans "Aprendizagem tátil" %}</h3><p>{% trans "Peças com Braille e elementos manipuláveis." %}</p></article>
+      <article><h3>{% trans "Acessibilidade visual e sonora" %}</h3><p>{% trans "Contraste, símbolos e narração da lógica no ecossistema digital." %}</p></article>
+      <article><h3>{% trans "Linha Neuro" %}</h3><p>{% trans "Percursos sensoriais graduais, pensados com especialistas para diferentes ritmos de aprendizagem." %}</p></article>
     </div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="bncc-title">
   <div class="wrap">
-    <p class="eyebrow">06 / BNCC COMPUTAÇÃO</p>
-    <h2 id="bncc-title">{{ sections.bncc.title|default:"Alinhamento curricular rastreável." }}</h2>
-    <p class="intro">{{ sections.bncc.subtitle|default:"Referência: complemento de Computação à BNCC (Resolução CNE/CEB nº 1/2022). O alinhamento proposto não representa certificação ou homologação pelo MEC." }}</p>
+    <p class="eyebrow">{% trans "06 / BNCC COMPUTAÇÃO" %}</p>
+    <h2 id="bncc-title">{{ sections.bncc|t:'title' }}</h2>
+    <p class="intro">{{ sections.bncc|t:'subtitle' }}</p>
     <div class="axis">
       {% for axis in axes %}
       <article>
@@ -214,17 +219,17 @@
       </article>
       {% endfor %}
     </div>
-    <a class="text-link" href="{% url 'core:bncc' %}">Ver exemplos com blocos Braille →</a>
+    <a class="text-link" href="{% url 'core:bncc' %}">{% trans "Ver exemplos com blocos Braille →" %}</a>
   </div>
 </section>
 
 <section class="section section--sand" aria-labelledby="science-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">07 / CIÊNCIA E INOVAÇÃO</p>
-      <h2 id="science-title">{{ sections.science.title|default:"Inovação que nasce na escola pública." }}</h2>
-      <p>{{ sections.science.subtitle|default:"O projeto nasceu no Laboratório Espaço Cria e Clube de Robótica Suassuna, na ETE Ariano Vilar Suassuna, em Garanhuns, Pernambuco, e evolui para uma EdTech brasileira." }}</p>
-      <a class="text-link" href="{% url 'core:science' %}">Conheça nossa história →</a>
+      <p class="eyebrow">{% trans "07 / CIÊNCIA E INOVAÇÃO" %}</p>
+      <h2 id="science-title">{{ sections.science|t:'title' }}</h2>
+      <p>{{ sections.science|t:'subtitle' }}</p>
+      <a class="text-link" href="{% url 'core:science' %}">{% trans "Conheça nossa história →" %}</a>
     </div>
     <div>
       {% for award in awards %}
@@ -235,8 +240,8 @@
       </article>
       {% empty %}
       <article class="history-card">
-        <h3>Reconhecimento científico</h3>
-        <p>Inovação educacional nascida na escola pública e em expansão nacional.</p>
+        <h3>{% trans "Reconhecimento científico" %}</h3>
+        <p>{% trans "Inovação educacional nascida na escola pública e em expansão nacional." %}</p>
       </article>
       {% endfor %}
     </div>
@@ -247,10 +252,10 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">08 / ACADEMY</p>
-        <h2 id="academy-title">{{ sections.activities.title|default:"Atividades para experimentar e compartilhar." }}</h2>
+        <p class="eyebrow">{% trans "08 / ACADEMY" %}</p>
+        <h2 id="academy-title">{{ sections.activities|t:'title' }}</h2>
       </div>
-      <p>Planos de aula, desafios e roteiros para levar o pensamento computacional à sala.</p>
+      <p>{{ sections.activities|t:'subtitle' }}</p>
     </div>
     <div class="activities">
       {% for activity in activities %}
@@ -261,14 +266,14 @@
           <span class="tag">{{ activity.duration_minutes }} min</span>
           <h3>{{ activity.title }}</h3>
           <p>{{ activity.summary|truncatewords:22 }}</p>
-          <a class="text-link" href="{{ activity.get_absolute_url }}">Abrir atividade →</a>
+          <a class="text-link" href="{{ activity.get_absolute_url }}">{% trans "Abrir atividade →" %}</a>
         </div>
       </article>
       {% endfor %}
     </div>
     <div class="actions">
-      <a class="btn" href="{% url 'academy:home' %}">Explorar a Academy</a>
-      <a class="btn btn--outline" href="{% url 'core:demos' %}">Experimentar demonstrações</a>
+      <a class="btn" href="{% url 'academy:home' %}">{% trans "Explorar a Academy" %}</a>
+      <a class="btn btn--outline" href="{% url 'core:demos' %}">{% trans "Experimentar demonstrações" %}</a>
     </div>
   </div>
 </section>
@@ -276,21 +281,21 @@
 <section class="section" aria-labelledby="gov-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">ESCOLAS E GOVERNOS</p>
-      <h2 id="gov-title">Soluções para gestores, secretarias e redes</h2>
-      <p class="lead">Kits físicos, aplicativo, formação docente e rastreabilidade à BNCC — com protocolo institucional para piloto e escala. Sem compra direta pelo site.</p>
+      <p class="eyebrow">{% trans "ESCOLAS E GOVERNOS" %}</p>
+      <h2 id="gov-title">{% trans "Soluções para gestores, secretarias e redes" %}</h2>
+      <p class="lead">{% trans "Kits físicos, aplicativo, formação docente e rastreabilidade à BNCC — com protocolo institucional para piloto e escala. Sem compra direta pelo site." %}</p>
       <div class="actions">
-        <a class="btn" href="{% url 'core:institutions' %}">Para escolas e governos</a>
-        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=network">Solicitar proposta</a>
+        <a class="btn" href="{% url 'core:institutions' %}">{% trans "Para escolas e governos" %}</a>
+        <a class="btn btn--outline" href="{% url 'commercial:contact' %}?objective=network">{% trans "Solicitar proposta" %}</a>
       </div>
     </div>
     <div class="feature-stack">
-      <article><h3>Secretarias</h3><p>Implantação curricular, formação em cascata e acompanhamento da rede.</p></article>
-      <article><h3>Órgãos e programas</h3><p>Demonstração com kits e app; conversa para projetos-piloto de inclusão e educação digital.</p></article>
-      <article><h3>Escolas e AEE</h3><p>Mesmo percurso na sala regular e no atendimento especializado.</p></article>
+      <article><h3>{% trans "Secretarias" %}</h3><p>{% trans "Implantação curricular, formação em cascata e acompanhamento da rede." %}</p></article>
+      <article><h3>{% trans "Órgãos e programas" %}</h3><p>{% trans "Demonstração com kits e app; conversa para projetos-piloto de inclusão e educação digital." %}</p></article>
+      <article><h3>{% trans "Escolas e AEE" %}</h3><p>{% trans "Mesmo percurso na sala regular e no atendimento especializado." %}</p></article>
     </div>
   </div>
 </section>
 
-{% include 'components/cta_band.html' with title="Pronto para conversar?" body="Manifeste interesse institucional, solicite demonstração ou planeje um projeto-piloto com a sua secretaria ou rede." %}
+{% include 'components/cta_band.html' %}
 {% endblock %}

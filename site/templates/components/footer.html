@@ -1,10 +1,10 @@
-{% load static i18n %}
+{% load static i18n cms_i18n %}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="{% static 'images/logo.png' %}" width="150" height="64" alt="BrailleCode">
       <p><strong>{% trans "Computação para todos." %}</strong></p>
-      <p>{{ site_settings.footer_text }}</p>
+      <p>{{ site_settings|t:'footer_text' }}</p>
     </div>
     <nav aria-label="{% trans 'Rodapé' %}">
       <a href="{% url 'catalog:kit_list' %}">{% trans "Nossos kits" %}</a>

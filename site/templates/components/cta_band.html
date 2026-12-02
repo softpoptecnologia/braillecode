@@ -1,12 +1,15 @@
+{% load i18n %}
+{% trans "Pronto para conversar?" as cta_title_fallback %}
+{% trans "Manifeste interesse institucional, solicite demonstração ou planeje um projeto-piloto com a sua secretaria ou rede." as cta_body_fallback %}
 <section class="cta-band" aria-labelledby="cta-band-title">
   <div class="wrap cta-band__inner">
     <div>
-      <h2 id="cta-band-title">{{ title|default:"Leve a BrailleCode para sua escola" }}</h2>
-      <p>{{ body|default:"Solicite uma demonstração ou converse com nossa equipe sobre soluções institucionais." }}</p>
+      <h2 id="cta-band-title">{% firstof title cta_title_fallback %}</h2>
+      <p>{% firstof body cta_body_fallback %}</p>
     </div>
     <div class="actions">
-      <a class="btn" href="{% url 'commercial:contact' %}?objective=demo">Solicite uma demonstração</a>
-      <a class="btn btn--outline btn--on-dark" href="{% url 'core:institutions' %}">Soluções institucionais</a>
+      <a class="btn" href="{% url 'commercial:contact' %}?objective=demo">{% trans "Solicite uma demonstração" %}</a>
+      <a class="btn btn--outline btn--on-dark" href="{% url 'core:institutions' %}">{% trans "Soluções institucionais" %}</a>
     </div>
   </div>
 </section>
