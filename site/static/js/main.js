@@ -4,6 +4,15 @@
   const root = document.documentElement;
   const body = document.body;
 
+  const langSelect = document.querySelector('[data-lang-switch]');
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      const lang = langSelect.value;
+      const next = langSelect.getAttribute('data-next') || window.location.pathname;
+      window.location.href = `/idioma/${encodeURIComponent(lang)}/?next=${encodeURIComponent(next)}`;
+    });
+  }
+
   const menuBtn = document.getElementById('menu-toggle');
   const nav = document.getElementById('primary-nav');
   if (menuBtn && nav) {

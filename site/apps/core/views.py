@@ -1,5 +1,11 @@
+from django.conf import settings
 from django.db.models import Prefetch
+from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
+from django.urls import translate_url
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import activate
+from django.views.decorators.http import require_GET
 from django.views.generic import TemplateView
 
 from apps.academy.models import Activity
@@ -18,6 +24,37 @@ from apps.commercial.forms import InterestRequestForm
 
 def published(qs):
     return qs.filter(status='published')
+
+
+@require_GET
+def set_language(request, lang_code):
+    """Troca de idioma via GET — mais confiável no navegador que o POST do Django."""
+    allowed = {code for code, _name in settings.LANGUAGES}
+    if lang_code not in allowed:
+        return HttpResponseRedirect('/')
+
+    activate(lang_code)
+    next_url = request.GET.get('next') or request.META.get('HTTP_REFERER') or '/'
+    if not url_has_allowed_host_and_scheme(
+        url=next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = '/'
+    try:
+        next_url = translate_url(next_url, lang_code)
+    except Exception:
+        pass
+
+    response = HttpResponseRedirect(next_url)
+    response.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME,
+        lang_code,
+        max_age=settings.LANGUAGE_COOKIE_AGE,
+        path=settings.LANGUAGE_COOKIE_PATH,
+        samesite=getattr(settings, 'LANGUAGE_COOKIE_SAMESITE', 'Lax'),
+    )
+    return response
 
 
 class HomeView(TemplateView):

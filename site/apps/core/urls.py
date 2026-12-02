@@ -6,6 +6,7 @@ app_name = 'core'
 
 urlpatterns = [
     path('', views.HomeView.as_view(), name='home'),
+    path('idioma/<str:lang_code>/', views.set_language, name='set_language'),
     path('como-funciona/', views.how_it_works, name='how_it_works'),
     path('jornada-de-aprendizagem/', views.learning_journey, name='learning_journey'),
     path('bncc-computacao/', views.bncc_page, name='bncc'),
