@@ -1,19 +1,12 @@
 {% extends 'base.html' %}
 {% block title %}Contato | BrailleCode{% endblock %}
 {% block content %}
-<section class="page-hero section--dark">
-  <div class="wrap">
-    <p class="eyebrow">{{ page.eyebrow|default:"Comercial" }}</p>
-    <h1>{{ page.title|default:"Fale com a BrailleCode" }}</h1>
-    <p class="lead on-dark">{{ page.lead|default:"Converse agora pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." }}</p>
-  </div>
-</section>
-
-<section class="section contact-section">
-  <div class="wrap contact-layout">
+<section class="contact-page">
+  <div class="wrap contact-page__grid">
     <aside class="contact-aside">
-      <h2>Contato rápido</h2>
-      <p>Tire dúvidas sobre kits, demonstrações, formação e projetos para escolas e redes de ensino.</p>
+      <p class="eyebrow">{{ page.eyebrow|default:"Comercial" }}</p>
+      <h1>{{ page.title|default:"Fale com a BrailleCode" }}</h1>
+      <p class="contact-aside__lead">{{ page.lead|default:"Converse pelo WhatsApp ou envie uma solicitação institucional. Não coletamos dados de estudantes." }}</p>
 
       {% if whatsapp_url %}
       <a class="whatsapp-card" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
@@ -24,7 +17,7 @@
         </span>
         <span class="whatsapp-card__body">
           <strong>WhatsApp</strong>
-          <span>Resposta rápida da equipe comercial</span>
+          <span>Resposta rápida da equipe</span>
         </span>
       </a>
       {% endif %}
@@ -36,36 +29,115 @@
       </p>
       {% endif %}
 
-      <h3 class="contact-aside__sub">Como podemos ajudar?</h3>
-      <ul class="plain-list">
-        <li>Aquisição de kits</li>
-        <li>Demonstração institucional</li>
-        <li>Formação de professores</li>
+      <ul class="contact-topics" aria-label="Temas de atendimento">
+        <li>Kits e aquisição</li>
+        <li>Demonstração</li>
+        <li>Formação docente</li>
         <li>Implantação em rede</li>
         <li>Projeto-piloto</li>
-        <li>Parceria institucional</li>
+        <li>Parceria</li>
       </ul>
-      <p class="micro">{{ privacy_summary }}</p>
-      <p><a class="text-link" href="{% url 'core:privacy' %}">Ler aviso de privacidade →</a></p>
+
+      <p class="micro contact-aside__privacy">{{ privacy_summary }}</p>
+      <p class="contact-aside__privacy-link"><a class="text-link" href="{% url 'core:privacy' %}">Aviso de privacidade →</a></p>
     </aside>
 
     <form method="post" action="{% url 'commercial:contact' %}" class="contact-form" novalidate>
-      <h2 class="contact-form__title">Solicitação institucional</h2>
-      <p class="micro contact-form__hint">Preencha para gerar um protocolo de acompanhamento.</p>
+      <div class="contact-form__head">
+        <h2 class="contact-form__title">Solicitação institucional</h2>
+        <p class="micro contact-form__hint">Gera um protocolo de acompanhamento. Campos com * são obrigatórios.</p>
+      </div>
+
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
-      {% for field in form %}
-        {% if field.name == 'website' %}
-          <div class="hp-wrap" aria-hidden="true">{{ field }}</div>
-        {% else %}
-        <div class="field {% if field.errors %}field--error{% endif %}">
-          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
-          {{ field }}
-          {% if field.errors %}<p class="field-error" role="alert">{{ field.errors|striptags }}</p>{% endif %}
+
+      <div class="hp-wrap" aria-hidden="true">{{ form.website }}</div>
+
+      <div class="contact-form__grid">
+        <div class="field {% if form.responsible_name.errors %}field--error{% endif %}">
+          <label for="{{ form.responsible_name.id_for_label }}">{{ form.responsible_name.label }} *</label>
+          {{ form.responsible_name }}
+          {% if form.responsible_name.errors %}<p class="field-error" role="alert">{{ form.responsible_name.errors|striptags }}</p>{% endif %}
         </div>
-        {% endif %}
-      {% endfor %}
-      <button class="btn" type="submit">Enviar solicitação</button>
+
+        <div class="field {% if form.role.errors %}field--error{% endif %}">
+          <label for="{{ form.role.id_for_label }}">{{ form.role.label }}</label>
+          {{ form.role }}
+          {% if form.role.errors %}<p class="field-error" role="alert">{{ form.role.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field field--full {% if form.institution.errors %}field--error{% endif %}">
+          <label for="{{ form.institution.id_for_label }}">{{ form.institution.label }} *</label>
+          {{ form.institution }}
+          {% if form.institution.errors %}<p class="field-error" role="alert">{{ form.institution.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.institution_type.errors %}field--error{% endif %}">
+          <label for="{{ form.institution_type.id_for_label }}">{{ form.institution_type.label }} *</label>
+          {{ form.institution_type }}
+          {% if form.institution_type.errors %}<p class="field-error" role="alert">{{ form.institution_type.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.objective.errors %}field--error{% endif %}">
+          <label for="{{ form.objective.id_for_label }}">{{ form.objective.label }} *</label>
+          {{ form.objective }}
+          {% if form.objective.errors %}<p class="field-error" role="alert">{{ form.objective.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.city.errors %}field--error{% endif %}">
+          <label for="{{ form.city.id_for_label }}">{{ form.city.label }} *</label>
+          {{ form.city }}
+          {% if form.city.errors %}<p class="field-error" role="alert">{{ form.city.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.state.errors %}field--error{% endif %}">
+          <label for="{{ form.state.id_for_label }}">{{ form.state.label }} *</label>
+          {{ form.state }}
+          {% if form.state.errors %}<p class="field-error" role="alert">{{ form.state.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.email.errors %}field--error{% endif %}">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }} *</label>
+          {{ form.email }}
+          {% if form.email.errors %}<p class="field-error" role="alert">{{ form.email.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.phone.errors %}field--error{% endif %}">
+          <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+          {{ form.phone }}
+          {% if form.phone.errors %}<p class="field-error" role="alert">{{ form.phone.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.kit_interest.errors %}field--error{% endif %}">
+          <label for="{{ form.kit_interest.id_for_label }}">{{ form.kit_interest.label }}</label>
+          {{ form.kit_interest }}
+          {% if form.kit_interest.errors %}<p class="field-error" role="alert">{{ form.kit_interest.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field {% if form.estimated_classes.errors %}field--error{% endif %}">
+          <label for="{{ form.estimated_classes.id_for_label }}">{{ form.estimated_classes.label }}</label>
+          {{ form.estimated_classes }}
+          {% if form.estimated_classes.errors %}<p class="field-error" role="alert">{{ form.estimated_classes.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field field--full {% if form.message.errors %}field--error{% endif %}">
+          <label for="{{ form.message.id_for_label }}">{{ form.message.label }} *</label>
+          {{ form.message }}
+          {% if form.message.errors %}<p class="field-error" role="alert">{{ form.message.errors|striptags }}</p>{% endif %}
+        </div>
+
+        <div class="field field--full field--check {% if form.privacy_accepted.errors %}field--error{% endif %}">
+          <label for="{{ form.privacy_accepted.id_for_label }}">
+            {{ form.privacy_accepted }}
+            <span>{{ form.privacy_accepted.label }} *</span>
+          </label>
+          {% if form.privacy_accepted.errors %}<p class="field-error" role="alert">{{ form.privacy_accepted.errors|striptags }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="contact-form__actions">
+        <button class="btn" type="submit">Enviar solicitação</button>
+      </div>
     </form>
   </div>
 </section>

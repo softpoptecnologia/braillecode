@@ -51,20 +51,20 @@ class InterestRequestForm(forms.ModelForm):
             'privacy_accepted',
         ]
         labels = {
-            'responsible_name': 'Nome do responsável institucional',
+            'responsible_name': 'Nome do responsável',
             'institution': 'Instituição',
             'role': 'Cargo',
             'institution_type': 'Tipo de instituição',
             'city': 'Município',
             'email': 'E-mail',
-            'phone': 'Telefone ou WhatsApp (opcional)',
+            'phone': 'Telefone / WhatsApp',
             'kit_interest': 'Kit de interesse',
-            'estimated_classes': 'Quantidade estimada de turmas (opcional)',
+            'estimated_classes': 'Turmas estimadas',
             'objective': 'Objetivo do contato',
             'message': 'Mensagem',
         }
         widgets = {
-            'message': forms.Textarea(attrs={'rows': 4}),
+            'message': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Contexto da rede, turma ou prazo (opcional detalhar)'}),
             'estimated_classes': forms.NumberInput(attrs={'min': 1}),
         }
 
