@@ -45,10 +45,10 @@ class InterestRequest(TimeStampedModel):
         max_length=40,
         choices=InstitutionType.choices,
     )
-    city = models.CharField('município', max_length=120)
-    state = models.CharField('estado (UF)', max_length=2)
+    city = models.CharField('cidade / município', max_length=120)
+    state = models.CharField('estado / região', max_length=80)
     email = models.EmailField('e-mail')
-    phone = models.CharField('telefone/WhatsApp', max_length=40, blank=True)
+    phone = models.CharField('telefone/WhatsApp', max_length=32, blank=True)
     kit_interest = models.ForeignKey(
         'catalog.Kit',
         on_delete=models.SET_NULL,
@@ -95,7 +95,10 @@ class InterestRequest(TimeStampedModel):
     def save(self, *args, **kwargs):
         if not self.protocol:
             self.protocol = self._generate_protocol()
-        self.state = (self.state or '').upper()[:2]
+        self.state = (self.state or '').strip()[:80]
+        if self.phone:
+            digits = ''.join(ch for ch in self.phone if ch.isdigit())
+            self.phone = f'+{digits}' if digits else ''
         super().save(*args, **kwargs)
 
     @staticmethod

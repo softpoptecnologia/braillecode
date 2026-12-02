@@ -430,12 +430,33 @@ CATALOG: dict[str, dict[str, str]] = {
         'ru': 'Тип учреждения',
         'zh-hans': '机构类型',
     },
-    'Município': {
+    'Cidade': {
         'en': 'City',
-        'es': 'Municipio',
+        'es': 'Ciudad',
         'fr': 'Ville',
         'ru': 'Город',
         'zh-hans': '城市',
+    },
+    'Estado / região': {
+        'en': 'State / region',
+        'es': 'Estado / región',
+        'fr': 'État / région',
+        'ru': 'Штат / регион',
+        'zh-hans': '州 / 地区',
+    },
+    'Ex.: PE, California, Île-de-France': {
+        'en': 'E.g.: CA, California, Île-de-France',
+        'es': 'Ej.: PE, California, Île-de-France',
+        'fr': 'Ex. : PE, California, Île-de-France',
+        'ru': 'Напр.: PE, California, Île-de-France',
+        'zh-hans': '例如：PE、California、Île-de-France',
+    },
+    'País do telefone': {
+        'en': 'Phone country',
+        'es': 'País del teléfono',
+        'fr': 'Pays du téléphone',
+        'ru': 'Страна телефона',
+        'zh-hans': '电话国家/地区',
     },
     'E-mail': {
         'en': 'Email',
@@ -450,6 +471,20 @@ CATALOG: dict[str, dict[str, str]] = {
         'fr': 'Téléphone / WhatsApp',
         'ru': 'Телефон / WhatsApp',
         'zh-hans': '电话 / WhatsApp',
+    },
+    'Informe o estado ou a região.': {
+        'en': 'Enter the state or region.',
+        'es': 'Indique el estado o la región.',
+        'fr': 'Indiquez l’état ou la région.',
+        'ru': 'Укажите штат или регион.',
+        'zh-hans': '请填写州或地区。',
+    },
+    'Informe um telefone internacional válido com DDI.': {
+        'en': 'Enter a valid international phone number with country code.',
+        'es': 'Indique un teléfono internacional válido con indicativo.',
+        'fr': 'Indiquez un téléphone international valide avec indicatif.',
+        'ru': 'Укажите действительный международный телефон с кодом страны.',
+        'zh-hans': '请填写含国家区号的有效国际电话。',
     },
     'Kit de interesse': {
         'en': 'Kit of interest',

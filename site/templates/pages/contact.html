@@ -103,9 +103,22 @@
           {% if form.email.errors %}<p class="field-error" role="alert">{{ form.email.errors|striptags }}</p>{% endif %}
         </div>
 
-        <div class="field {% if form.phone.errors %}field--error{% endif %}">
-          <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
-          {{ form.phone }}
+        <div class="field field--phone {% if form.phone.errors %}field--error{% endif %}">
+          <label for="id_phone_display">{{ form.phone.label }}</label>
+          <div class="phone-intl" data-phone-intl>
+            <span class="phone-intl__flag" aria-hidden="true">🇧🇷</span>
+            <label class="sr-only" for="id_phone_country">{% trans "País do telefone" %}</label>
+            <select id="id_phone_country" class="phone-intl__country" autocomplete="tel-country-code"></select>
+            <input
+              id="id_phone_display"
+              class="phone-intl__number field-input"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel-national"
+              placeholder="(00) 00000-0000"
+            >
+            {{ form.phone }}
+          </div>
           {% if form.phone.errors %}<p class="field-error" role="alert">{{ form.phone.errors|striptags }}</p>{% endif %}
         </div>
 

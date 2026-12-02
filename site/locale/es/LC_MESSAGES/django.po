@@ -200,14 +200,29 @@ msgstr "Cargo"
 msgid "Tipo de instituição"
 msgstr "Tipo de institución"
 
-msgid "Município"
-msgstr "Municipio"
+msgid "Cidade"
+msgstr "Ciudad"
+
+msgid "Estado / região"
+msgstr "Estado / región"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "Ej.: PE, California, Île-de-France"
+
+msgid "País do telefone"
+msgstr "País del teléfono"
 
 msgid "E-mail"
 msgstr "Correo electrónico"
 
 msgid "Telefone / WhatsApp"
 msgstr "Teléfono / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "Indique el estado o la región."
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "Indique un teléfono internacional válido con indicativo."
 
 msgid "Kit de interesse"
 msgstr "Kit de interés"

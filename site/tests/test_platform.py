@@ -72,7 +72,7 @@ class PlatformTests(TestCase):
             'city': 'Garanhuns',
             'state': 'PE',
             'email': 'ana@escola.example',
-            'phone': '81999999999',
+            'phone': '+5581999999999',
             'kit_interest': kit.pk,
             'estimated_classes': 3,
             'objective': 'demo',

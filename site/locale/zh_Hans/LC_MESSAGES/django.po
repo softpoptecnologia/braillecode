@@ -193,14 +193,29 @@ msgstr "职务"
 msgid "Tipo de instituição"
 msgstr "机构类型"
 
-msgid "Município"
+msgid "Cidade"
 msgstr "城市"
+
+msgid "Estado / região"
+msgstr "州 / 地区"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "例如：PE、California、Île-de-France"
+
+msgid "País do telefone"
+msgstr "电话国家/地区"
 
 msgid "E-mail"
 msgstr "电子邮箱"
 
 msgid "Telefone / WhatsApp"
 msgstr "电话 / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "请填写州或地区。"
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "请填写含国家区号的有效国际电话。"
 
 msgid "Kit de interesse"
 msgstr "感兴趣的套件"

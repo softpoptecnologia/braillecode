@@ -613,6 +613,40 @@ label { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; }
 .contact-form .field { display: grid; gap: 5px; margin: 0; }
 .contact-form .field label { font-size: .86rem; }
 .contact-form .field--full { grid-column: 1 / -1; }
+.phone-intl {
+  display: grid;
+  grid-template-columns: auto minmax(7.5rem, 9.5rem) 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.phone-intl__flag {
+  font-size: 1.35rem;
+  line-height: 1;
+  width: 1.6rem;
+  text-align: center;
+}
+.phone-intl__country,
+.phone-intl__number {
+  width: 100%;
+  min-width: 0;
+}
+.phone-intl__country {
+  padding: 10px 8px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.phone-intl input[type="hidden"] { display: none; }
+@media (max-width: 640px) {
+  .phone-intl {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "flag country"
+      "number number";
+  }
+  .phone-intl__flag { grid-area: flag; }
+  .phone-intl__country { grid-area: country; }
+  .phone-intl__number { grid-area: number; }
+}
 .contact-form .field--check label {
   display: flex;
   align-items: flex-start;

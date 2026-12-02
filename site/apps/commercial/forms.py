@@ -6,16 +6,6 @@ from apps.catalog.models import Kit
 
 from .models import InterestRequest
 
-UF_CHOICES = [
-    ('', _('Selecione')),
-    ('AC', 'AC'), ('AL', 'AL'), ('AP', 'AP'), ('AM', 'AM'), ('BA', 'BA'),
-    ('CE', 'CE'), ('DF', 'DF'), ('ES', 'ES'), ('GO', 'GO'), ('MA', 'MA'),
-    ('MT', 'MT'), ('MS', 'MS'), ('MG', 'MG'), ('PA', 'PA'), ('PB', 'PB'),
-    ('PR', 'PR'), ('PE', 'PE'), ('PI', 'PI'), ('RJ', 'RJ'), ('RN', 'RN'),
-    ('RS', 'RS'), ('RO', 'RO'), ('RR', 'RR'), ('SC', 'SC'), ('SP', 'SP'),
-    ('SE', 'SE'), ('TO', 'TO'),
-]
-
 
 class InterestRequestForm(forms.ModelForm):
     website = forms.CharField(
@@ -32,7 +22,6 @@ class InterestRequestForm(forms.ModelForm):
         required=True,
         label=_('Li e estou ciente do aviso de privacidade'),
     )
-    state = forms.ChoiceField(choices=UF_CHOICES, label=_('Estado'))
 
     class Meta:
         model = InterestRequest
@@ -56,7 +45,8 @@ class InterestRequestForm(forms.ModelForm):
             'institution': _('Instituição'),
             'role': _('Cargo'),
             'institution_type': _('Tipo de instituição'),
-            'city': _('Município'),
+            'city': _('Cidade'),
+            'state': _('Estado / região'),
             'email': _('E-mail'),
             'phone': _('Telefone / WhatsApp'),
             'kit_interest': _('Kit de interesse'),
@@ -77,17 +67,15 @@ class InterestRequestForm(forms.ModelForm):
             'city': forms.TextInput(attrs={
                 'autocomplete': 'address-level2',
             }),
+            'state': forms.TextInput(attrs={
+                'autocomplete': 'address-level1',
+                'placeholder': _('Ex.: PE, California, Île-de-France'),
+            }),
             'email': forms.EmailInput(attrs={
                 'autocomplete': 'email',
                 'inputmode': 'email',
             }),
-            'phone': forms.TextInput(attrs={
-                'autocomplete': 'tel',
-                'inputmode': 'tel',
-                'data-mask': 'phone-br',
-                'placeholder': '(00) 00000-0000',
-                'maxlength': '16',
-            }),
+            'phone': forms.HiddenInput(),
             'estimated_classes': forms.NumberInput(attrs={
                 'min': 1,
                 'inputmode': 'numeric',
@@ -106,8 +94,9 @@ class InterestRequestForm(forms.ModelForm):
         ).select_related('product_line')
         self.fields['kit_interest'].required = False
         self.fields['kit_interest'].empty_label = _('Ainda não sei / vários kits')
+        self.fields['phone'].required = False
         for name, field in self.fields.items():
-            if name == 'website':
+            if name in {'website', 'phone'}:
                 continue
             css = field.widget.attrs.get('class', '')
             field.widget.attrs['class'] = f'{css} field-input'.strip()
@@ -126,28 +115,19 @@ class InterestRequestForm(forms.ModelForm):
         return True
 
     def clean_state(self):
-        state = (self.cleaned_data.get('state') or '').upper()
-        if len(state) != 2:
-            raise ValidationError(_('Informe a UF com 2 letras.'))
-        return state
+        state = (self.cleaned_data.get('state') or '').strip()
+        if len(state) < 2:
+            raise ValidationError(_('Informe o estado ou a região.'))
+        return state[:80]
 
     def clean_phone(self):
         phone = self.cleaned_data.get('phone') or ''
         digits = ''.join(ch for ch in phone if ch.isdigit())
         if not digits:
             return ''
-        if len(digits) < 10 or len(digits) > 13:
+        # E.164: 8–15 dígitos no total (DDI + nacional)
+        if len(digits) < 8 or len(digits) > 15:
             raise ValidationError(
-                _('Informe um telefone válido com DDD (10 ou 11 dígitos).'),
+                _('Informe um telefone internacional válido com DDI.'),
             )
-        if len(digits) == 11:
-            return f'({digits[:2]}) {digits[2:7]}-{digits[7:]}'
-        if len(digits) == 10:
-            return f'({digits[:2]}) {digits[2:6]}-{digits[6:]}'
-        # Com DDI 55…
-        if digits.startswith('55') and len(digits) in {12, 13}:
-            local = digits[2:]
-            if len(local) == 11:
-                return f'+55 ({local[:2]}) {local[2:7]}-{local[7:]}'
-            return f'+55 ({local[:2]}) {local[2:6]}-{local[6:]}'
-        return phone
+        return f'+{digits}'

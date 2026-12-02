@@ -199,14 +199,29 @@ msgstr "Должность"
 msgid "Tipo de instituição"
 msgstr "Тип учреждения"
 
-msgid "Município"
+msgid "Cidade"
 msgstr "Город"
+
+msgid "Estado / região"
+msgstr "Штат / регион"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "Напр.: PE, California, Île-de-France"
+
+msgid "País do telefone"
+msgstr "Страна телефона"
 
 msgid "E-mail"
 msgstr "Эл. почта"
 
 msgid "Telefone / WhatsApp"
 msgstr "Телефон / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "Укажите штат или регион."
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "Укажите действительный международный телефон с кодом страны."
 
 msgid "Kit de interesse"
 msgstr "Интересующий набор"

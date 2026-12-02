@@ -199,14 +199,29 @@ msgstr "Role"
 msgid "Tipo de instituição"
 msgstr "Institution type"
 
-msgid "Município"
+msgid "Cidade"
 msgstr "City"
+
+msgid "Estado / região"
+msgstr "State / region"
+
+msgid "Ex.: PE, California, Île-de-France"
+msgstr "E.g.: CA, California, Île-de-France"
+
+msgid "País do telefone"
+msgstr "Phone country"
 
 msgid "E-mail"
 msgstr "Email"
 
 msgid "Telefone / WhatsApp"
 msgstr "Phone / WhatsApp"
+
+msgid "Informe o estado ou a região."
+msgstr "Enter the state or region."
+
+msgid "Informe um telefone internacional válido com DDI."
+msgstr "Enter a valid international phone number with country code."
 
 msgid "Kit de interesse"
 msgstr "Kit of interest"
