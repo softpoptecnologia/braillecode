@@ -38,11 +38,13 @@ echo "==> Copiando site/ -> braillecode.com.br/"
 /bin/cp -f "$SRC/install_deps.py" "$DEST/install_deps.py" 2>/dev/null || true
 
 # Substitui pastas inteiras (evita arquivo velho sobrando)
-/bin/rm -rf "$DEST/apps" "$DEST/config" "$DEST/templates"
+/bin/rm -rf "$DEST/apps" "$DEST/config" "$DEST/templates" "$DEST/locale"
 /bin/cp -a "$SRC/apps" "$DEST/"
 /bin/cp -a "$SRC/config" "$DEST/"
 /bin/cp -a "$SRC/templates" "$DEST/"
 /bin/cp -a "$SRC/static" "$DEST/"
+/bin/cp -a "$SRC/locale" "$DEST/" 2>/dev/null || true
+/bin/cp -a "$SRC/scripts" "$DEST/" 2>/dev/null || true
 /bin/mkdir -p "$DEST/media" "$DEST/tmp" "$DEST/staticfiles"
 
 if [ ! -f "$DEST/config/urls.py" ] || ! grep -q "painel" "$DEST/config/urls.py"; then

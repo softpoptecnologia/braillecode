@@ -8,12 +8,14 @@ deployment:
     - /bin/cp -f $SRCPATH/requirements.txt $DEPLOYPATH/requirements.txt
     - /bin/cp -f $SRCPATH/install_deps.py $DEPLOYPATH/install_deps.py
     - /bin/cp -f $SRCPATH/requirements-optional.txt $DEPLOYPATH/requirements-optional.txt 2>/dev/null || true
-    - /bin/rm -rf $DEPLOYPATH/apps $DEPLOYPATH/config $DEPLOYPATH/templates
+    - /bin/rm -rf $DEPLOYPATH/apps $DEPLOYPATH/config $DEPLOYPATH/templates $DEPLOYPATH/locale
     - /bin/cp -a $SRCPATH/apps $DEPLOYPATH/
     - /bin/cp -a $SRCPATH/config $DEPLOYPATH/
     - /bin/cp -a $SRCPATH/templates $DEPLOYPATH/
     - /bin/cp -a $SRCPATH/static $DEPLOYPATH/
+    - /bin/cp -a $SRCPATH/locale $DEPLOYPATH/ 2>/dev/null || true
     - /bin/cp -a $SRCPATH/docs $DEPLOYPATH/ 2>/dev/null || true
+    - /bin/cp -a $SRCPATH/scripts $DEPLOYPATH/ 2>/dev/null || true
     - /bin/cp -f $SRCPATH/deploy_cpanel.sh $DEPLOYPATH/deploy_cpanel.sh 2>/dev/null || true
     - /bin/mkdir -p $DEPLOYPATH/media $DEPLOYPATH/tmp $DEPLOYPATH/staticfiles
     - /bin/chmod 755 $DEPLOYPATH/passenger_wsgi.py $DEPLOYPATH/manage.py

@@ -63,21 +63,27 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://braillecode.com.br,https://www.braillecode.c
 
 **Salvar** / Restart na Python App.
 
-## Se o site não atualizar (404 em /painel/)
+## Se o cPanel mostra o commit novo mas o site não muda
 
-O Pull do Git sozinho **não** atualiza a Python App. Rode no **Terminal SSH** do cPanel:
+Isso é o caso mais comum. **Pull ≠ site no ar.**
+
+1. Em Git Version Control: **Update from Remote** e depois **Deploy HEAD Commit** (não só o Pull).
+2. No Terminal SSH do cPanel, rode o sync forçado:
 
 ```bash
 bash ~/repositories/braillecode/site/deploy_cpanel.sh
 ```
 
-Isso faz: `git pull` → apaga/copia `apps`, `config`, `templates`, `static` → `migrate` → `seed_demo` → `collectstatic` → `touch tmp/restart.txt`.
+Isso faz: `git pull` → apaga/copia `apps`, `config`, `templates`, `static`, `locale` → `migrate` → `seed_demo` → `collectstatic` → `touch tmp/restart.txt`.
 
-Confirme:
+3. Confirme que o destino recebeu o código:
 
 ```bash
-ls ~/braillecode.com.br/apps/painel
-grep painel ~/braillecode.com.br/config/urls.py
+ls ~/braillecode.com.br/locale/en/LC_MESSAGES/
+grep -n "lang-switch\|contact-page\|i18n" ~/braillecode.com.br/templates/components/header.html ~/braillecode.com.br/static/css/main.css | head
+ls ~/braillecode.com.br/staticfiles/css/main.css
 ```
 
-Se `apps/painel` não existir, o Git no servidor está atrasado — faça Pull + Deploy HEAD de novo e rode o script.
+4. Se o seletor de idioma / formulário novo ainda não aparecer: na Python App, **Restart** e limpe o cache do navegador (Ctrl+F5).
+
+Se `apps/painel` ou `locale/` não existirem em `~/braillecode.com.br`, o Deploy HEAD não rodou — faça Deploy HEAD de novo e rode o script.
